@@ -24,6 +24,7 @@ Dosage forms covered: tablets, capsules, injectables, semi-solids (ointments, cr
 - [CTD vs eCTD dossier formats](https://www.noralixlabs.com/blog/ctd-vs-ectd-dossier-guide)
 - [Tablet formulation development process](https://www.noralixlabs.com/blog/tablet-formulation-development-process)
 - [Pharmaceutical technology transfer guide](https://www.noralixlabs.com/blog/pharmaceutical-technology-transfer-guide)
+- [CDMO services explained: CDMO vs CRO vs CMO vs development partner](https://www.noralixlabs.com/blog/cdmo-services-explained)
 - [How to choose a pharmaceutical development CRO](https://www.noralixlabs.com/blog/how-to-choose-pharmaceutical-cro)
 
 ## Optional

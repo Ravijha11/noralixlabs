@@ -33,3 +33,19 @@ These exports would show which **non-branded** terms competitors rank for:
 2. **Organic Research → Positions** for aizant.com, with a filter that excludes the brand ("aizant") and Intent set to Commercial and Informational. Export the CSV.
 
 Each row then gets checked for relevance and claims, and mapped to an existing page, a planned guide, or "not targeted".
+
+## 5. Organic positions (Semrush India, top 10 rows per domain, pasted 11 Dec 2026)
+
+The free account shows 10 rows per domain. Verdicts are for Noralix:
+
+| Keyword | Domain · position | Volume | KD % | Verdict |
+|---|---|---|---|---|
+| **cdmo services** | aizant.com · 3 (a blog post) | 260 | 23 | **Target.** Informational. Covered by the new guide `/blog/cdmo-services-explained`, which positions Noralix honestly as a development partner, not a CDMO |
+| pcd pharma companies in hyderabad | aizant.com · 5 | 140 | 10 | Skip: PCD is pharma franchise distribution, a different business |
+| kazipally pharma companies list | aizant.com · 6 | 110 | 5 | Skip: local company-list query |
+| aizant, aizant pharma, aizant drugs, aizant reviews, … | aizant.com | 110–1.6K | 21–27 | Skip: competitor brand |
+| normality and molarity / relation between normality and molarity | pharmaffiliates.com · 8 / 3 (blog) | 4.4K / 3.6K | 32 / 28 | Skip for now: general chemistry, mostly student traffic. Possible later as a lab-calculation explainer if traffic, not leads, becomes a goal |
+| benzyl alcohol, benzene diazonium chloride, salicylic acid mass, pyridoxal 5 phosphate, chemical name of calamine, structure of saccharin | pharmaffiliates.com · product pages | 1.9K–18.1K | 23–43 | Skip: chemical catalogue terms; Noralix does not sell reference standards |
+| pharmaffiliates, ffrintas | pharmaffiliates.com | 2.9K / 40.5K | 40 / 31 | Skip: brand / irrelevant |
+
+The one transferable lesson is Aizant's: a **blog post** ranks #3 for a service-category term ("cdmo services"). Explanatory guides on category terms are a realistic way for a new site to rank, and the keyword map already follows that approach.

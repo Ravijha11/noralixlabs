@@ -44,6 +44,8 @@ async function loadPost(slug: string) {
       return await import("@/content/blog/analytical-method-validation-ich-q2.mdx");
     case "pharmaceutical-technology-transfer-guide":
       return await import("@/content/blog/pharmaceutical-technology-transfer-guide.mdx");
+    case "cdmo-services-explained":
+      return await import("@/content/blog/cdmo-services-explained.mdx");
     default:
       return null;
   }

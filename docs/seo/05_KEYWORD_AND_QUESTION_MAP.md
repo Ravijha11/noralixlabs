@@ -77,6 +77,7 @@ Priority = tool volume, plus how weak the current results look, plus fit with a 
 | 4 | Forced degradation studies that prove a method stability-indicating | analytical method validation forced degradation (n/a) | Supports both the analytical and stability guides | Analytical |
 | 5 | Revised Schedule M for MSMEs: what labs must now show | revised Schedule M MSME (n/a) | Results are still news-only (WebSearch, 11 Dec 2026). **The deadline status must be re-verified from CDSCO/MoHFW before writing:** reports conflict on whether 31 Dec 2025 was extended | Formulation/Quality |
 | 6 | GCC dossier for generics: structure and common gaps | GCC dossier preparation (n/a) | Long-tail route around Freyr's head-term dominance | Dossier |
+| 7 | **Written 11 Dec 2026:** CDMO services explained: CDMO vs CRO vs CMO vs development partner (`/blog/cdmo-services-explained`) | cdmo services (Semrush India: 260, KD 23) | Aizant ranks #3 with a blog post (see `04_COMPETITORS.md`); category explainer that positions Noralix honestly | Technology transfer / formulation |
 
 Every new guide follows the existing rules: a direct answer first, primary sources cited (ICH, WHO, CDSCO), one service link, and **a named, verified scientist author before publishing**.
 

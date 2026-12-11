@@ -73,7 +73,7 @@ export const blogPostIndex: BlogPostIndexEntry[] = [
       updated: "2026-12-11",
       keyword: "pharmaceutical CRO India",
       service: { label: "Our development services", href: "/services" },
-      related: ["analytical-method-validation-ich-q2", "ich-q1a-stability-studies-guide"],
+      related: ["cdmo-services-explained", "analytical-method-validation-ich-q2"],
     },
   },
   {
@@ -105,6 +105,20 @@ export const blogPostIndex: BlogPostIndexEntry[] = [
       keyword: "technology transfer in pharmaceutical industry",
       service: { label: "Technology transfer services", href: "/services/technology-transfer" },
       related: ["tablet-formulation-development-process", "ctd-vs-ectd-dossier-guide"],
+    },
+  },
+  {
+    slug: "cdmo-services-explained",
+    meta: {
+      title: "CDMO Services Explained: CDMO vs CRO vs CMO",
+      h1: "CDMO Services Explained: How a CDMO Differs from a CRO, a CMO and a Development Partner",
+      excerpt:
+        "What CDMO services include, how a CDMO differs from a CRO, a CMO and a development-only partner, and how to choose the right model for your product.",
+      date: "2026-12-11",
+      updated: "2026-12-11",
+      keyword: "cdmo services",
+      service: { label: "Technology transfer services", href: "/services/technology-transfer" },
+      related: ["how-to-choose-pharmaceutical-cro", "pharmaceutical-technology-transfer-guide"],
     },
   },
 ].sort((a, b) => (a.meta.date < b.meta.date ? 1 : -1));
