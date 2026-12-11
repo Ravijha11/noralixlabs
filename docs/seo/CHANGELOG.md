@@ -12,3 +12,6 @@
 | 2026-12-11 | CWV | Video → 55 KB WebP poster; logo 2.17 MB → 23 KB; illustrations to WebP; removed fake-people and hot-linked images, loading overlay, Lenis, GSAP hero; `public/` 32.4 MB → 464 KB | Core Web Vitals; no AI "scientist" photos |
 | 2026-12-11 | QA | Added `scripts/qa-crawl.mjs`; build, lint, tests and crawl all pass | Verification before commit |
 | 2026-12-11 | — | Committed on `seo/old-site-seo` only. Not pushed, not merged, not deployed, nothing submitted to GSC/Bing. | Awaiting owner approval |
+| 2026-12-11 | deploy | Merged `seo/old-site-seo` into `main` (fast-forward, `bddcb62`), pushed; Vercel production deploy succeeded; crawl check passed on the live site | Owner said "push to production and merge with main" |
+| 2026-12-11 | 5 | Added `05_KEYWORD_AND_QUESTION_MAP.md`: India volumes from Ubersuggest (free) and OpenSEO, keyword→page map, proposed service pages, guide priorities | Keyword research phase; awaiting Approval Gate 3 |
+| 2026-12-11 | 5 | OpenSEO spend: 14 credits for one keyword (flat per-call fee; should have been batched). 5 credits left | Cost transparency |
