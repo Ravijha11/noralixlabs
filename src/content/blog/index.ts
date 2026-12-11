@@ -1,5 +1,5 @@
 export type BlogPostMeta = {
-  /** Short SEO title (≤45 chars; the layout appends " | Noralix Labs"). */
+  /** Short SEO title (≤50 chars; the layout appends " | Noralix Labs"). */
   title: string;
   /** Visible H1 on the article page. */
   h1: string;
@@ -8,7 +8,7 @@ export type BlogPostMeta = {
   date: string; // ISO date, first published
   updated?: string; // ISO date, last substantive update
   keyword: string;
-  /** The service this article supports (anchor on /services). */
+  /** The service page this article supports. */
   service: { label: string; href: string };
   /** Related article slugs for internal linking. */
   related: string[];
@@ -26,11 +26,11 @@ export const blogPostIndex: BlogPostIndexEntry[] = [
       title: "ICH Q1A(R2) Stability Studies Guide",
       h1: "ICH Q1A(R2) Stability Studies: A Practical Guide for Pharmaceutical Companies",
       excerpt:
-        "ICH Q1A(R2) stability studies explained: study design, storage conditions by climatic zone, data expectations for CTD dossiers and common pitfalls.",
+        "ICH stability studies explained: types of stability studies, storage conditions by climatic zone, CTD data expectations and common pitfalls.",
       date: "2026-04-24",
       updated: "2026-12-11",
-      keyword: "ICH Q1A stability studies",
-      service: { label: "Stability studies", href: "/services#stability-studies" },
+      keyword: "stability studies ICH guidelines",
+      service: { label: "Stability study services", href: "/services/stability-studies" },
       related: ["analytical-method-validation-ich-q2", "ctd-vs-ectd-dossier-guide"],
     },
   },
@@ -44,7 +44,7 @@ export const blogPostIndex: BlogPostIndexEntry[] = [
       date: "2026-04-18",
       updated: "2026-12-11",
       keyword: "CTD eCTD dossier preparation",
-      service: { label: "Dossier preparation", href: "/services#regulatory-dossiers" },
+      service: { label: "CTD dossier preparation", href: "/services/dossier-preparation" },
       related: ["ich-q1a-stability-studies-guide", "pharmaceutical-technology-transfer-guide"],
     },
   },
@@ -58,7 +58,7 @@ export const blogPostIndex: BlogPostIndexEntry[] = [
       date: "2026-04-12",
       updated: "2026-12-11",
       keyword: "tablet formulation development",
-      service: { label: "Formulation development", href: "/services#formulation-development" },
+      service: { label: "Formulation development services", href: "/services/formulation-development" },
       related: ["pharmaceutical-technology-transfer-guide", "analytical-method-validation-ich-q2"],
     },
   },
@@ -79,16 +79,16 @@ export const blogPostIndex: BlogPostIndexEntry[] = [
   {
     slug: "analytical-method-validation-ich-q2",
     meta: {
-      title: "ICH Q2(R2) Method Validation Checklist",
-      h1: "Analytical Method Validation under ICH Q2(R2) and Q14: A Practical Checklist",
+      title: "Analytical Method Validation Parameters, Q2(R2)",
+      h1: "Analytical Method Validation under ICH Q2(R2) and Q14: Parameters, Protocol and Checklist",
       excerpt:
-        "A practical ICH Q2(R2) and Q14 checklist: what changed from Q2(R1), which characteristics to validate, and how to justify acceptance criteria.",
+        "Analytical method validation parameters under ICH Q2(R2) and Q14: what changed from Q2(R1), what to validate, the protocol and acceptance criteria.",
       date: "2026-03-30",
       updated: "2026-12-11",
-      keyword: "analytical method validation ICH Q2",
+      keyword: "analytical method validation parameters",
       service: {
         label: "Analytical method development & validation",
-        href: "/services#analytical-methods",
+        href: "/services/analytical-method-development-validation",
       },
       related: ["ich-q1a-stability-studies-guide", "how-to-choose-pharmaceutical-cro"],
     },
@@ -96,14 +96,14 @@ export const blogPostIndex: BlogPostIndexEntry[] = [
   {
     slug: "pharmaceutical-technology-transfer-guide",
     meta: {
-      title: "Pharmaceutical Technology Transfer Guide",
-      h1: "Pharmaceutical Technology Transfer: Process, Documentation & Best Practices",
+      title: "Technology Transfer in the Pharmaceutical Industry",
+      h1: "Technology Transfer in the Pharmaceutical Industry: Process, Stages and Documents",
       excerpt:
-        "Pharmaceutical technology transfer explained: what to document, how to manage process knowledge and how to reach commercial scale with fewer deviations.",
+        "Technology transfer in the pharmaceutical industry: why it matters, its stages, the documents to prepare and how to reach commercial scale with fewer surprises.",
       date: "2026-03-22",
       updated: "2026-12-11",
-      keyword: "pharmaceutical technology transfer",
-      service: { label: "Technology transfer support", href: "/services#regulatory-dossiers" },
+      keyword: "technology transfer in pharmaceutical industry",
+      service: { label: "Technology transfer services", href: "/services/technology-transfer" },
       related: ["tablet-formulation-development-process", "ctd-vs-ectd-dossier-guide"],
     },
   },

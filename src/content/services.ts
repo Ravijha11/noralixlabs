@@ -1,0 +1,368 @@
+/**
+ * Dedicated service pages (/services/[slug]).
+ *
+ * Every statement here must be allowed by docs/website/NORALIX_CONTENT_AND_CLAIMS_REGISTER.md
+ * (rows G1–G14). Do not add equipment, certifications, client names, timelines, response times
+ * or "in-house" claims until the register marks them Verified.
+ */
+
+export type ServiceFaq = { q: string; a: string };
+
+export type ServicePage = {
+  slug: string;
+  /** Short name used in breadcrumbs, cards and links. */
+  name: string;
+  /** <title> without the " | Noralix Labs" suffix. Keep ≤ 50 characters. */
+  title: string;
+  /** Meta description. Keep ≤ 160 characters. */
+  description: string;
+  h1: string;
+  /** schema.org Service.serviceType */
+  serviceType: string;
+  lead: string;
+  covers: { title: string; text: string }[];
+  deliverables: string[];
+  scopeNotes: string[];
+  faqs: ServiceFaq[];
+  guides: { href: string; label: string }[];
+};
+
+const NDA_STEP =
+  "We sign a mutual confidentiality agreement before you share technical detail.";
+
+export const processSteps = [
+  NDA_STEP,
+  "You share the product, development stage, target markets and the data you already have.",
+  "We send a written proposal: scope, deliverables, and what we need from you.",
+  "Work runs against an agreed protocol, with decisions and raw data recorded as the work is done.",
+  "You receive the reports and documents listed in the proposal, ready for your site or dossier.",
+];
+
+export const servicePages: ServicePage[] = [
+  {
+    slug: "formulation-development",
+    name: "Formulation development",
+    title: "Formulation Development Services, India",
+    description:
+      "Pharmaceutical formulation development in India: prototype design, excipient screening, compatibility studies, scale-up strategy and development reports.",
+    h1: "Pharmaceutical Formulation Development Services",
+    serviceType: "Pharmaceutical formulation development",
+    lead: "We design and optimise formulations for generic and value-added medicines: prototype formulation, excipient selection, drug–excipient compatibility and a scale-up strategy, documented so that your manufacturing site and your regulator can follow every decision. We work with small and mid-size pharmaceutical companies, and single-product projects are welcome.",
+    covers: [
+      {
+        title: "Pre-formulation review",
+        text: "We review your API data (solubility, particle size, polymorphism, hygroscopicity) and what it means for the choice of dosage form and process.",
+      },
+      {
+        title: "Prototype formulation and excipient screening",
+        text: "Trial formulations for tablets, capsules, semi-solids, liquid orals, dry powders and sachets, with excipient grades chosen for function and supply.",
+      },
+      {
+        title: "Drug–excipient compatibility",
+        text: "Compatibility evaluation of candidate excipients with the API, so incompatibilities surface before stability batches are made.",
+      },
+      {
+        title: "Process selection and granules or pellets",
+        text: "Direct compression, wet or dry granulation, or pelletisation, chosen for blend uniformity, flow and compressibility. Ready-to-compress granules and pellets can be developed as a deliverable.",
+      },
+      {
+        title: "Comparison with the reference product",
+        text: "For generics, comparative dissolution profiles against the reference product, using a dissolution method developed to discriminate between formulations.",
+      },
+      {
+        title: "Cost-reduction review of existing products",
+        text: "Gap analysis of a marketed formulation for excipient substitution, process simplification and batch-size efficiencies, with the regulatory variation impact assessed before any change.",
+      },
+    ],
+    deliverables: [
+      "Formulation development report covering the options tried and why the final formula was chosen",
+      "Drug–excipient compatibility summary",
+      "Master formula and process description with critical process parameters identified",
+      "Input for CTD section 3.2.P.2 (Pharmaceutical Development)",
+      "Scale-up and transfer documentation for your manufacturing site",
+    ],
+    scopeNotes: [
+      "Injectable projects cover formulation and analytical development only. We do not offer sterile manufacturing.",
+      "We do not manufacture commercial batches, and we do not run clinical or BA/BE studies.",
+    ],
+    faqs: [
+      {
+        q: "What do you need from us to start a formulation project?",
+        a: "The API and its source (with CoA and any DMF information you have), the reference product for a generic, the target markets, the intended batch size and any development data you already hold. We sign a confidentiality agreement before you share technical detail.",
+      },
+      {
+        q: "Can you rework an existing formulation to reduce cost?",
+        a: "Yes. We review the current formula and process for substitution and simplification options, and assess the regulatory variation each change would trigger before recommending it.",
+      },
+      {
+        q: "Why do target markets matter at the formulation stage?",
+        a: "The climatic zones and regulatory formats of your markets affect excipient choice, packaging and the stability conditions the product must pass. Deciding them early avoids reformulation later.",
+      },
+    ],
+    guides: [
+      { href: "/blog/tablet-formulation-development-process", label: "Tablet formulation development process" },
+      { href: "/blog/how-to-choose-pharmaceutical-cro", label: "How to choose a development partner" },
+    ],
+  },
+  {
+    slug: "analytical-method-development-validation",
+    name: "Analytical method development & validation",
+    title: "Analytical Method Development & Validation",
+    description:
+      "Analytical method development and validation services aligned to ICH Q2(R2) and Q14: HPLC assay, related substances, dissolution and method transfer.",
+    h1: "Analytical Method Development and Validation Services",
+    serviceType: "Analytical method development and validation",
+    lead: "We develop and validate analytical procedures for drug products (assay, related substances, dissolution and content uniformity) aligned to ICH Q2(R2) and ICH Q14. Each method is developed to be fit for its purpose, validated against acceptance criteria fixed before testing starts, and documented so your QC laboratory can take it over.",
+    covers: [
+      {
+        title: "HPLC method development",
+        text: "Assay and related-substances methods, with system suitability criteria set from development data rather than copied from a template.",
+      },
+      {
+        title: "Stability-indicating methods",
+        text: "Forced degradation studies to show the method separates the API from its degradation products, so it can be used for stability testing.",
+      },
+      {
+        title: "Dissolution method development",
+        text: "Media, apparatus and speed chosen so the method can detect meaningful formulation and process changes, with profile comparison where needed.",
+      },
+      {
+        title: "Validation to ICH Q2(R2)",
+        text: "Specificity, range (including linearity and, for impurities, detection and quantitation limits), accuracy and precision, with robustness studied during development as ICH Q14 recommends.",
+      },
+      {
+        title: "Verification of compendial methods",
+        text: "Evidence that a pharmacopoeial method works for your product under the conditions of use in your laboratory.",
+      },
+      {
+        title: "Method transfer packages",
+        text: "Transfer protocols and reports so a receiving laboratory can show it runs the validated method with equivalent results.",
+      },
+    ],
+    deliverables: [
+      "Method development report",
+      "Validation protocol with predefined acceptance criteria",
+      "Validation report traceable to raw data",
+      "Analytical procedure written for routine QC use",
+      "Method transfer protocol and report, where in scope",
+    ],
+    scopeNotes: [
+      "Bioanalytical methods for BA/BE studies are outside our scope, because we do not run clinical or BA/BE studies.",
+    ],
+    faqs: [
+      {
+        q: "How many batches or determinations does method validation need?",
+        a: "ICH Q2(R2) does not set a batch count. It sets minimum determinations: for accuracy, at least 9 across at least 3 concentration levels covering the reportable range; for repeatability, at least 9 across the range or at least 6 at 100% of the test concentration. Samples should represent the product the method will test.",
+      },
+      {
+        q: "What is the difference between validation, verification and transfer?",
+        a: "Validation shows a new or non-compendial method is fit for its intended purpose. Verification shows a compendial method works for your product in your laboratory. Transfer shows a second laboratory can run an already validated method with equivalent results.",
+      },
+      {
+        q: "Do you still validate to ICH Q2(R1)?",
+        a: "No. ICH Q2(R2) and ICH Q14 were adopted together in November 2023 and replaced Q2(R1); in the EU they took effect on 14 June 2024. New validations follow Q2(R2).",
+      },
+    ],
+    guides: [
+      { href: "/blog/analytical-method-validation-ich-q2", label: "Analytical method validation parameters (ICH Q2(R2))" },
+      { href: "/blog/ich-q1a-stability-studies-guide", label: "ICH stability studies guide" },
+    ],
+  },
+  {
+    slug: "stability-studies",
+    name: "Stability studies",
+    title: "Pharmaceutical Stability Study Services",
+    description:
+      "ICH stability study design, coordination and reporting: long-term, intermediate, accelerated and photostability conditions chosen for your target markets.",
+    h1: "Pharmaceutical Stability Study Services (ICH Q1A(R2))",
+    serviceType: "Pharmaceutical stability studies",
+    lead: "We design stability programmes to ICH Q1A(R2) and Q1B, coordinate storage and testing, and report the data with a shelf-life assessment. Conditions are chosen for the climatic zones of your target markets: for hot and humid markets, this usually means long-term data at 30 °C/75% RH (zone IVb).",
+    covers: [
+      {
+        title: "Protocol design",
+        text: "Batches, packs, storage conditions, time points and tests defined in a protocol you approve before samples are placed.",
+      },
+      {
+        title: "Long-term, intermediate and accelerated conditions",
+        text: "25 °C/60% RH, 30 °C/65% RH, 30 °C/75% RH and 40 °C/75% RH, selected for the markets you plan to file in.",
+      },
+      {
+        title: "Photostability",
+        text: "Photostability testing designed to ICH Q1B, to decide whether the product or its packaging needs light protection.",
+      },
+      {
+        title: "Stability-indicating methods",
+        text: "Testing uses methods shown to separate the API from its degradation products. See our analytical method validation service.",
+      },
+      {
+        title: "Packaging choices",
+        text: "Pack selection and compatibility evaluation, so the packs on stability are the packs you will market.",
+      },
+      {
+        title: "Data evaluation and shelf life",
+        text: "Trend evaluation of each attribute, a proposed shelf life and the storage statement for the label.",
+      },
+    ],
+    deliverables: [
+      "Stability protocol",
+      "Pull schedule and test plan",
+      "Data summaries at each time point",
+      "Stability report with trend evaluation, proposed shelf life and storage statement",
+      "Input for CTD section 3.2.P.8 (Stability)",
+    ],
+    scopeNotes: [
+      "Where samples are stored and tested is set out in the proposal, before the study starts.",
+    ],
+    faqs: [
+      {
+        q: "Which long-term condition does my product need?",
+        a: "It depends on the climatic zones of your markets: 25 °C/60% RH for zones I and II, 30 °C/65% RH for zone IVa and 30 °C/75% RH for zone IVb. If you plan to file in several zones, the most demanding condition usually sets the programme.",
+      },
+      {
+        q: "How long do accelerated stability studies run?",
+        a: "For products stored at room temperature, ICH Q1A(R2) sets 6 months at 40 °C/75% RH, with at least three time points including the start and the end (for example 0, 3 and 6 months).",
+      },
+      {
+        q: "What happens if the accelerated study shows a significant change?",
+        a: "When the long-term condition is 25 °C/60% RH, ICH Q1A(R2) calls for testing at the intermediate condition, 30 °C/65% RH. The shelf life is then based on the long-term and intermediate data.",
+      },
+      {
+        q: "How much stability data is needed at submission?",
+        a: "Under ICH Q1A(R2), a registration application normally includes at least 12 months of long-term data on at least three primary batches, plus 6 months of accelerated data. Regional requirements can differ.",
+      },
+    ],
+    guides: [
+      { href: "/blog/ich-q1a-stability-studies-guide", label: "ICH stability studies: types, conditions and zones" },
+      { href: "/blog/analytical-method-validation-ich-q2", label: "Analytical method validation parameters" },
+    ],
+  },
+  {
+    slug: "dossier-preparation",
+    name: "CTD dossier preparation",
+    title: "CTD Dossier Preparation Services (Module 3)",
+    description:
+      "CTD Module 3 dossier preparation: quality documentation authored from your development, manufacturing and stability data, in your authority's format.",
+    h1: "CTD Dossier Preparation Services: Module 3 Quality Documentation",
+    serviceType: "Pharmaceutical dossier preparation",
+    lead: "We prepare CTD-format quality documentation (Module 3) from your development, manufacturing and stability data, and support compilation of the dossier in the format your target authority requires. The aim is a quality section in which every claim is backed by a report you hold.",
+    covers: [
+      {
+        title: "Gap assessment",
+        text: "We map the data you already have against the Module 3 headings and list what is missing and who needs to supply it.",
+      },
+      {
+        title: "Drug product sections (3.2.P)",
+        text: "Description and composition, pharmaceutical development, manufacture, control of excipients, control of the drug product, reference standards, container closure system and stability.",
+      },
+      {
+        title: "Drug substance information (3.2.S)",
+        text: "Compilation of the drug substance section from the API manufacturer's information, including DMF or open-part data where available.",
+      },
+      {
+        title: "Regional formats",
+        text: "Support for compiling the quality documentation in the format your target authority requires, for example CTD, or ACTD for ASEAN markets.",
+      },
+      {
+        title: "Consistency checks",
+        text: "Cross-checks so that specifications, methods, batch data and stability results agree across every section.",
+      },
+    ],
+    deliverables: [
+      "Gap assessment report with a list of missing data",
+      "Drafted Module 3 sections in editable form",
+      "Cross-reference table linking each section to its source report",
+    ],
+    scopeNotes: [
+      "Tell us the target authority and submission format at the start. The proposal states which sections we author and which you supply.",
+    ],
+    faqs: [
+      {
+        q: "What does CTD Module 3 contain?",
+        a: "Module 3 is the quality section of the Common Technical Document (ICH M4Q). It covers the drug substance (3.2.S), the drug product (3.2.P), appendices (3.2.A), regional information (3.2.R) and literature references (3.3).",
+      },
+      {
+        q: "What is the difference between CTD and eCTD?",
+        a: "The CTD defines how the dossier content is organised. The eCTD is the electronic format used to submit that content to authorities that require it. Our CTD vs eCTD guide explains the difference in detail.",
+      },
+      {
+        q: "What do you need from us to prepare Module 3?",
+        a: "The development report, batch manufacturing records, specifications, analytical method validation reports, stability data, API information (DMF, CEP or open part) and excipient and packaging specifications. A gap assessment shows what else is needed.",
+      },
+    ],
+    guides: [
+      { href: "/blog/ctd-vs-ectd-dossier-guide", label: "CTD vs eCTD dossier guide" },
+      { href: "/blog/ich-q1a-stability-studies-guide", label: "ICH stability studies guide" },
+    ],
+  },
+  {
+    slug: "technology-transfer",
+    name: "Technology transfer",
+    title: "Pharmaceutical Technology Transfer Services",
+    description:
+      "Technology transfer documentation for pharmaceutical products: transfer protocol, process description, analytical method transfer and transfer report.",
+    h1: "Pharmaceutical Technology Transfer Services",
+    serviceType: "Pharmaceutical technology transfer",
+    lead: "We prepare the documentation that lets a receiving site make and test your product the way it was developed: the transfer protocol, the process description with its critical parameters, analytical method transfer and the transfer report.",
+    covers: [
+      {
+        title: "Transfer protocol",
+        text: "Scope, responsibilities of the sending and receiving units, and acceptance criteria agreed before work starts.",
+      },
+      {
+        title: "Process knowledge package",
+        text: "Master formula, process description, critical process parameters, in-process controls and the development history behind them.",
+      },
+      {
+        title: "Materials and specifications",
+        text: "Bill of materials and specifications for the API, excipients and packaging, with supplier information and vendor qualification support.",
+      },
+      {
+        title: "Analytical method transfer",
+        text: "Transfer protocols and reports for each method, so the receiving laboratory can show equivalent results before product batches are released.",
+      },
+      {
+        title: "Risk and gap assessment",
+        text: "Equipment, scale and material differences between sites, assessed with the controls needed to manage them.",
+      },
+      {
+        title: "Transfer report",
+        text: "A report comparing results with the acceptance criteria and recording any deviations and their resolution.",
+      },
+    ],
+    deliverables: [
+      "Technology transfer protocol",
+      "Process knowledge package for the receiving site",
+      "Analytical method transfer protocols and reports",
+      "Risk and gap assessment",
+      "Technology transfer report",
+    ],
+    scopeNotes: [
+      "The proposal sets out which documents we prepare and what support we give during trial and exhibit batches at the receiving site.",
+      "We do not manufacture commercial batches.",
+    ],
+    faqs: [
+      {
+        q: "What are the stages of technology transfer?",
+        a: "Planning and gap assessment; transfer of process knowledge and documents; analytical method transfer; trial and scale-up batches at the receiving site; exhibit or validation batches; and a transfer report that closes the project.",
+      },
+      {
+        q: "Why should analytical methods be transferred first?",
+        a: "The receiving site needs validated, transferred methods to release and assess its own batches. If methods are transferred late, batch results cannot be trusted or compared with development data.",
+      },
+      {
+        q: "What usually causes a transfer to fail?",
+        a: "Incomplete process knowledge, equipment differences between sites, a change of raw material source and methods that were never formally transferred. The gap assessment is designed to find these early.",
+      },
+    ],
+    guides: [
+      { href: "/blog/pharmaceutical-technology-transfer-guide", label: "Technology transfer in the pharmaceutical industry" },
+      { href: "/blog/tablet-formulation-development-process", label: "Tablet formulation development process" },
+    ],
+  },
+];
+
+export function getServicePage(slug: string) {
+  return servicePages.find((s) => s.slug === slug);
+}
+
+export const servicePagePath = (slug: string) => `/services/${slug}`;

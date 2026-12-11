@@ -7,6 +7,11 @@ Dosage forms covered: tablets, capsules, injectables, semi-solids (ointments, cr
 ## Services
 
 - [Pharmaceutical development services](https://www.noralixlabs.com/services): formulation, analytical methods, packaging compatibility, vendor qualification, cost-reduction reformulation, granules/pellets, stability studies, dossier and technology transfer support
+- [Formulation development services](https://www.noralixlabs.com/services/formulation-development): prototype formulation, excipient screening, compatibility, process selection, scale-up documentation
+- [Analytical method development and validation](https://www.noralixlabs.com/services/analytical-method-development-validation): HPLC assay and related substances, stability-indicating and dissolution methods, ICH Q2(R2)/Q14 validation, method transfer
+- [Stability study services](https://www.noralixlabs.com/services/stability-studies): ICH Q1A(R2)/Q1B protocol design, coordination and reporting for the target markets' climatic zones
+- [CTD dossier preparation (Module 3)](https://www.noralixlabs.com/services/dossier-preparation): quality documentation and dossier compilation support
+- [Technology transfer services](https://www.noralixlabs.com/services/technology-transfer): transfer protocol, process knowledge package, analytical method transfer, transfer report
 - [Dosage form development](https://www.noralixlabs.com/dosage-forms): tablets, capsules, injectables, semi-solids, liquid orals, dry powders and sachets
 - [Quality and data integrity approach](https://www.noralixlabs.com/quality)
 - [Request a quote](https://www.noralixlabs.com/rfq)

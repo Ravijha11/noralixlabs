@@ -12,10 +12,11 @@ const navLinks = [
 ] as const;
 
 const serviceLinks = [
-  { href: "/services#formulation-development", label: "Formulation development" },
-  { href: "/services#analytical-methods", label: "Analytical method validation" },
-  { href: "/services#stability-studies", label: "Stability studies" },
-  { href: "/services#regulatory-dossiers", label: "Dossier & tech transfer" },
+  { href: "/services/formulation-development", label: "Formulation development" },
+  { href: "/services/analytical-method-development-validation", label: "Analytical method validation" },
+  { href: "/services/stability-studies", label: "Stability studies" },
+  { href: "/services/dossier-preparation", label: "CTD dossier preparation" },
+  { href: "/services/technology-transfer", label: "Technology transfer" },
 ] as const;
 
 const linkClassName =

@@ -16,6 +16,7 @@ import {
 const services = [
   {
     id: "formulation-development",
+    page: "/services/formulation-development",
     title: "Formulation Development and Optimization",
     desc: "Prototype formulation design for tablets, capsules, injectables, semi-solids, liquid orals and dry powders. Includes excipient screening, drug–excipient compatibility evaluation and scale-up strategy with development documentation.",
     Icon: FlaskConical,
@@ -23,6 +24,7 @@ const services = [
   },
   {
     id: "analytical-methods",
+    page: "/services/analytical-method-development-validation",
     title: "Analytical Method Development and Validation",
     desc: "Development and validation of HPLC, UV, dissolution and assay methods aligned to ICH Q2(R2) and ICH Q14, including stability-indicating methods, system suitability criteria and method transfer packages.",
     Icon: TestTube,
@@ -51,6 +53,7 @@ const services = [
   },
   {
     id: "granules-pellets",
+    page: "/services/technology-transfer",
     title: "Ready-to-Compress Granules/Pellets",
     desc: "Wet granulation, dry granulation and pelletization development with blend uniformity, flowability and compressibility optimization. Scale-up and transfer documentation included.",
     Icon: Layers,
@@ -58,6 +61,7 @@ const services = [
   },
   {
     id: "stability-studies",
+    page: "/services/stability-studies",
     title: "Stability Studies (ICH/Regulatory Guidelines)",
     desc: "Stability protocol design, coordination and reporting to ICH Q1A(R2): long-term, intermediate and accelerated conditions (25°C/60% RH, 30°C/65% RH, 30°C/75% RH, 40°C/75% RH) chosen for your target markets, with shelf-life assessment.",
     Icon: Clock,
@@ -65,6 +69,7 @@ const services = [
   },
   {
     id: "regulatory-dossiers",
+    page: "/services/dossier-preparation",
     title: "Dossier Preparation and Technology Transfer Support",
     desc: "CTD-format quality documentation (Module 3) and support for dossier compilation in the format your target authority requires, plus technology transfer documentation for the receiving site.",
     Icon: FileText,
@@ -105,7 +110,10 @@ export function ServicesSection({ headingAs = "h2" }: { headingAs?: "h1" | "h2" 
         viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
         variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
       >
-        {services.map(({ id, title, desc, Icon, guide }) => (
+        {services.map((service) => {
+          const { id, title, desc, Icon, guide } = service;
+          const page = "page" in service ? service.page : undefined;
+          return (
           <motion.div
             key={title}
             id={id}
@@ -135,11 +143,20 @@ export function ServicesSection({ headingAs = "h2" }: { headingAs?: "h1" | "h2" 
             >
               Read: {guide.label} →
             </Link>
+            {page ? (
+              <Link
+                href={page}
+                className="relative z-10 mt-2 block text-sm font-semibold text-[#0b1a14] underline-offset-2 hover:underline"
+              >
+                Service details →
+              </Link>
+            ) : null}
 
             <div className="pointer-events-none absolute inset-0 border border-black/10 transition duration-200 group-hover:border-[#00c4b4]/40" />
             <div className="pointer-events-none absolute inset-0 opacity-0 shadow-[0_0_30px_rgba(0,196,180,0.12)] transition duration-200 group-hover:opacity-100" />
           </motion.div>
-        ))}
+          );
+        })}
       </motion.div>
     </div>
   );

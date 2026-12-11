@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { blogPostIndex } from "@/content/blog";
+import { servicePagePath, servicePages } from "@/content/services";
 import { absoluteUrl } from "@/lib/seo";
 
 /**
@@ -34,5 +35,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticEntries, ...blogEntries];
+  const serviceEntries = servicePages.map((s) => ({
+    url: absoluteUrl(servicePagePath(s.slug)),
+    lastModified: new Date("2026-12-11"),
+    changeFrequency: "monthly" as const,
+    priority: 0.8,
+  }));
+
+  return [...staticEntries, ...serviceEntries, ...blogEntries];
 }
