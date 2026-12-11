@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import {
   Clock,
@@ -14,48 +15,65 @@ import {
 
 const services = [
   {
+    id: "formulation-development",
     title: "Formulation Development and Optimization",
-    desc: "Prototype formulation design across all dosage forms — tablets, capsules, injectables, and semi-solids. Includes excipient screening, compatibility evaluation, and scale-up strategy with complete development documentation.",
+    desc: "Prototype formulation design for tablets, capsules, injectables, semi-solids, liquid orals and dry powders. Includes excipient screening, drug–excipient compatibility evaluation and scale-up strategy with development documentation.",
     Icon: FlaskConical,
+    guide: { href: "/blog/tablet-formulation-development-process", label: "Tablet formulation development process" },
   },
   {
+    id: "analytical-methods",
     title: "Analytical Method Development and Validation",
-    desc: "ICH Q2(R1)-compliant development and full validation of HPLC, UV, dissolution, and assay methods. Method transfer packages and system suitability protocols included.",
+    desc: "Development and validation of HPLC, UV, dissolution and assay methods aligned to ICH Q2(R2) and ICH Q14, including stability-indicating methods, system suitability criteria and method transfer packages.",
     Icon: TestTube,
+    guide: { href: "/blog/analytical-method-validation-ich-q2", label: "ICH Q2(R2) validation checklist" },
   },
   {
+    id: "packaging-compatibility",
     title: "Packaging Development and Compatibility Studies",
-    desc: "Primary and secondary packaging evaluation including extractables, leachables, and accelerated stress compatibility per ICH Q1B. Container closure integrity documentation provided.",
+    desc: "Primary and secondary packaging selection and compatibility evaluation, including photostability per ICH Q1B. Extractables/leachables and container-closure integrity testing are coordinated with specialist laboratories where required.",
     Icon: Package,
+    guide: { href: "/blog/ich-q1a-stability-studies-guide", label: "Stability and packaging guide" },
   },
   {
+    id: "vendor-qualification",
     title: "API/Excipients Vendor Qualification",
-    desc: "Supplier audit frameworks, CoA review protocols, and vendor qualification reports to ensure GMP-compliant, traceable raw material sourcing for both APIs and functional excipients.",
+    desc: "Documentation-based supplier qualification support: CoA and specification review, risk assessment and vendor qualification reports for APIs and functional excipients.",
     Icon: Truck,
+    guide: { href: "/blog/how-to-choose-pharmaceutical-cro", label: "Questions to ask a development partner" },
   },
   {
+    id: "cost-reduction",
     title: "Evaluation of Existing Formulation for Cost Reduction",
-    desc: "Systematic gap analysis of current formulations to identify excipient substitution opportunities, process simplifications, and batch size efficiencies — without compromising quality or regulatory status.",
+    desc: "Gap analysis of current formulations to identify excipient substitution, process simplification and batch-size efficiencies, with the regulatory variation impact assessed before any change.",
     Icon: TrendingDown,
+    guide: { href: "/blog/tablet-formulation-development-process", label: "Formulation development process" },
   },
   {
+    id: "granules-pellets",
     title: "Ready-to-Compress Granules/Pellets",
-    desc: "Wet granulation, dry granulation, and pelletization development with blend uniformity, flowability, and compressibility optimization. Scale-up and transfer documentation included.",
+    desc: "Wet granulation, dry granulation and pelletization development with blend uniformity, flowability and compressibility optimization. Scale-up and transfer documentation included.",
     Icon: Layers,
+    guide: { href: "/blog/pharmaceutical-technology-transfer-guide", label: "Technology transfer guide" },
   },
   {
+    id: "stability-studies",
     title: "Stability Studies (ICH/Regulatory Guidelines)",
-    desc: "Real-time and accelerated stability protocols per ICH Q1A(R2) — 25°C/60%RH, 30°C/65%RH, 40°C/75%RH zones. Includes degradation profiling, shelf-life determination, and regulatory-ready reports.",
+    desc: "Stability protocol design, coordination and reporting to ICH Q1A(R2): long-term, intermediate and accelerated conditions (25°C/60% RH, 30°C/65% RH, 30°C/75% RH, 40°C/75% RH) chosen for your target markets, with shelf-life assessment.",
     Icon: Clock,
+    guide: { href: "/blog/ich-q1a-stability-studies-guide", label: "ICH Q1A(R2) stability studies guide" },
   },
   {
-    title: "Dossier Preparation and Regulatory Filing (CTD/eCTD)",
-    desc: "Module 1-5 CTD compilation and eCTD-formatted submissions for FDA 505(b)(2), EMA MAA, CDSCO NDA/ANDAs, and WHO PQ dossiers. Pre-submission review support included.",
+    id: "regulatory-dossiers",
+    title: "Dossier Preparation and Technology Transfer Support",
+    desc: "CTD-format quality documentation (Module 3) and support for dossier compilation in the format your target authority requires, plus technology transfer documentation for the receiving site.",
     Icon: FileText,
+    guide: { href: "/blog/ctd-vs-ectd-dossier-guide", label: "CTD vs eCTD dossier guide" },
   },
 ] as const;
 
-export function ServicesSection() {
+export function ServicesSection({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
+  const Heading = headingAs;
   return (
     <div className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
       <div className="grid gap-10 lg:grid-cols-2 lg:items-end">
@@ -63,13 +81,14 @@ export function ServicesSection() {
           <div className="text-xs font-semibold tracking-[0.24em] text-[#00c4b4]">
             WHAT WE DO
           </div>
-          <h2 className="text-balance font-[var(--font-serif)] text-4xl tracking-tight">
+          <Heading className="text-balance font-[var(--font-serif)] text-4xl tracking-tight">
             Pharmaceutical Development Services — From Formulation to Regulatory
             Filing
-          </h2>
+          </Heading>
           <p className="max-w-xl text-black/55">
             From early formulation decisions to stability, packaging
-            compatibility, and CTD/eCTD-ready documentation.
+            compatibility and CTD Module 3 documentation, for tablets,
+            capsules, injectables, semi-solids, liquid orals and powders.
           </p>
         </div>
 
@@ -86,12 +105,13 @@ export function ServicesSection() {
         viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
         variants={{ hidden: {}, show: { transition: { staggerChildren: 0.08 } } }}
       >
-        {services.map(({ title, desc, Icon }) => (
+        {services.map(({ id, title, desc, Icon, guide }) => (
           <motion.div
             key={title}
-            className="glass-card group relative p-6 transition will-change-transform"
+            id={id}
+            className="glass-card group relative scroll-mt-24 p-6 transition will-change-transform"
             variants={{
-              hidden: { opacity: 0, y: 18 },
+              hidden: { opacity: 1, y: 18 },
               show: { opacity: 1, y: 0 },
             }}
             transition={{ duration: 0.8, ease: [0.17, 0.17, 0.43, 1] }}
@@ -106,11 +126,15 @@ export function ServicesSection() {
               </div>
             </div>
 
-            <div className="mt-4 text-base font-semibold text-[#0b1a14]">{title}</div>
+            <h3 className="mt-4 text-base font-semibold text-[#0b1a14]">{title}</h3>
             <div className="mt-3 h-px w-full bg-black/10" />
-            <div className="mt-3 text-sm text-black/55">
-              {desc}
-            </div>
+            <p className="mt-3 text-sm text-black/55">{desc}</p>
+            <Link
+              href={guide.href}
+              className="relative z-10 mt-4 inline-block text-xs font-medium text-[#00a89a] underline-offset-2 hover:underline"
+            >
+              Read: {guide.label} →
+            </Link>
 
             <div className="pointer-events-none absolute inset-0 border border-black/10 transition duration-200 group-hover:border-[#00c4b4]/40" />
             <div className="pointer-events-none absolute inset-0 opacity-0 shadow-[0_0_30px_rgba(0,196,180,0.12)] transition duration-200 group-hover:opacity-100" />

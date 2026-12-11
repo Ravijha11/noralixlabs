@@ -10,26 +10,38 @@ const withMDX = createMDX({
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   pageExtensions: ["js", "jsx", "ts", "tsx", "md", "mdx"],
+  poweredByHeader: false,
   images: {
-    remotePatterns: [
+    formats: ["image/avif", "image/webp"],
+  },
+  async redirects() {
+    return [
+      // Duplicate pages consolidated into one URL each (permanent, HTTP 308).
+      { source: "/expertise", destination: "/dosage-forms", permanent: true },
+      { source: "/capabilities", destination: "/services", permanent: true },
+    ];
+  },
+  async headers() {
+    return [
       {
-        protocol: "https",
-        hostname: "www.fernandotazon.com.es",
-        pathname: "/**",
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
       },
       {
-        protocol: "https",
-        hostname: "isspllab.com",
-        pathname: "/**",
+        source: "/api/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex" }],
       },
       {
-        protocol: "https",
-        hostname: "www.pharmsky.com.au",
-        pathname: "/**",
+        source: "/images/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
-    ],
+    ];
   },
 };
 
 export default withMDX(nextConfig);
-

@@ -18,7 +18,7 @@ const stages = [
   },
   {
     title: "Stability & Compatibility Studies",
-    desc: "ICH-compliant stability chambers, packaging compatibility and shelf-life determination.",
+    desc: "Stability protocol design to ICH Q1A(R2), packaging compatibility and shelf-life assessment.",
   },
   {
     title: "Dossier Preparation",
@@ -83,8 +83,8 @@ export function ProcessSection() {
           </p>
         </div>
         <div className="glass-card p-6 text-sm text-black/55">
-          Vertical timeline for reliability on mobile, with a scroll-drawn line
-          and stage nodes that fill as you progress.
+          Each stage ends with documented deliverables, so you can stop, review
+          or bring work in-house at any point.
         </div>
       </div>
 
@@ -110,7 +110,7 @@ export function ProcessSection() {
               return (
                 <motion.div
                   key={s.title}
-                  initial={{ opacity: 0, y: 18 }}
+                  initial={{ opacity: 1, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-10% 0px -10% 0px" }}
                   transition={{ duration: 0.7, ease: [0.17, 0.17, 0.43, 1] }}

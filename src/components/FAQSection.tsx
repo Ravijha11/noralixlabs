@@ -1,31 +1,29 @@
-"use client";
-
-import * as React from "react";
+import Link from "next/link";
 
 const faqs = [
   {
-    q: "What pharmaceutical development services does Noralixlabs offer?",
-    a: "We offer formulation development, analytical method validation, stability studies, packaging compatibility, vendor qualification, CTD/eCTD dossier preparation, and technology transfer — covering all dosage forms from tablets to injectables.",
+    q: "What pharmaceutical development services does Noralix Labs offer?",
+    a: "Formulation development, analytical method development and validation, stability studies, packaging compatibility, API and excipient vendor qualification, CTD Module 3 quality documentation and technology transfer support.",
   },
   {
-    q: "What dosage forms does Noralixlabs develop?",
-    a: "Tablets, capsules, injectable formulations, semi-solids (ointments/creams/gels), liquid orals (syrups/suspensions/solutions), and dry powders & sachets.",
+    q: "Which dosage forms does Noralix Labs develop?",
+    a: "Tablets, capsules, injectables, semi-solids (ointments, creams and gels), liquid orals (syrups, suspensions and solutions), and dry powders and sachets.",
   },
   {
-    q: "Is Noralixlabs ICH compliant?",
-    a: "Yes — all work is aligned to ICH Q1A(R2) for stability, ICH Q2(R1) for analytical validation, and ICH Q8-Q11 for pharmaceutical development.",
+    q: "Which ICH guidelines does your work follow?",
+    a: "Our work is planned against the relevant ICH guidelines: ICH Q1A(R2) and Q1B for stability, ICH Q2(R2) and Q14 for analytical procedures, and ICH Q8 to Q11 for pharmaceutical development and quality systems.",
   },
   {
-    q: "Does Noralixlabs prepare CTD and eCTD dossiers?",
-    a: "Yes. We compile CTD Modules 1-5 and format eCTD submissions for FDA, EMA, CDSCO, and WHO regulatory filings.",
+    q: "Do you prepare CTD and eCTD dossiers?",
+    a: "We prepare CTD-format quality documentation (Module 3) and support dossier compilation in the format your target authority requires. Tell us your target markets and we will confirm what we can provide.",
   },
   {
-    q: "Can Noralixlabs support technology transfer?",
-    a: "Yes. We provide complete tech transfer documentation and scale-up support from development to commercial manufacturing.",
+    q: "Can Noralix Labs support technology transfer?",
+    a: "Yes. We prepare technology transfer documentation and support scale-up from development batches toward the receiving manufacturing site.",
   },
   {
     q: "How do I get started?",
-    a: "Fill out our contact form with your molecule details and target market. We respond within 24 hours.",
+    a: "Send a request through the contact or RFQ form with your molecule, dosage form, development stage and target market. We reply by email with next steps.",
   },
 ] as const;
 
@@ -40,8 +38,13 @@ export function FAQSection() {
           Frequently Asked Questions About Our Pharma CRO Services
         </h2>
         <p className="max-w-2xl text-black/55">
-          Quick answers about our pharmaceutical development capabilities, ICH
-          alignment, and regulatory deliverables.
+          Quick answers about our pharmaceutical development services, the ICH
+          guidelines we work to and our documentation deliverables. Still have a
+          question?{" "}
+          <Link href="/contact" className="text-[#00a89a] hover:underline">
+            Contact us
+          </Link>
+          .
         </p>
       </div>
 
@@ -49,9 +52,7 @@ export function FAQSection() {
         {faqs.map((item) => (
           <details key={item.q} className="group p-6">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-6">
-              <span className="text-base font-semibold text-[#0b1a14]">
-                {item.q}
-              </span>
+              <h3 className="text-base font-semibold text-[#0b1a14]">{item.q}</h3>
               <span
                 className="inline-flex h-9 w-9 flex-none items-center justify-center rounded-full border border-black/10 text-[#0b1a14]/70 transition group-open:border-[#00c4b4]/50 group-open:text-[#00c4b4]"
                 aria-hidden="true"

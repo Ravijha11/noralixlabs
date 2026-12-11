@@ -27,7 +27,8 @@ export function Section({
 }
 
 export const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  // Slide only: content stays visible (opacity 1) so it counts for LCP and never hides from crawlers.
+  hidden: { opacity: 1, y: 16 },
   show: { opacity: 1, y: 0 },
 };
 

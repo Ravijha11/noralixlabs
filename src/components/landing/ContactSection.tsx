@@ -1,14 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useSearchParams } from "next/navigation";
 import * as React from "react";
-import { Suspense } from "react";
 
 import { getContactInquiryFromSlug } from "@/lib/site";
 import { CONTACT_PROJECT_STAGES, CONTACT_SERVICE_INTERESTS } from "@/lib/inquiries";
 
-const CONTACT_IMAGE = "/images/pharma-contact.png";
+const CONTACT_IMAGE = "/images/lab-bench.webp";
 
 const TRUST_BADGES = [
   "ICH-aligned development",
@@ -24,11 +22,12 @@ type SubmitStatus = "idle" | "submitting" | "success" | "error";
 const SUBMIT_TIMEOUT_MS = 30_000;
 
 function ContactSectionInner({ standalone = false }: { standalone?: boolean }) {
-  const searchParams = useSearchParams();
+  const Heading = standalone ? "h1" : "h2";
   const messageRef = React.useRef<HTMLTextAreaElement>(null);
 
+  // Read ?from= on the client only, so the section itself renders on the server.
   React.useEffect(() => {
-    const from = searchParams.get("from");
+    const from = new URLSearchParams(window.location.search).get("from");
     if (!from) return;
     const inquiry = getContactInquiryFromSlug(from);
     if (!inquiry) return;
@@ -39,7 +38,7 @@ function ContactSectionInner({ standalone = false }: { standalone?: boolean }) {
     field.value = inquiry;
     field.focus({ preventScroll: true });
     field.scrollIntoView({ behavior: "smooth", block: "center" });
-  }, [searchParams]);
+  }, []);
   const [status, setStatus] = React.useState<SubmitStatus>("idle");
   const [error, setError] = React.useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = React.useState<Record<string, string>>({});
@@ -130,7 +129,7 @@ function ContactSectionInner({ standalone = false }: { standalone?: boolean }) {
       >
         <Image
           src={CONTACT_IMAGE}
-          alt="Pharmaceutical laboratory with scientists conducting quality analysis"
+          alt="Gloved hand preparing samples on a laboratory bench"
           fill
           priority={standalone}
           sizes="(max-width: 1024px) 100vw, 50vw"
@@ -161,15 +160,15 @@ function ContactSectionInner({ standalone = false }: { standalone?: boolean }) {
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-600">
             Contact
           </p>
-          <h2
+          <Heading
             id="contact-heading"
             className="mt-3 font-[var(--font-serif)] text-3xl tracking-tight text-slate-900 sm:text-4xl lg:text-[2.35rem] lg:leading-tight"
           >
             Partner with our pharmaceutical development team
-          </h2>
+          </Heading>
           <p className="mt-4 max-w-lg text-base leading-relaxed text-slate-600">
-            Share your project stage and service needs. Our scientists will respond with a
-            tailored development pathway for your dosage form and regulatory goals.
+            Share your project stage and service needs. We will reply by email with a
+            proposed development pathway for your dosage form and target market.
           </p>
 
           <ul className="mt-5 flex flex-wrap gap-2" aria-label="Key capabilities">
@@ -399,26 +398,6 @@ function ContactSectionInner({ standalone = false }: { standalone?: boolean }) {
   );
 }
 
-function ContactSectionFallback({ standalone = false }: { standalone?: boolean }) {
-  const sectionHeight = standalone
-    ? "lg:min-h-[calc(100dvh-4rem)]"
-    : "lg:min-h-screen";
-
-  return (
-    <article
-      aria-hidden
-      className={`flex w-full animate-pulse flex-col bg-slate-50 lg:grid lg:grid-cols-2 ${sectionHeight}`}
-    >
-      <div className={`order-1 h-[320px] bg-slate-200 md:h-[440px] lg:order-2 lg:h-auto ${sectionHeight}`} />
-      <div className={`order-2 bg-slate-100 px-4 py-10 lg:order-1 ${sectionHeight}`} />
-    </article>
-  );
-}
-
 export function ContactSection({ standalone = false }: { standalone?: boolean }) {
-  return (
-    <Suspense fallback={<ContactSectionFallback standalone={standalone} />}>
-      <ContactSectionInner standalone={standalone} />
-    </Suspense>
-  );
+  return <ContactSectionInner standalone={standalone} />;
 }

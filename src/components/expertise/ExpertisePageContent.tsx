@@ -11,12 +11,13 @@ import { getContactHrefFromSlug } from "@/lib/site";
 import {
   EXPERTISE_CAPABILITIES,
   EXPERTISE_IMAGE_FALLBACK,
+  expertiseImageAlt,
   expertiseItems,
   type ExpertiseItem,
 } from "@/lib/expertise";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 28 },
+  hidden: { opacity: 1, y: 16 },
   show: {
     opacity: 1,
     y: 0,
@@ -103,8 +104,8 @@ export function ExpertiseSectionBlock({
           >
             <ExpertiseImage
               src={item.image}
-              alt={`${item.title} pharmaceutical development`}
-              priority={item.index === 0}
+              alt={expertiseImageAlt[item.slug] ?? `${item.title} illustration`}
+              priority={false}
               imageLayout={item.imageLayout}
             />
             <span className="absolute left-3 top-3 text-xs font-semibold tracking-wider text-blue-600/80">
@@ -146,6 +147,22 @@ export function ExpertiseSectionBlock({
                 ))}
               </ul>
             </div>
+
+            <p className="text-sm text-slate-600">
+              Related:{" "}
+              <Link href="/services#formulation-development" className="text-blue-700 hover:underline">
+                formulation development
+              </Link>
+              ,{" "}
+              <Link href="/services#analytical-methods" className="text-blue-700 hover:underline">
+                analytical methods
+              </Link>{" "}
+              and{" "}
+              <Link href="/services#stability-studies" className="text-blue-700 hover:underline">
+                stability studies
+              </Link>
+              .
+            </p>
 
             <div className="flex flex-wrap gap-2 pt-2">
               {EXPERTISE_CAPABILITIES.map((chip) => (
@@ -206,10 +223,10 @@ export function ExpertiseHomeSection() {
               </p>
             </div>
             <Link
-              href="/expertise"
+              href="/dosage-forms"
               className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 text-sm font-semibold text-slate-800 shadow-sm transition-colors duration-200 hover:border-blue-200 hover:text-blue-700"
             >
-              View all expertise
+              View all dosage forms
               <ArrowRight className="h-4 w-4" aria-hidden />
             </Link>
           </motion.div>
@@ -233,7 +250,7 @@ export function ExpertisePageContent() {
             animate="show"
           >
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
-              Noralix Labs · Expertise
+              Noralix Labs · Dosage forms
             </p>
             <h1 className="font-[var(--font-serif)] text-4xl tracking-tight text-slate-900 sm:text-5xl lg:text-[3.25rem] lg:leading-tight">
               Pharmaceutical dosage form development, built for scale-up and
@@ -267,8 +284,12 @@ export function ExpertisePageContent() {
                 Ready to discuss your dosage form and development stage?
               </h2>
               <p className="text-slate-300">
-                Share your target product profile and timelines — we will propose
-                a scope aligned to ICH guidance and your regulatory pathway.
+                Share your target product profile and timelines. We will propose
+                a scope aligned to ICH guidance and your regulatory pathway, drawing on our{" "}
+                <Link href="/services" className="underline underline-offset-2 hover:text-white">
+                  development services
+                </Link>
+                .
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row md:justify-end">

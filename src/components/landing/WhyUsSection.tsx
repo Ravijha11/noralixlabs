@@ -13,7 +13,7 @@ const items = [
   {
     num: "02",
     title: "Regulatory Compliant",
-    desc: "ICH/CTD/eCTD-oriented execution and documentation to reduce downstream rework.",
+    desc: "ICH-guided execution with CTD Module 3-ready documentation and documentation to reduce downstream rework.",
     Icon: ClipboardCheck,
   },
   {
@@ -52,7 +52,7 @@ export function WhyUsSection() {
             <motion.div
               key={title}
               className="glass-card relative overflow-hidden p-7"
-              initial={{ opacity: 0, y: 18 }}
+              initial={{ opacity: 1, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, ease: [0.17, 0.17, 0.43, 1] }}

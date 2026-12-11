@@ -1,16 +1,25 @@
 import { dosageForms, type DosageForm } from "@/lib/content";
 
-/** Fallback when section image is not yet uploaded to public/images/expertise/ */
-export const EXPERTISE_IMAGE_FALLBACK = "/images/pharma-contact.png";
+/** Fallback image (compressed WebP in public/images). */
+export const EXPERTISE_IMAGE_FALLBACK = "/images/lab-bench.webp";
 
 const expertiseImageBySlug: Record<string, string> = {
-  tablets: "/images/expertise/ChatGPT Image May 17, 2026, 09_31_50 PM.png",
-  capsules: "/images/expertise/ChatGPT Image May 17, 2026, 09_21_30 PM.png",
-  injectables: "/images/expertise/ChatGPT Image May 17, 2026, 09_36_14 PM.png",
-  "semi-solids": "/images/expertise/ChatGPT Image May 17, 2026, 09_39_42 PM.png",
-  "liquid-orals": "/images/expertise/ChatGPT Image May 17, 2026, 09_44_13 PM.png",
-  "dry-powders-sachets":
-    "/images/expertise/ChatGPT Image May 17, 2026, 09_45_10 PM.png",
+  tablets: "/images/dosage-forms/tablets.webp",
+  capsules: "/images/dosage-forms/capsules.webp",
+  injectables: "/images/dosage-forms/injectables.webp",
+  "semi-solids": "/images/dosage-forms/semi-solids.webp",
+  "liquid-orals": "/images/dosage-forms/liquid-orals.webp",
+  "dry-powders-sachets": "/images/dosage-forms/dry-powders-sachets.webp",
+};
+
+/** Honest descriptions of the illustrations (they are illustrations, not photos of our lab). */
+export const expertiseImageAlt: Record<string, string> = {
+  tablets: "Illustration of coated and uncoated tablets on a laboratory bench",
+  capsules: "Illustration of an HPMC capsule",
+  injectables: "Illustration of injectable vials and a syringe",
+  "semi-solids": "Illustration of an ointment jar, a cream tube and a gel bottle",
+  "liquid-orals": "Illustration of oral solution, syrup and suspension bottles",
+  "dry-powders-sachets": "Illustration of a sachet and free-flowing powder",
 };
 
 export const EXPERTISE_CAPABILITIES = [

@@ -1,37 +1,15 @@
 "use client";
 
 import * as React from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import { Reveal } from "@/components/landing/Section";
-import { SlicedRevealImage } from "@/components/landing/SlicedRevealImage";
+import Image from "next/image";
+import Link from "next/link";
 
-function useCountUp(target: number, startWhen: boolean) {
-  const [value, setValue] = React.useState(0);
-
-  React.useEffect(() => {
-    if (!startWhen) return;
-    const start = performance.now();
-    const duration = 900;
-
-    let raf = 0;
-    function tick(now: number) {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setValue(Math.round(eased * target));
-      if (t < 1) raf = requestAnimationFrame(tick);
-    }
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [startWhen, target]);
-
-  return value;
-}
-
-export function AboutSection() {
+export function AboutSection({ headingAs = "h2" }: { headingAs?: "h1" | "h2" }) {
+  const Heading = headingAs;
   const ref = React.useRef<HTMLDivElement | null>(null);
-  const inView = useInView(ref, { margin: "-20% 0px -20% 0px", once: true });
 
-  const dosage = useCountUp(6, inView);
 
   return (
     <div ref={ref} className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6 lg:px-8">
@@ -40,22 +18,24 @@ export function AboutSection() {
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="glass-card overflow-hidden sm:col-span-2">
               <div className="relative aspect-[16/9] w-full">
-                <SlicedRevealImage
-                  src="https://www.fernandotazon.com.es/wp-content/uploads/2017/01/image.jpg"
-                  alt="Pharmaceutical laboratory scientist performing analytical testing"
-                  trigger={inView}
-                  className="absolute inset-0"
+                <Image
+                  src="/images/lab-bench.webp"
+                  alt="Gloved hand preparing samples on a laboratory bench"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.35),rgba(0,0,0,0.0)_55%)]" />
               </div>
             </div>
             <div className="glass-card overflow-hidden">
               <div className="relative aspect-[4/3] w-full">
-                <SlicedRevealImage
-                  src="https://isspllab.com/wp-content/uploads/2023/05/Physicochemical-Testing-Services-scaled-1.jpg"
-                  alt="Physicochemical testing services laboratory"
-                  trigger={inView}
-                  className="absolute inset-0"
+                <Image
+                  src="/images/dosage-forms/tablets.webp"
+                  alt="Illustration of coated and uncoated tablets"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 25vw"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.28),rgba(0,0,0,0.0)_60%)]" />
               </div>
@@ -63,11 +43,12 @@ export function AboutSection() {
 
             <div className="glass-card overflow-hidden">
               <div className="relative aspect-[4/3] w-full">
-                <SlicedRevealImage
-                  src="https://www.pharmsky.com.au/wp-content/uploads/2024/05/ich-stability-img.jpg"
-                  alt="ICH stability study chambers and samples"
-                  trigger={inView}
-                  className="absolute inset-0"
+                <Image
+                  src="/images/dosage-forms/injectables.webp"
+                  alt="Illustration of injectable vials and a syringe"
+                  fill
+                  sizes="(max-width: 640px) 100vw, 25vw"
+                  className="object-cover"
                 />
                 <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(0,0,0,0.28),rgba(0,0,0,0.0)_60%)]" />
               </div>
@@ -75,20 +56,20 @@ export function AboutSection() {
 
             <div className="glass-card p-6">
               <div className="text-4xl font-semibold text-[#0b1a14]">
-                {dosage}+
+                6
               </div>
               <div className="mt-1 text-sm text-black/55">
                 Dosage Form Categories
               </div>
             </div>
             <div className="glass-card p-6">
-              <div className="text-4xl font-semibold text-[#0b1a14]">ICH Q1–Q14</div>
-              <div className="mt-1 text-sm text-black/55">Guidelines Covered</div>
+              <div className="text-4xl font-semibold text-[#0b1a14]">ICH Q1A–Q14</div>
+              <div className="mt-1 text-sm text-black/55">Guidelines our work is aligned to</div>
             </div>
             <div className="glass-card p-6 sm:col-span-2">
               <div className="text-4xl font-semibold text-[#0b1a14]">CTD/eCTD</div>
               <div className="mt-1 text-sm text-black/55">
-                Dossier Format Expertise
+                Module 3 quality documentation support
               </div>
             </div>
           </div>
@@ -96,14 +77,31 @@ export function AboutSection() {
 
         <Reveal>
           <div className="space-y-5">
-            <h2 className="text-balance font-[var(--font-serif)] text-4xl tracking-tight">
-              A partner built for modern development programs.
-            </h2>
+            <Heading className="text-balance font-[var(--font-serif)] text-4xl tracking-tight">
+              About Noralix Labs: a pharmaceutical development partner for generic pharma
+            </Heading>
             <p className="text-pretty text-black/55">
-              We are a pharmaceutical product development company providing
-              comprehensive and flexible support ranging from partial assistance
-              to complete end-to-end technology solutions — from product
-              development to commercialization.
+              Noralix Labs is a pharmaceutical product development company in India.
+              We support small and mid-size generic pharma companies with
+              formulation development, analytical method development and
+              validation, stability studies, packaging compatibility and CTD
+              Module 3 documentation, from a single workstream to a complete
+              development program.
+            </p>
+            <p className="text-pretty text-black/55">
+              See our{" "}
+              <Link href="/services" className="text-[#00a89a] underline-offset-2 hover:underline">
+                pharmaceutical development services
+              </Link>
+              , the{" "}
+              <Link href="/dosage-forms" className="text-[#00a89a] underline-offset-2 hover:underline">
+                dosage forms we develop
+              </Link>{" "}
+              and how we approach{" "}
+              <Link href="/quality" className="text-[#00a89a] underline-offset-2 hover:underline">
+                quality and data integrity
+              </Link>
+              .
             </p>
             <div className="flex flex-wrap gap-3">
               {[
@@ -116,7 +114,7 @@ export function AboutSection() {
                 <motion.span
                   key={t}
                   className="rounded-full border border-black/10 bg-white/70 px-3 py-1 text-xs text-black/65"
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 1, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6 }}

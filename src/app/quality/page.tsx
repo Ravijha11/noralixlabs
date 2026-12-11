@@ -3,18 +3,22 @@ import Link from "next/link";
 
 import { Container } from "@/components/site/container";
 import { PageHeader, PageSection, PageShell } from "@/components/site/page-shell";
+import { JsonLd } from "@/components/seo/StructuredData";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Quality & Compliance",
+export const metadata: Metadata = pageMetadata({
+  title: "Quality and Data Integrity Approach",
   description:
-    "Quality-focused execution with regulatory-aligned documentation, ICH-guided stability thinking, and a data integrity mindset.",
-};
+    "How Noralix Labs approaches quality: documentation-first development, ICH-guided stability design, analytical rigour and data integrity (ALCOA+).",
+  path: "/quality",
+});
 
 export default function QualityPage() {
   return (
     <PageShell>
+      <JsonLd data={breadcrumbJsonLd([{ name: "Quality", path: "/quality" }])} />
       <PageHeader
-        title="Quality & compliance mindset"
+        title="Quality and data integrity approach"
         description="We emphasize scientifically sound decisions, clear documentation, and practices aligned to ICH and regulatory expectations—while respecting confidentiality and project constraints."
         actions={
           <>
@@ -42,7 +46,7 @@ export default function QualityPage() {
               },
               {
                 title: "Analytical rigor",
-                body: "Method development and validation support with traceability and clarity in mind.",
+                body: "Method development and validation aligned to ICH Q2(R2) and ICH Q14, with traceability and clarity in mind.",
               },
               {
                 title: "Data integrity mindset",
@@ -53,9 +57,7 @@ export default function QualityPage() {
                 key={item.title}
                 className="rounded-2xl border bg-card p-6 shadow-sm"
               >
-                <div className="text-lg font-semibold tracking-tight">
-                  {item.title}
-                </div>
+                <h2 className="text-lg font-semibold tracking-tight">{item.title}</h2>
                 <p className="mt-2 text-sm text-muted-foreground">{item.body}</p>
               </div>
             ))}
@@ -64,11 +66,19 @@ export default function QualityPage() {
           <div className="mt-10 rounded-3xl border bg-muted/30 p-8">
             <div className="grid gap-6 md:grid-cols-2 md:items-center">
               <div className="space-y-2">
-                <div className="text-sm font-medium">Confidentiality</div>
+                <h2 className="text-sm font-medium">Confidentiality</h2>
                 <p className="text-sm text-muted-foreground">
                   We can share only non-confidential capability information on the
                   website. Project details can be shared securely through the RFQ
-                  process.
+                  process. See the{" "}
+                  <Link href="/services" className="underline underline-offset-2">
+                    services we offer
+                  </Link>{" "}
+                  and our{" "}
+                  <Link href="/blog/analytical-method-validation-ich-q2" className="underline underline-offset-2">
+                    method validation checklist
+                  </Link>
+                  .
                 </p>
               </div>
               <div className="flex flex-col gap-3 sm:flex-row md:justify-end">

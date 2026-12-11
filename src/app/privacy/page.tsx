@@ -2,18 +2,22 @@ import type { Metadata } from "next";
 
 import { Container } from "@/components/site/container";
 import { PageHeader, PageSection, PageShell } from "@/components/site/page-shell";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+// Kept noindex until the policy text has legal sign-off (see docs/seo).
+export const metadata: Metadata = pageMetadata({
   title: "Privacy Policy",
-  description: "Privacy policy for Noralix Labs website.",
-};
+  description: "How Noralix Labs handles information submitted through this website.",
+  path: "/privacy",
+  noindex: true,
+});
 
 export default function PrivacyPage() {
   return (
     <PageShell>
       <PageHeader
         title="Privacy Policy"
-        description="This is a template. Replace with your legal privacy policy before launch."
+        description="How Noralix Labs handles information submitted through this website."
       />
       <PageSection>
         <Container className="prose prose-zinc max-w-none dark:prose-invert">

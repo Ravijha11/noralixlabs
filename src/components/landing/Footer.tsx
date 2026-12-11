@@ -3,11 +3,19 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const navLinks = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/expertise", label: "Expertise" },
+  { href: "/services", label: "Development services" },
+  { href: "/dosage-forms", label: "Dosage forms" },
+  { href: "/quality", label: "Quality approach" },
+  { href: "/blog", label: "Guides" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
+] as const;
+
+const serviceLinks = [
+  { href: "/services#formulation-development", label: "Formulation development" },
+  { href: "/services#analytical-methods", label: "Analytical method validation" },
+  { href: "/services#stability-studies", label: "Stability studies" },
+  { href: "/services#regulatory-dossiers", label: "Dossier & tech transfer" },
 ] as const;
 
 const linkClassName =
@@ -42,7 +50,7 @@ export function Footer() {
 
       <div className="relative mx-auto w-full max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
         <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
-          <div className="space-y-4 sm:col-span-2 lg:col-span-5">
+          <div className="space-y-4 sm:col-span-2 lg:col-span-3">
             <Link href="/" className="inline-block" aria-label="Noralix Labs home">
               <Image
                 src="/logo.png"
@@ -56,14 +64,30 @@ export function Footer() {
               Translating science into solutions
             </p>
             <p className="max-w-md text-sm leading-relaxed text-slate-600">
-              Pharmaceutical product development — scientifically sound, regulatory
-              compliant, and cost-effective CRO services from India.
+              Pharmaceutical product development from India: formulation, analytical
+              method validation, stability studies and CTD Module 3 documentation
+              for small and mid-size pharma companies.
             </p>
           </div>
 
           <div className="lg:col-span-2">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
-              Navigate
+              Services
+            </p>
+            <ul className="mt-4 space-y-2.5">
+              {serviceLinks.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className={linkClassName}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-600">
+              Company
             </p>
             <ul className="mt-4 space-y-2.5">
               {navLinks.map((link) => (
@@ -84,7 +108,7 @@ export function Footer() {
               Share your project details and our team will respond via the contact form.
             </p>
             <Link
-              href="/contact"
+              href="/rfq"
               className="mt-6 inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 text-sm font-semibold text-white shadow-md shadow-blue-600/15 transition-colors duration-200 hover:bg-blue-700"
             >
               Get a quote
@@ -118,8 +142,8 @@ export function Footer() {
 
         <div className="mt-12 border-t border-slate-200 pt-6 text-center text-xs text-slate-500 sm:text-left">
           <p>
-            ICH-aligned development · Regulatory-ready documentation · End-to-end CRO
-            support
+            ICH-guided development · CTD Module 3 documentation · Formulation to
+            technology transfer
           </p>
         </div>
       </div>

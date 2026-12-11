@@ -1,0 +1,27 @@
+# Noralix Labs
+
+> Noralix Labs (Noralix Labs Pvt Ltd) is a pharmaceutical product development company in India. It supports small and mid-size generic pharmaceutical companies with formulation development, analytical method development and validation, stability studies, packaging compatibility, API and excipient vendor qualification, CTD Module 3 quality documentation and technology transfer.
+
+Dosage forms covered: tablets, capsules, injectables, semi-solids (ointments, creams, gels), liquid orals (solutions, syrups, suspensions), dry powders and sachets. Work is planned against the relevant ICH guidelines (Q1A(R2), Q1B, Q2(R2), Q14, Q8–Q11). Enquiries go through the contact or request-for-quote forms; the company replies by email.
+
+## Services
+
+- [Pharmaceutical development services](https://www.noralixlabs.com/services): formulation, analytical methods, packaging compatibility, vendor qualification, cost-reduction reformulation, granules/pellets, stability studies, dossier and technology transfer support
+- [Dosage form development](https://www.noralixlabs.com/dosage-forms): tablets, capsules, injectables, semi-solids, liquid orals, dry powders and sachets
+- [Quality and data integrity approach](https://www.noralixlabs.com/quality)
+- [Request a quote](https://www.noralixlabs.com/rfq)
+- [Contact](https://www.noralixlabs.com/contact)
+
+## Guides
+
+- [ICH Q1A(R2) stability studies guide](https://www.noralixlabs.com/blog/ich-q1a-stability-studies-guide)
+- [Analytical method validation under ICH Q2(R2) and Q14](https://www.noralixlabs.com/blog/analytical-method-validation-ich-q2)
+- [CTD vs eCTD dossier formats](https://www.noralixlabs.com/blog/ctd-vs-ectd-dossier-guide)
+- [Tablet formulation development process](https://www.noralixlabs.com/blog/tablet-formulation-development-process)
+- [Pharmaceutical technology transfer guide](https://www.noralixlabs.com/blog/pharmaceutical-technology-transfer-guide)
+- [How to choose a pharmaceutical development CRO](https://www.noralixlabs.com/blog/how-to-choose-pharmaceutical-cro)
+
+## Optional
+
+- [About Noralix Labs](https://www.noralixlabs.com/about)
+- [All guides](https://www.noralixlabs.com/blog)
