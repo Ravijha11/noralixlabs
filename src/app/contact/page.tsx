@@ -10,7 +10,6 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Contact Noralix Labs about formulation, analytical, stability or dossier work. Share your dosage form, stage and target market and we will reply by email.",
   path: "/contact",
-  ogHeadline: "Contact Noralix Labs",
 });
 
 /* Phone, WhatsApp, email and address appear only when the owner has supplied them (docs/redesign/OWNER_INPUTS.md, section 1). */

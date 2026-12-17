@@ -364,6 +364,7 @@ export const servicePages: ServicePage[] = [
     guides: [
       { href: "/blog/pharmaceutical-technology-transfer-guide", label: "Technology transfer in the pharmaceutical industry" },
       { href: "/blog/tablet-formulation-development-process", label: "Tablet formulation development process" },
+      { href: "/blog/cdmo-services-explained", label: "CDMO, CRO, CMO or development partner: which one you need" },
     ],
   },
 ];

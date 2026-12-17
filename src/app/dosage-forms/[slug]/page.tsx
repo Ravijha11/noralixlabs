@@ -5,11 +5,12 @@ import { notFound } from "next/navigation";
 import { getDosageForm } from "@/components/medicine/content";
 import { MedicineRoot, MedicineViewport, ModelNote, OpenButton, PartDetail, PartTable } from "@/components/medicine/MedicineStage";
 import { PHOTO_FORMS } from "@/components/medicine/photos";
+import { JsonLd } from "@/components/seo/StructuredData";
 import { ButtonLink, TextLink } from "@/components/site/buttons";
 import { NextStep, PageIntro, Panel, RowList, RuleList, SiteFrame, SpecTable, Split } from "@/components/site/frame";
 import { dosageFormPages, dosageFormPath, getDosageFormPage } from "@/content/dosage-forms";
 import { getServicePage, servicePagePath } from "@/content/services";
-import { pageMetadata } from "@/lib/seo";
+import { ORG_ID, absoluteUrl, pageMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return dosageFormPages.map((page) => ({ slug: page.slug }));
@@ -25,7 +26,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: page.title,
     description: page.description,
     path: dosageFormPath(page.slug),
-    ogHeadline: page.h1,
   });
 }
 
@@ -42,8 +42,20 @@ export default async function DosageFormPage({ params }: { params: Promise<{ slu
   const quoteHref = `/rfq?dosage_form=${page.rfqValue}`;
   const others = dosageFormPages.filter((other) => other.slug !== page.slug);
 
+  const serviceJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${absoluteUrl(path)}#service`,
+    name: page.h1,
+    serviceType: page.title,
+    description: page.description,
+    url: absoluteUrl(path),
+    provider: { "@id": ORG_ID },
+  };
+
   return (
     <SiteFrame>
+      <JsonLd data={serviceJsonLd} />
       <PageIntro
         title={page.h1}
         crumbName={page.name}

@@ -10,7 +10,6 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Sample structures of a formulation development report, an analytical validation report and a CTD Module 3 quality section. Contents lists only, no client data.",
   path: "/sample-documents",
-  ogHeadline: "Sample document structures",
 });
 
 export default function SampleDocumentsPage() {
@@ -74,6 +73,9 @@ export default function SampleDocumentsPage() {
       <Panel aria-labelledby="note-title">
         <Split heading="What changes from project to project" headingId="note-title">
           <p>Headings change with the product and the market you file in. The proposal lists the documents for your project before work starts.</p>
+          <p>
+            <TextLink href="/blog/ctd-vs-ectd-dossier-guide">CTD vs eCTD dossier formats</TextLink>
+          </p>
         </Split>
       </Panel>
 

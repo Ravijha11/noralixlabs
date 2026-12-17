@@ -2,7 +2,21 @@
 
 > Noralix Labs (Noralix Labs Pvt Ltd) is a pharmaceutical product development company in India. It supports small and mid-size generic pharmaceutical companies with formulation development, analytical method development and validation, stability studies, packaging compatibility, API and excipient vendor qualification, CTD Module 3 quality documentation and technology transfer.
 
-Dosage forms covered: tablets, capsules, injectables, semi-solids (ointments, creams, gels), liquid orals (solutions, syrups, suspensions), dry powders and sachets. Work is planned against the relevant ICH guidelines (Q1A(R2), Q1B, Q2(R2), Q14, Q8–Q11). Enquiries go through the contact or request-for-quote forms; the company replies by email.
+Dosage forms covered: tablets, capsules, injectables, semi-solids (ointments, creams, gels), liquid orals (solutions, syrups, suspensions), dry powders and sachets. Work is aligned to these ICH guidelines: Q1A(R2), Q1B, Q2(R2), Q3A and Q3B, Q6A, Q8(R2), Q9(R1), Q10, Q14 and M4Q. Enquiries go through the contact or request-for-quote forms; the company replies by email.
+
+## What Noralix Labs does not do
+
+- No commercial batches. The client's manufacturing site makes them; Noralix Labs prepares the documents that let it make and test the product the way it was developed.
+- No clinical or BA/BE studies. Bioanalytical methods for those studies are outside its scope as well.
+- No sterile manufacturing. Injectable projects cover formulation and analytical development only.
+
+## Contact
+
+- Phone: +91 96306 93905
+- Email: ojha.pharma@yahoo.com
+- Country: India
+- [Request a quote](https://www.noralixlabs.com/rfq): dosage form, development stage and target markets; the reply is a written proposal with scope, deliverables and what is needed from the client
+- [Contact form](https://www.noralixlabs.com/contact): for a question before a quote
 
 ## Services
 
@@ -22,8 +36,6 @@ Dosage forms covered: tablets, capsules, injectables, semi-solids (ointments, cr
 - [How a development project runs](https://www.noralixlabs.com/how-we-work): the five steps, confidentiality, records and what to prepare
 - [Sample documents](https://www.noralixlabs.com/sample-documents): contents lists of a development report, a validation report and a Module 3 quality section
 - [Quality and data integrity approach](https://www.noralixlabs.com/quality)
-- [Request a quote](https://www.noralixlabs.com/rfq)
-- [Contact](https://www.noralixlabs.com/contact)
 
 ## Guides
 

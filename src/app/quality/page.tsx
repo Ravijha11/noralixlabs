@@ -3,6 +3,7 @@ import Link from "next/link";
 
 import { ButtonLink, TextLink } from "@/components/site/buttons";
 import { NextStep, PageIntro, Panel, RuleList, SiteFrame, SpecTable, Split } from "@/components/site/frame";
+import { servicePagePath } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -94,8 +95,9 @@ export default function QualityPage() {
               "A cross-reference table linking each Module 3 section to its source report",
             ]}
           />
-          <p>
+          <p className="d-actions">
             <TextLink href="/sample-documents">See how our reports are organised</TextLink>
+            <TextLink href={servicePagePath("analytical-method-development-validation")}>Analytical method development and validation</TextLink>
           </p>
         </Split>
       </Panel>

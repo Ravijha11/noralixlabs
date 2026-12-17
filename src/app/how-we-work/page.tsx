@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 
 import { ButtonLink, TextLink } from "@/components/site/buttons";
 import { LimitsList, NextStep, PageIntro, Panel, RowList, SiteFrame, SpecTable, Split } from "@/components/site/frame";
-import { processSteps } from "@/content/services";
+import { processSteps, servicePagePath } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -10,7 +10,6 @@ export const metadata: Metadata = pageMetadata({
   description:
     "How a project with Noralix Labs runs: confidentiality agreement, written proposal, agreed protocol, recorded data, and the documents you receive at the end.",
   path: "/how-we-work",
-  ogHeadline: "How a development project runs",
 });
 
 /* The five steps are the approved text in src/content/services.ts. The names are added here. */
@@ -107,6 +106,7 @@ export default function HowWeWorkPage() {
             rows={[
               { href: "/sample-documents", title: "Sample documents", text: "How a development report, a validation report and a Module 3 quality section are organised." },
               { href: "/services", title: "Services", text: "Formulation, analytical methods, stability studies, dossier preparation and technology transfer." },
+              { href: servicePagePath("formulation-development"), title: "Formulation development", text: "The formula, the process, and the report that records why they are what they are." },
               { href: "/blog/how-to-choose-pharmaceutical-cro", title: "How to choose a development partner", text: "Seven questions to ask before you sign." },
             ]}
           />

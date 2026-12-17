@@ -76,7 +76,7 @@ export default function RootLayout({
         </a>
         {/* Without JavaScript, controls that can do nothing are hidden. Their content stays readable. */}
         <noscript>
-          <style>{".redesign [data-needs-js]{display:none!important}"}</style>
+          <style>{".redesign [data-needs-js]{display:none!important}.redesign .d-hero-parts{display:grid!important}"}</style>
         </noscript>
         <GoogleAnalytics />
         <ContactClicks />

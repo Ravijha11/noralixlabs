@@ -10,7 +10,6 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Formulation development, analytical method validation (ICH Q2(R2)), ICH stability studies and CTD Module 3 support for small and mid-size pharma companies.",
   path: "/",
-  ogHeadline: "Pharmaceutical product development for generic pharma",
 });
 
 export default function Home() {

@@ -89,6 +89,7 @@ export default function ServicesPage() {
               { href: "/dosage-forms", title: "Dosage forms we develop", text: "Tablets, capsules, injectables, semi-solids, liquid orals, and dry powders and sachets." },
               { href: "/sample-documents", title: "Sample documents", text: "How a development report, a validation report and a Module 3 quality section are organised." },
               { href: "/blog", title: "Development guides", text: "Stability studies, method validation, dossiers and technology transfer, explained." },
+              { href: "/blog/how-to-choose-pharmaceutical-cro", title: "How to choose a development partner", text: "Seven questions to ask before you sign." },
             ]}
           />
         </Split>

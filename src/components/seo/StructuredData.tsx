@@ -1,5 +1,6 @@
 import * as React from "react";
 
+import { site } from "@/content/site";
 import {
   LEGAL_NAME,
   ORG_ID,
@@ -35,15 +36,22 @@ export function StructuredData() {
     logo: {
       "@type": "ImageObject",
       url: `${SITE_URL}/logo.png`,
+      width: 585,
+      height: 180,
     },
     description:
       "Pharmaceutical product development company in India: formulation development, analytical method development and validation, stability studies, packaging compatibility, technology transfer and CTD Module 3 documentation support.",
     address: { "@type": "PostalAddress", addressCountry: "IN" },
+    // The same phone and email the pages show (src/content/site.ts). Left out while they are empty.
+    ...(site.phone ? { telephone: site.phone } : {}),
+    ...(site.email ? { email: site.email } : {}),
     contactPoint: [
       {
         "@type": "ContactPoint",
         contactType: "sales",
         url: `${SITE_URL}/contact`,
+        ...(site.phone ? { telephone: site.phone } : {}),
+        ...(site.email ? { email: site.email } : {}),
         availableLanguage: ["English"],
       },
     ],

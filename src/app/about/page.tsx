@@ -13,7 +13,6 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Noralix Labs is a pharmaceutical product development company in India supporting small and mid-size generic pharma, from formulation to Module 3 documentation.",
   path: "/about",
-  ogHeadline: "About Noralix Labs",
 });
 
 /*
@@ -91,6 +90,7 @@ export default function AboutPage() {
               { href: "/quality", title: "Quality and data integrity", text: "The guidelines we follow and how we keep records." },
               { href: "/sample-documents", title: "Sample documents", text: "How the reports you receive are organised." },
               { href: "/dosage-forms", title: "Dosage forms we develop", text: "The development risks we plan for, form by form." },
+              { href: "/blog/how-to-choose-pharmaceutical-cro", title: "How to choose a development partner", text: "Seven questions to ask before you sign." },
             ]}
           />
         </Split>

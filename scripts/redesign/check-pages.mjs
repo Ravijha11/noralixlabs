@@ -184,7 +184,7 @@ check("Homepage is at most 8,000 px tall at 1,024 px", heights["/"] <= 8000, `${
       });
       if (!ok) broken.push(name);
     }
-    check("Homepage: every medicine offered in the hero has a picture, and a form without pictures is not offered", offered.length >= 2 && broken.length === 0 && !offered.includes("Liquid oral"), "offered: " + offered.join(", ") + "; without a picture: " + (broken.join(", ") || "none"));
+    check("Homepage: all six medicines are offered in the hero, and each has a picture", offered.length === 6 && broken.length === 0 && offered.includes("Liquid oral"), "offered: " + offered.join(", ") + "; without a picture: " + (broken.join(", ") || "none"));
   }
   check("Homepage: the brief's sections are present in order", await page.evaluate(() => {
     const order = [".d-hero", ".d-where", ".d-receive", ".d-scope", ".d-start"].map((s) => document.querySelector(s)?.getBoundingClientRect().top ?? -1);
@@ -207,12 +207,12 @@ check("Homepage is at most 8,000 px tall at 1,024 px", heights["/"] <= 8000, `${
 {
   const { page, close } = await open("/blog/ich-q1a-stability-studies-guide", 1440);
   const facts = await page.evaluate(() => {
-    const links = [...document.querySelectorAll(".d-contents a")].map((a) => a.getAttribute("href").slice(1));
+    const links = [...document.querySelectorAll(".d-contents-side a")].map((a) => a.getAttribute("href").slice(1));
     return { links: links.length, missing: links.filter((id) => !document.getElementById(id)), duplicate: links.length - new Set(links).size, sources: document.querySelectorAll(".d-sources li").length, times: document.querySelectorAll(".d-article-meta time").length };
   });
   check("Guide: every contents link has its heading, with no duplicates", facts.links > 5 && facts.missing.length === 0 && facts.duplicate === 0, JSON.stringify(facts));
   check("Guide: sources and both dates are shown", facts.sources >= 2 && facts.times === 2, JSON.stringify(facts));
-  await page.locator(".d-contents a").nth(3).click();
+  await page.locator(".d-contents-side a").nth(3).click();
   await page.waitForTimeout(400);
   check("Guide: a contents link moves to its heading", await page.evaluate(() => { const id = location.hash.slice(1); const top = document.getElementById(id)?.getBoundingClientRect().top ?? 999; return top >= 0 && top < 200; }));
   await close();

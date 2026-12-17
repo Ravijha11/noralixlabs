@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
 import { ButtonLink, TextLink } from "@/components/site/buttons";
-import { NextStep, PageIntro, RowList, SiteFrame } from "@/components/site/frame";
+import { NextStep, PageIntro, Panel, RowList, SiteFrame, Split } from "@/components/site/frame";
 import { Photo } from "@/components/site/Photo";
 import { dosageFormPages, dosageFormPath } from "@/content/dosage-forms";
+import { servicePagePath, servicePages } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -11,7 +12,6 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Formulation and analytical development for tablets, capsules, injectables, semi-solids, liquid orals, powders and sachets, with transfer-ready documentation.",
   path: "/dosage-forms",
-  ogHeadline: "Dosage form development: tablets to injectables",
 });
 
 export default function DosageFormsPage() {
@@ -59,6 +59,17 @@ export default function DosageFormsPage() {
           />
         </div>
       </section>
+
+      <Panel aria-labelledby="services-title">
+        <Split heading="Services for every dosage form" headingId="services-title">
+          <RowList
+            rows={[
+              ...servicePages.map((service) => ({ href: servicePagePath(service.slug), title: service.name, meta: "Service" })),
+              { href: "/blog/tablet-formulation-development-process", title: "Tablet formulation development process", meta: "Guide" },
+            ]}
+          />
+        </Split>
+      </Panel>
 
       <NextStep />
     </SiteFrame>

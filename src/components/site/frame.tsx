@@ -6,6 +6,7 @@ import { processSteps } from "@/content/services";
 import { breadcrumbJsonLd } from "@/lib/seo";
 
 import { ButtonLink, TextLink } from "./buttons";
+import { PhoneBar } from "./PhoneBar";
 import { SiteFooter } from "./SiteFooter";
 import { SiteHeader } from "./SiteHeader";
 
@@ -26,6 +27,7 @@ export function SiteFrame({ joined = false, children }: { joined?: boolean; chil
         {children}
       </main>
       <SiteFooter />
+      <PhoneBar />
     </div>
   );
 }

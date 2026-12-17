@@ -36,6 +36,8 @@ const nextConfig = {
       // Duplicate pages consolidated into one URL each (permanent, HTTP 308).
       { source: "/expertise", destination: "/dosage-forms", permanent: true },
       { source: "/capabilities", destination: "/services", permanent: true },
+      // Social images used to be drawn on request at this address. Links shared before the change still work.
+      { source: "/opengraph-image", destination: "/og/home.png", permanent: true },
     ];
   },
   async headers() {
@@ -54,6 +56,11 @@ const nextConfig = {
         source: "/redesign/:path*",
         has: [{ type: "query", key: "v" }],
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        // Social images and the logo: kept for a day, then refreshed in the background.
+        source: "/:file(og/.*|logo\\.png)",
+        headers: [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }],
       },
       {
         source: "/api/:path*",

@@ -13,8 +13,8 @@ type MenuId = "services" | "forms";
 function Logo({ first = false }: { first?: boolean }) {
   return (
     <picture>
-      <source type="image/avif" srcSet={`${photoUrl("logo-234.avif")} 2x, ${photoUrl("logo-351.avif")} 3x`} />
-      <img src={photoUrl("logo-234.png")} width={117} height={36} alt="Noralix Labs Pvt Ltd" decoding={first ? "sync" : "async"} fetchPriority={first ? "high" : "auto"} />
+      <source type="image/avif" srcSet={`${photoUrl("logo-286.avif")} 2x, ${photoUrl("logo-429.avif")} 3x`} />
+      <img src={photoUrl("logo-286.png")} width={143} height={44} alt="Noralix Labs Pvt Ltd" decoding={first ? "sync" : "async"} fetchPriority={first ? "high" : "auto"} />
     </picture>
   );
 }

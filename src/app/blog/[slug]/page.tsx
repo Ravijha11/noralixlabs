@@ -8,7 +8,8 @@ import { JsonLd } from "@/components/seo/StructuredData";
 import { NextStep, PageIntro, Panel, RowList, SiteFrame, Split } from "@/components/site/frame";
 import { blogPostIndex, getPostMetaBySlug } from "@/content/blog";
 import { guideSources } from "@/content/blog/sources";
-import { ORG_ID, SITE_NAME, absoluteUrl, ogImageUrl, pageMetadata } from "@/lib/seo";
+import { ogImagePath } from "@/content/og";
+import { ORG_ID, SITE_NAME, absoluteUrl, pageMetadata } from "@/lib/seo";
 import { headingText, slugify } from "@/lib/slug";
 
 export function generateStaticParams() {
@@ -29,7 +30,6 @@ export async function generateMetadata({
     title: post.meta.title,
     description: post.meta.excerpt,
     path: `/blog/${post.slug}`,
-    ogHeadline: post.meta.h1,
     type: "article",
     publishedTime: post.meta.date,
     modifiedTime: post.meta.updated ?? post.meta.date,
@@ -89,6 +89,21 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const updated = post.meta.updated && post.meta.updated !== post.meta.date ? post.meta.updated : null;
   const headings = headingsOf(post.slug);
   const sources = guideSources[post.slug] ?? [];
+  const contentsCount = headings.length + (sources.length > 0 ? 1 : 0);
+  const contentsList = (
+    <ol>
+      {headings.map((heading) => (
+        <li key={heading.id}>
+          <a href={`#${heading.id}`}>{heading.title}</a>
+        </li>
+      ))}
+      {sources.length > 0 ? (
+        <li>
+          <a href="#sources-title">Sources</a>
+        </li>
+      ) : null}
+    </ol>
+  );
   const related = post.meta.related
     .map((slug) => getPostMetaBySlug(slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -102,7 +117,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
     dateModified: post.meta.updated ?? post.meta.date,
     mainEntityOfPage: url,
     url,
-    image: absoluteUrl(ogImageUrl(post.meta.h1)),
+    image: absoluteUrl(ogImagePath(path)),
     inLanguage: "en",
     author: { "@type": "Organization", "@id": ORG_ID, name: SITE_NAME },
     publisher: { "@id": ORG_ID },
@@ -126,21 +141,20 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
 
         <div className="d-panel d-reading">
           {headings.length > 0 ? (
-            <nav className="d-contents" aria-labelledby="contents-title">
-              <h2 id="contents-title">In this guide</h2>
-              <ol>
-                {headings.map((heading) => (
-                  <li key={heading.id}>
-                    <a href={`#${heading.id}`}>{heading.title}</a>
-                  </li>
-                ))}
-                {sources.length > 0 ? (
-                  <li>
-                    <a href="#sources-title">Sources</a>
-                  </li>
-                ) : null}
-              </ol>
-            </nav>
+            <>
+              {/* Below 1024 px the list comes before the text, so it is a closed <details>: one line until the reader opens it. */}
+              <details className="d-contents d-contents-fold">
+                <summary>
+                  In this guide <span>{contentsCount} sections</span>
+                </summary>
+                {contentsList}
+              </details>
+              {/* From 1024 px the same list stays beside the text. Only one of the two is ever displayed. */}
+              <nav className="d-contents d-contents-side" aria-labelledby="contents-title">
+                <h2 id="contents-title">In this guide</h2>
+                {contentsList}
+              </nav>
+            </>
           ) : null}
           <div className="d-prose">
             <Component />

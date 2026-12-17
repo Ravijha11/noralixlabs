@@ -6,7 +6,7 @@ import { chromium } from "playwright-core";
 
 const base = process.argv[2] ?? "http://localhost:3100";
 const out = process.argv[3] ?? "docs/redesign/gate-3/measurements.json";
-const RUNS = 3;
+const RUNS = Number(process.env.MEASURE_RUNS ?? 3);
 
 const OBSERVE = `
   window.__m = { lcp: 0, lcpEl: "", cls: 0, events: [] };
@@ -78,7 +78,7 @@ const PAGES = [
       await menu(page);
     },
   },
-  { path: "/blog/ich-q1a-stability-studies-guide", act: async (page) => { await page.locator(".d-contents a").nth(2).tap(); await page.waitForTimeout(600); await menu(page); } },
+  { path: "/blog/ich-q1a-stability-studies-guide", act: async (page) => { await page.locator(".d-contents-fold summary").tap(); await page.locator(".d-contents-fold a").nth(2).tap(); await page.waitForTimeout(600); await menu(page); } },
 ];
 
 async function run(browser, { path, act }, interact) {

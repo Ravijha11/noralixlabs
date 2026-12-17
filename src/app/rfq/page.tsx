@@ -10,7 +10,6 @@ export const metadata: Metadata = pageMetadata({
   description:
     "Send an RFQ with your dosage form, development stage, timelines and target markets. Noralix Labs will reply with a proposed scope and next steps.",
   path: "/rfq",
-  ogHeadline: "Request a quote from Noralix Labs",
 });
 
 export default function RfqPage() {

@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
-import { NextStep, PageIntro, RowList, SiteFrame } from "@/components/site/frame";
+import { NextStep, PageIntro, Panel, RowList, SiteFrame, Split } from "@/components/site/frame";
 import { blogPostIndex } from "@/content/blog";
+import { servicePagePath, servicePages } from "@/content/services";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -39,6 +40,12 @@ export default function BlogIndexPage() {
           }))}
         />
       </section>
+
+      <Panel aria-labelledby="services-title">
+        <Split heading="The services behind the guides" headingId="services-title">
+          <RowList rows={servicePages.map((service) => ({ href: servicePagePath(service.slug), title: service.name, meta: "Service" }))} />
+        </Split>
+      </Panel>
 
       <NextStep />
     </SiteFrame>

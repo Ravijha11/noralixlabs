@@ -612,17 +612,6 @@
   padding: 0 16px;
   white-space: nowrap;
 }
-/* Phones: the six forms sit in two even rows of three. */
-@media (max-width: 559px) {
-  .redesign .style-d .med-forms {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-  .redesign .style-d .med-form {
-    padding: 0 4px;
-    font-size: 0.9375rem;
-  }
-}
 .redesign .style-d .med-table thead th,
 .redesign .style-d .med-table tbody td {
   padding-left: 0;
@@ -2296,4 +2285,677 @@ html:has(.d-menu[open]) {
   text-decoration: underline;
   text-underline-offset: 4px;
   cursor: pointer;
+}
+
+/* ---------- Phones (17 December 2026, version 3 of the owner's brief) ----------
+ * Screens up to 767 px: 12 px between cards, 22 px inside them, 22 px corners, 28 px above and below
+ * the content of a card. Body text 16 px, secondary text 15 px, nothing under 14 px.
+ * Every target is at least 44 px high. Long sets of choices sit on one row that slides sideways.
+ * From 768 px nothing here changes the layout, except the logo, the questions and the sixth medicine.
+ */
+
+/* Logo: 44 px high. At 36 px the wordmark was too small to read on a phone. */
+.redesign .d-header-logo img,
+.redesign .d-menu-top img {
+  height: 44px;
+}
+
+.redesign .d-header-quote {
+  flex: none;
+  white-space: nowrap;
+}
+/* Small laptops: the six links and the quote button need the room, so the logo is a little smaller. */
+@media (min-width: 1024px) and (max-width: 1199px) {
+  .redesign .d-header-logo img {
+    height: 36px;
+  }
+}
+/* Six medicines do not fit one row beside the text until the screen is wide: two even rows of three. */
+@media (min-width: 1024px) and (max-width: 1399px) {
+  .redesign .style-d .d-hero .med-forms,
+  .redesign .style-d .d-inside .med-forms {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* A text link standing on its own: the same words, a 44 px area to touch. */
+.redesign .d-link,
+.redesign .d-crumbs a,
+.redesign .d-quote-clear {
+  display: inline-block;
+  padding-block: 12px;
+  margin-block: -12px;
+}
+.redesign .d-table tbody th a,
+.redesign .d-rows h2 a,
+.redesign .d-rows h3 a,
+.redesign .d-contact-list a {
+  display: inline-block;
+  padding-block: 10px;
+  margin-block: -10px;
+}
+.redesign .d-contact-list {
+  gap: 10px;
+}
+.redesign .d-forms-list li {
+  padding: 0;
+}
+.redesign .d-forms-list a {
+  display: block;
+  padding: 12px 0;
+}
+
+/* Questions buyers ask: each one opens its answer. Native <details>, so it works without JavaScript. */
+.redesign .d-questions {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+.redesign .d-questions-list {
+  min-width: 0;
+}
+.redesign .d-question {
+  border-top: 1px solid rgb(0 32 91 / 0.18);
+}
+.redesign .d-question:last-child {
+  border-bottom: 1px solid rgb(0 32 91 / 0.18);
+}
+.redesign .d-question summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 54px;
+  padding: 10px 0;
+  list-style: none;
+  cursor: pointer;
+}
+.redesign .d-question summary::-webkit-details-marker {
+  display: none;
+}
+.redesign .d-question h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+/* A plus that becomes a minus. Drawn with two bars, so it needs no icon file. */
+.redesign .d-question summary::after {
+  content: "";
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background:
+    linear-gradient(var(--navy), var(--navy)) center / 12px 2px no-repeat,
+    linear-gradient(var(--navy), var(--navy)) center / 2px 12px no-repeat,
+    var(--white);
+}
+.redesign .d-question[open] summary::after {
+  background:
+    linear-gradient(var(--navy), var(--navy)) center / 12px 2px no-repeat,
+    var(--lime);
+}
+.redesign .d-question summary:hover h3 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.redesign .d-question p {
+  padding: 0 48px 20px 0;
+  color: var(--slate);
+}
+@media (min-width: 1024px) {
+  .redesign .d-questions {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 56px;
+    padding-block: 56px;
+  }
+  .redesign .d-question h3 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Guides: below 1024 px the contents list is a closed <details>; from 1024 px it stays beside the text. */
+.redesign .d-contents-side {
+  display: none;
+}
+.redesign .d-contents-fold {
+  display: block;
+  padding: 0 20px;
+}
+.redesign .d-contents-fold summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  font-size: 1rem;
+  font-weight: 600;
+  list-style: none;
+  cursor: pointer;
+}
+.redesign .d-contents-fold summary::-webkit-details-marker {
+  display: none;
+}
+.redesign .d-contents-fold summary span {
+  margin-left: auto;
+  color: var(--slate);
+  font-size: 0.9375rem;
+  font-weight: 400;
+}
+.redesign .d-contents-fold summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: -4px 4px 0 2px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.redesign .d-contents-fold[open] summary::after {
+  margin-top: 6px;
+  transform: rotate(-135deg);
+}
+.redesign .d-contents-fold ol {
+  padding-bottom: 12px;
+}
+.redesign .d-contents-fold a {
+  padding: 12px 0;
+}
+@media (min-width: 1024px) {
+  .redesign .d-contents-fold {
+    display: none;
+  }
+  .redesign .d-contents-side {
+    display: grid;
+  }
+}
+
+@media (max-width: 1023px) {
+  .redesign .d-footer li a {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 767px) {
+  /* Space and type */
+  .redesign {
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .redesign .style-d {
+    --radius: 22px;
+    --pad: 22px;
+    --gap: 12px;
+  }
+  .redesign .d-panel:not(.d-forms, .d-card-image, .d-footer) {
+    padding-block: 28px;
+  }
+  .redesign .d-receive .receive {
+    padding: 28px 0;
+  }
+  .redesign .d-footer {
+    padding-block: 28px 20px;
+  }
+  .redesign .d-table,
+  .redesign .d-list li,
+  .redesign .d-reading .d-prose,
+  .redesign .receive-tabs button {
+    font-size: 1rem;
+  }
+  .redesign .d-reading .d-prose {
+    line-height: 1.55;
+  }
+  /* Section titles: 28 to 31 px. The title of a page stays a step larger. */
+  .redesign h2.d-h1,
+  .redesign .d-h2,
+  .redesign .d-receive .h2 {
+    font-size: clamp(1.75rem, 7.7vw, 1.9375rem);
+    line-height: 1.06;
+  }
+  .redesign h1.d-h1 {
+    font-size: clamp(1.9375rem, 8.6vw, 2.125rem);
+    line-height: 1.04;
+  }
+
+  /* Hero: title, one sentence, the two actions on one line, then the medicine. */
+  .redesign .d-hero.d-hero {
+    padding-top: 12px;
+  }
+  .redesign .d-hero .d-display {
+    margin-top: 12px;
+    font-size: clamp(2rem, 9.2vw, 2.25rem);
+  }
+  .redesign .d-hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    margin-top: 14px;
+  }
+  .redesign .d-hero-intro {
+    gap: 16px;
+    min-width: 0;
+  }
+  .redesign .d-hero .d-actions {
+    flex-wrap: nowrap;
+    gap: 16px;
+  }
+  .redesign .d-hero .d-actions .d-btn {
+    flex: none;
+    padding: 0 20px;
+    font-size: 1rem;
+  }
+  .redesign .d-hero .d-actions .d-link {
+    white-space: nowrap;
+    font-size: 1rem;
+  }
+
+  /* The medicine: an upright picture with its choices on it, so the whole object is in the first screen. */
+  .redesign .d-stage {
+    min-width: 0;
+  }
+  .redesign .style-d [data-phone-photo="true"] .d-stage {
+    position: relative;
+    display: block;
+    padding: 0;
+    overflow: hidden;
+  }
+  .redesign [data-phone-photo="true"] .med-photo {
+    aspect-ratio: 4 / 5;
+  }
+  .redesign .style-d [data-phone-photo="true"] .med-forms {
+    position: absolute;
+    z-index: 1;
+    top: 10px;
+    left: 0;
+    right: 0;
+  }
+  .redesign .style-d [data-phone-photo="true"] .stage-bar {
+    position: absolute;
+    z-index: 1;
+    left: 0;
+    right: 0;
+    bottom: 12px;
+  }
+  .redesign [data-phone-photo="true"] .med-note {
+    margin-left: 0;
+    color: var(--navy);
+  }
+  /* The medicines sit on one line that slides sideways. The last name is cut by a fade, which shows there is more. */
+  .redesign .style-d .med-forms {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 4px;
+    min-width: 0;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: 12px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+  }
+  .redesign .style-d .med-forms::-webkit-scrollbar {
+    display: none;
+  }
+  .redesign .style-d [data-photo="true"] .med-forms {
+    padding-right: 44px;
+  }
+  .redesign .style-d .med-form {
+    flex: none;
+    padding: 0 16px;
+    font-size: 1rem;
+    scroll-snap-align: start;
+  }
+  /* The table of parts opens with the medicine. Without JavaScript it is always shown (see the layout). */
+  .redesign .d-hero .d-hero-grid[data-open="false"] .d-hero-parts {
+    display: none;
+  }
+  .redesign .style-d .med-table {
+    font-size: 0.9375rem;
+  }
+  .redesign .style-d .med-table th {
+    width: 38%;
+  }
+  .redesign .style-d .med-detail {
+    font-size: 0.9375rem;
+  }
+
+  /* Where is your product today: six stages on one sliding row, the chosen one below. */
+  .redesign .d-where {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .redesign .d-where-head {
+    gap: 12px;
+  }
+  .redesign .d-stages {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    min-width: 0;
+  }
+  .redesign .d-stages-pick .d-choices-list {
+    flex-wrap: nowrap;
+    gap: 8px;
+    margin: -6px calc(-1 * var(--pad));
+    padding: 6px var(--pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+  }
+  .redesign .d-stages-pick .d-choices-list::-webkit-scrollbar {
+    display: none;
+  }
+  .redesign .d-stages-pick .d-choice {
+    flex: none;
+    scroll-snap-align: start;
+  }
+  .redesign .d-stages-pick .d-choice:last-child {
+    margin-right: 28px;
+  }
+  .redesign .d-stages-pick .d-choice span {
+    min-height: 46px;
+    white-space: nowrap;
+  }
+  .redesign .d-stage-item {
+    gap: 14px;
+    padding: 20px var(--pad) var(--pad);
+  }
+  .redesign .d-stage-situation {
+    font-size: 1.125rem;
+  }
+  .redesign .d-stage-facts {
+    font-size: 0.9375rem;
+    line-height: 1.5;
+  }
+  .redesign .d-stage-facts > div {
+    gap: 2px;
+    padding: 10px 0;
+  }
+  .redesign .d-stage-item .d-actions {
+    gap: 14px 20px;
+  }
+  .redesign .d-stage-item .d-actions .d-btn {
+    width: 100%;
+    min-height: 50px;
+  }
+
+  /* Three middle cards: the picture with three words is decoration, so phones leave it out. */
+  .redesign .d-card-image {
+    display: none;
+  }
+  .redesign .d-card {
+    gap: 18px;
+  }
+  /* The picture runs to the edges of its card, which now has 28 px below its content. */
+  .redesign .d-photo-t1 {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    margin-bottom: -28px;
+  }
+  .redesign .d-steps li {
+    padding: 11px 0;
+  }
+  .redesign .d-card-navy .d-link {
+    margin-top: 0;
+  }
+
+  /* What you receive: the three documents on one sliding row, and the first five headings of the chosen one. */
+  .redesign .receive-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .redesign .receive-intro {
+    min-width: 0;
+  }
+  .redesign .receive-intro p {
+    margin-top: 12px;
+  }
+  .redesign .receive-tabs {
+    display: flex;
+    gap: 6px;
+    margin: 12px calc(-1 * var(--pad)) -6px;
+    padding: 6px var(--pad);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 44px), transparent);
+  }
+  .redesign .receive-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .redesign .receive-tabs button {
+    flex: none;
+    min-height: 46px;
+    padding: 0 18px;
+    white-space: nowrap;
+    background: var(--ice);
+    scroll-snap-align: start;
+  }
+  .redesign .receive-tabs button:last-child {
+    margin-right: 28px;
+  }
+  .redesign .book {
+    gap: 0;
+  }
+  .redesign .page {
+    gap: 8px;
+    padding: 20px 22px;
+    font-size: 0.9375rem;
+  }
+  .redesign .d-receive .page-right {
+    padding-top: 4px;
+  }
+  .redesign .sample {
+    padding-top: 6px;
+  }
+  .redesign .d-receive .toc li:nth-child(n + 6) {
+    display: none;
+  }
+  .redesign .receive-foot {
+    font-size: 0.9375rem;
+  }
+  .redesign .receive-foot a {
+    display: inline-block;
+    padding-block: 12px;
+    margin-block: -2px;
+  }
+
+  /* Dosage forms: the picture at 3:2, then the six forms in two columns. */
+  .redesign .d-photo-w1 {
+    aspect-ratio: 3 / 2;
+  }
+  .redesign .d-forms-body {
+    gap: 14px;
+    padding-block: 24px 28px;
+  }
+  .redesign .d-forms-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    font-size: 1.0625rem;
+  }
+  .redesign .d-forms-list a {
+    display: flex;
+    align-items: center;
+    min-height: 50px;
+    padding: 6px 0;
+    line-height: 1.25;
+  }
+
+  /* What we do, and what we do not do */
+  .redesign .d-scope .d-services,
+  .redesign .d-limits {
+    gap: 18px;
+  }
+  .redesign .d-table tr {
+    gap: 2px;
+    padding: 11px 0;
+  }
+  .redesign .d-table tbody th,
+  .redesign .d-limits-list strong {
+    font-size: 1.125rem;
+  }
+  .redesign .d-table td,
+  .redesign .d-limits-list span {
+    font-size: 0.9375rem;
+  }
+  .redesign .d-limits-list li {
+    gap: 2px;
+    padding: 11px 0;
+  }
+
+  /* Questions */
+  .redesign .d-questions {
+    gap: 16px;
+  }
+  .redesign .d-question h3 {
+    font-size: 1.0625rem;
+  }
+  .redesign .d-question p {
+    padding-right: 0;
+    font-size: 0.9375rem;
+  }
+
+  /* Start a conversation and the quote form: choices in two equal columns. An odd last choice fills the row. */
+  .redesign .d-start-intro {
+    gap: 20px;
+  }
+  .redesign .d-start-form,
+  .redesign .d-form,
+  .redesign .d-quote-step {
+    gap: 22px;
+  }
+  .redesign .d-choices {
+    gap: 10px;
+  }
+  /* A legend takes no part in the gap of its fieldset, so the space below it is set here. */
+  .redesign .d-choices > legend {
+    margin-bottom: 10px;
+  }
+  .redesign .d-choices:not(.d-stages-pick) .d-choices-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .redesign .d-choices:not(.d-stages-pick) .d-choice {
+    display: flex;
+    min-width: 0;
+  }
+  .redesign .d-choices:not(.d-stages-pick) .d-choice:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .redesign .d-choices:not(.d-stages-pick) .d-choice span {
+    width: 100%;
+    min-height: 50px;
+    justify-content: center;
+    padding: 6px 10px;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  .redesign .d-form .d-actions .d-btn,
+  .redesign .d-quote-step .d-actions .d-btn {
+    width: 100%;
+  }
+  .redesign .d-quote-progress {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .redesign .d-quote-progress li {
+    min-height: 44px;
+    padding: 0 8px 0 6px;
+  }
+  .redesign .d-guides {
+    gap: 14px;
+  }
+  .redesign .d-guides-list a {
+    font-size: 1.0625rem;
+    padding: 11px 0;
+    line-height: 1.4;
+  }
+
+  /* Footer: services and dosage forms side by side, company links below in two columns. */
+  .redesign .d-footer {
+    gap: 20px;
+  }
+  .redesign .d-footer-links {
+    gap: 20px;
+  }
+  .redesign .d-footer-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+  }
+  .redesign .d-footer h2 {
+    margin-bottom: 2px;
+  }
+  .redesign .d-footer-nav > :nth-child(3) {
+    grid-column: 1 / -1;
+  }
+  .redesign .d-footer-nav > :nth-child(3) ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+  .redesign .d-footer li a {
+    font-size: 0.9375rem;
+  }
+  .redesign .d-footer-legal {
+    padding-top: 16px;
+  }
+
+  /* The bar with the two ways to start. PhoneBar.tsx decides when it is shown. */
+  .redesign .d-bar {
+    position: fixed;
+    left: 8px;
+    right: 8px;
+    bottom: max(8px, env(safe-area-inset-bottom));
+    z-index: 30;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 8px;
+    padding: 8px;
+    border-radius: 999px;
+    background: var(--navy);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.35), 0 8px 24px rgb(0 32 91 / 0.28);
+    transform: translateY(calc(100% + 24px + env(safe-area-inset-bottom)));
+    visibility: hidden;
+    transition: transform 160ms ease-out, visibility 0s linear 160ms;
+  }
+  .redesign .d-bar[data-shown="true"] {
+    transform: none;
+    visibility: visible;
+    transition: transform 160ms ease-out;
+  }
+  .redesign .d-bar .d-btn {
+    min-height: 48px;
+    padding: 0 22px;
+  }
+  .redesign .d-bar :focus-visible {
+    outline-color: var(--white);
+  }
+  /* A text field has focus, so the keyboard is open: the bar would sit on the field. */
+  .redesign:has(input:not([type="radio"], [type="checkbox"]):focus, textarea:focus, select:focus) .d-bar {
+    display: none;
+  }
+}
+@media (min-width: 768px) {
+  .redesign .d-bar {
+    display: none;
+  }
+}
+/* The narrowest phones: the two hero actions may wrap. */
+@media (max-width: 374px) {
+  .redesign .d-hero .d-actions {
+    flex-wrap: wrap;
+    gap: 12px 16px;
+  }
 }

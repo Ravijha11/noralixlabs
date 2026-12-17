@@ -21,7 +21,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: service.title,
     description: service.description,
     path: servicePagePath(service.slug),
-    ogHeadline: service.h1,
   });
 }
 
@@ -81,6 +80,9 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
           <RuleList items={service.deliverables} />
           <p>
             <TextLink href="/sample-documents">See how our reports are organised</TextLink>
+          </p>
+          <p>
+            <TextLink href="/quality">How we keep records and data integrity</TextLink>
           </p>
         </Split>
       </Panel>

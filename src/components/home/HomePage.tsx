@@ -16,6 +16,7 @@ import { StageChooser } from "@/components/site/StageChooser";
 import { WhatYouReceive } from "@/components/site/WhatYouReceive";
 import { blogPostIndex } from "@/content/blog";
 import { dosageFormPages, dosageFormPath } from "@/content/dosage-forms";
+import { homeFaqs } from "@/content/home-faqs";
 import { limits } from "@/content/limits";
 import { processSteps, servicePagePath, servicePages } from "@/content/services";
 import { contactActions } from "@/content/site";
@@ -23,14 +24,15 @@ import { dosageFormOptions, stageOptions } from "@/content/stages";
 import { RFQ_MARKETS } from "@/lib/inquiry-options";
 
 const H1 = "Pharmaceutical product development for your drug program";
+/* One sentence for every screen size, set by the owner on 17 December 2026. */
 const LEAD =
-  "For small and mid-size generic manufacturers, we develop the formulation and its test methods, then hand over the development report, validation report and Module 3 quality section your team needs to file.";
+  "We develop the formulation and its test methods for small and mid-size generic manufacturers, then hand over the reports and Module 3 section your team needs to file.";
 
 const HOME_GUIDES = ["ich-q1a-stability-studies-guide", "analytical-method-validation-ich-q2", "ctd-vs-ectd-dossier-guide"];
 
 /**
  * The homepage, in the order set by the brief:
- * hero, where is your product today, what you receive, what we do and do not do, start a conversation.
+ * hero, where is your product today, what you receive, what we do and do not do, questions buyers ask, start a conversation.
  * "Plan a stability study" (second release) and "Who does the work" (needs approved people and photos) are left out.
  * Place inside <SiteFrame joined>, which adds the header and footer.
  * The preview can also offer the medicines whose pictures have not arrived (`showMissing`).
@@ -210,6 +212,23 @@ export function HomePage({ showMissing = false }: { showMissing?: boolean }) {
           </ul>
         </section>
       </div>
+
+      <section className="d-panel d-tone-ice d-questions" aria-labelledby="d-questions-title">
+        <h2 id="d-questions-title" className="d-h2">
+          Questions buyers ask
+        </h2>
+        {/* Native details: each answer opens without JavaScript and is in the page for readers and crawlers. */}
+        <div className="d-questions-list">
+          {homeFaqs.map((item) => (
+            <details key={item.q} className="d-question">
+              <summary>
+                <h3>{item.q}</h3>
+              </summary>
+              <p>{item.a}</p>
+            </details>
+          ))}
+        </div>
+      </section>
 
       <div className="d-start">
         <section className="d-panel d-tone-navy d-start-intro" aria-labelledby="d-start-title">

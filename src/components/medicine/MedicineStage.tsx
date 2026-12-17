@@ -7,7 +7,7 @@ import { track } from "@/lib/analytics";
 import { photoUrl } from "@/lib/photo-url";
 
 import { DOSAGE_FORMS, getDosageForm, type DosageFormContent, type FormId } from "./content";
-import { PHOTO_FORMS } from "./photos";
+import { PHONE_PHOTO_FORMS, PHOTO_FORMS } from "./photos";
 
 /*
  * The medicine a visitor can open: two supplied pictures of each dosage form, closed and opened,
@@ -30,6 +30,7 @@ type Stage = {
 };
 
 const hasPhotos = (form: FormId) => (PHOTO_FORMS as readonly string[]).includes(form);
+const hasPhonePhotos = (form: FormId) => (PHONE_PHOTO_FORMS as readonly string[]).includes(form);
 
 const StageContext = createContext<Stage | null>(null);
 
@@ -92,7 +93,7 @@ export function MedicineRoot({
 
   return (
     <StageContext.Provider value={stage}>
-      <div className={className} data-form={formId} data-open={open} data-photo="true">
+      <div className={className} data-form={formId} data-open={open} data-photo="true" data-phone-photo={hasPhonePhotos(formId) ? "true" : undefined}>
         {children}
       </div>
     </StageContext.Provider>
@@ -102,14 +103,24 @@ export function MedicineRoot({
 const PHOTO_SIZE = { width: 800, height: 600 };
 // 1200 is what a phone with a dense screen needs. Without it such a phone takes the 1600 file.
 const PHOTO_WIDTHS = [800, 1200, 1600];
+// Below 768 px the picture box is upright (4:5) and a form with phone pictures shows those. The box is as wide as the screen.
+const PHONE_MEDIA = "(max-width: 767px)";
+const PHONE_WIDTHS = [800, 1200];
 
 /** priority: the picture on show is fetched first; a hidden one waits for it. */
 function Still({ form, state, sizes, visible, priority }: { form: FormId; state: "closed" | "open"; sizes: string; visible: boolean; priority: "high" | "low" }) {
   const name = `photo-${form}-${state}`;
   const size = PHOTO_SIZE;
   const set = (type: string) => PHOTO_WIDTHS.map((width) => `${photoUrl(`${name}-${width}.${type}`)} ${width}w`).join(", ");
+  const phoneSet = (type: string) => PHONE_WIDTHS.map((width) => `${photoUrl(`${name}-phone-${width}.${type}`)} ${width}w`).join(", ");
   return (
     <picture className="med-still" data-visible={visible}>
+      {hasPhonePhotos(form) ? (
+        <>
+          <source media={PHONE_MEDIA} type="image/avif" srcSet={phoneSet("avif")} sizes="100vw" />
+          <source media={PHONE_MEDIA} type="image/webp" srcSet={phoneSet("webp")} sizes="100vw" />
+        </>
+      ) : null}
       <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
       <source type="image/webp" srcSet={set("webp")} sizes={sizes} />
       <img
