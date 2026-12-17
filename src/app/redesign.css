@@ -1259,6 +1259,12 @@ html:has(.d-menu[open]) {
   gap: 4px;
   font-size: 1rem;
 }
+/* Label, then the link, with a gap between them however the markup is spaced. */
+.redesign .d-contact-list li {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+}
 .redesign .d-contact-list span {
   color: var(--slate);
 }

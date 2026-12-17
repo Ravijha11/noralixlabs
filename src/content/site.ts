@@ -29,9 +29,9 @@ export const site: SiteFacts = {
   shortName: "Noralix Labs",
   cin: null,
   address: null,
-  phone: null,
+  phone: "+91 96306 93905",
   whatsapp: null,
-  email: null,
+  email: "ojha.pharma@yahoo.com",
 };
 
 export type ContactAction = { kind: "phone" | "whatsapp" | "email"; label: string; href: string; text: string };

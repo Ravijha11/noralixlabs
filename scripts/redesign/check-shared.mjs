@@ -75,7 +75,9 @@ const focused = (page) => page.evaluate(() => (document.activeElement?.textConte
   check("Phone: quote button is at the bottom of the menu", await dialog.locator(".d-menu-foot .d-btn").isVisible());
   const foot = await dialog.locator(".d-menu-foot").boundingBox();
   check("Phone: bottom block touches the bottom edge", foot && Math.abs(foot.y + foot.height - 844) < 2, foot ? Math.round(foot.y + foot.height) : "none");
-  check("Phone: no empty contact list is shown", (await dialog.locator(".d-contact-list").count()) === 0);
+  // The list is left out when there is nothing to show; when it is shown, every row is a working link.
+  const contactLinks = await dialog.locator(".d-contact-list").evaluateAll((lists) => lists.map((list) => [...list.querySelectorAll("a")].map((a) => a.getAttribute("href"))));
+  check("Phone: no empty contact list is shown, and the phone link dials the business number", contactLinks.every((links) => links.length > 0) && contactLinks.flat().filter((href) => href.startsWith("tel:")).every((href) => href === "tel:+919630693905"), JSON.stringify(contactLinks));
   await dialog.locator("summary", { hasText: "Dosage forms" }).click();
   check("Phone: Dosage forms opens its six links and All dosage forms", (await dialog.locator("details[open] li a").count()) === 7, await dialog.locator("details[open] li a").count());
   await page.keyboard.press("Escape");
