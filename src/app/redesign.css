@@ -1108,7 +1108,7 @@
   text-underline-offset: 6px;
 }
 .redesign .d-nav-item svg {
-  transition: transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 260ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 .redesign .d-nav-item[aria-expanded="true"] svg {
   transform: rotate(180deg);
@@ -1120,46 +1120,47 @@
   left: 0;
   width: max-content;
   max-width: min(440px, 90vw);
-  padding: 12px;
   border: 1px solid rgb(0 32 91 / 0.14);
   border-radius: 16px;
   background: var(--white);
   box-shadow: 0 16px 40px rgb(0 32 91 / 0.16);
-  clip-path: inset(-12px -48px -64px);
+  /* One movement: the box grows down to its full height, and shrinks back when it closes.
+     A browser that does not know these rules opens and closes it at once. */
+  display: grid;
+  grid-template-rows: 1fr;
   transition:
-    opacity 60ms linear,
-    clip-path 320ms cubic-bezier(0.3, 0.7, 0.2, 1),
-    display 320ms allow-discrete;
+    grid-template-rows 260ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 120ms linear,
+    display 260ms allow-discrete;
 }
-.redesign .d-nav-menu li {
-  transition:
-    opacity 200ms ease-out,
-    transform 240ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  transition-delay: calc(var(--row, 0) * 28ms);
+.redesign .d-nav-menu > ul {
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: 12px;
 }
-.redesign .d-nav-menu li:nth-child(2) { --row: 1; }
-.redesign .d-nav-menu li:nth-child(3) { --row: 2; }
-.redesign .d-nav-menu li:nth-child(4) { --row: 3; }
-.redesign .d-nav-menu li:nth-child(5) { --row: 4; }
-.redesign .d-nav-menu li:nth-child(n + 6) { --row: 5; }
-/* The list unrolls downwards and its rows follow one after the other. Closing is quicker, and all at once.
-   A browser that does not know these rules opens and closes the list at once. */
+.redesign .d-nav-menu > ul > li:first-child {
+  padding-top: 12px;
+}
 .redesign .d-nav-menu[hidden] {
   display: none;
+  grid-template-rows: 0fr;
   opacity: 0;
-  clip-path: inset(-12px -48px 100%);
   pointer-events: none;
-  transition-delay: 100ms, 0ms, 0ms;
-  transition-duration: 80ms, 180ms, 180ms;
+  transition-delay: 0ms, 140ms, 0ms;
 }
 @starting-style {
   .redesign .d-nav-menu:not([hidden]) {
+    grid-template-rows: 0fr;
     opacity: 0;
-    clip-path: inset(-12px -48px 100%);
   }
-  .redesign .d-nav-menu:not([hidden]) li {
-    opacity: 0;
-    transform: translateY(-10px);
+}
+/* Where the visitor has switched movement off, the list keeps its size and only fades. */
+@media (prefers-reduced-motion: reduce) {
+  .redesign .d-nav .d-nav-menu {
+    grid-template-rows: 1fr;
+    transition:
+      opacity 180ms linear,
+      display 180ms allow-discrete !important;
   }
 }
 .redesign .d-nav-menu li a {
@@ -1178,7 +1179,7 @@
 }
 .redesign .d-nav-menu .d-nav-all {
   margin-top: 6px;
-  padding-top: 6px;
+  padding-block: 6px 12px;
   border-top: 1px solid rgb(0 32 91 / 0.14);
 }
 .redesign .d-nav-menu .d-nav-all a {
@@ -1196,20 +1197,6 @@
 .redesign .style-d[data-joined="true"] .d-main > .d-panel:first-child {
   padding-top: 0;
   border-radius: 0 0 var(--radius) var(--radius);
-}
-
-/* Home button beside Menu, up to the width where the links appear */
-.redesign .d-header-home {
-  flex: none;
-  justify-content: center;
-  width: 44px;
-  min-height: 44px;
-  padding: 0;
-}
-@media (min-width: 1024px) {
-  .redesign .d-header-home {
-    display: none;
-  }
 }
 
 /* Full-height menu on phones */
@@ -1266,8 +1253,40 @@ html:has(.d-menu[open]) {
 .redesign .d-menu-links summary::-webkit-details-marker {
   display: none;
 }
-.redesign .d-menu-links details[open] summary svg {
+.redesign .d-menu-links summary svg {
+  transition: transform 260ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.redesign .d-menu-links details[open]:not([data-closing]) summary svg {
   transform: rotate(180deg);
+}
+/* The lists inside the phone menu grow and shrink in the same way. */
+.redesign .d-menu-fold {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+.redesign .d-menu-fold > div {
+  min-height: 0;
+  overflow: hidden;
+  margin-inline: -8px;
+  padding-inline: 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .redesign .d-menu-links details[open] .d-menu-fold {
+    animation: d-fold-open 260ms cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .redesign .d-menu-links details[data-closing] .d-menu-fold {
+    animation: d-fold-close 220ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+}
+@keyframes d-fold-open {
+  from {
+    grid-template-rows: 0fr;
+  }
+}
+@keyframes d-fold-close {
+  to {
+    grid-template-rows: 0fr;
+  }
 }
 .redesign .d-menu-links details ul {
   padding-bottom: 12px;
@@ -2389,12 +2408,6 @@ html:has(.d-menu[open]) {
 .redesign .d-header-quote {
   flex: none;
   white-space: nowrap;
-}
-/* The narrowest phones: room for the Home and Menu buttons beside the logo. */
-@media (max-width: 359.98px) {
-  .redesign .d-header-logo img {
-    height: 36px;
-  }
 }
 /* Small laptops: the six links and the quote button need the room, so the logo is a little smaller. */
 @media (min-width: 1024px) and (max-width: 1199px) {

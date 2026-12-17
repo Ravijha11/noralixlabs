@@ -32,18 +32,27 @@ function Chevron() {
   );
 }
 
-function HomeIcon() {
-  return (
-    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-      <path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" />
-    </svg>
+/** Closes a list in the phone menu with the same movement it opened with. Without movement the browser closes it itself. */
+function closeSmoothly(event: React.MouseEvent<HTMLElement>) {
+  const details = event.currentTarget.parentElement as HTMLDetailsElement;
+  if (!details.open || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  event.preventDefault();
+  if (details.dataset.closing !== undefined) return;
+  details.dataset.closing = "";
+  details.querySelector(".d-menu-fold")?.addEventListener(
+    "animationend",
+    () => {
+      details.open = false;
+      delete details.dataset.closing;
+    },
+    { once: true },
   );
 }
 
 /**
  * Site header.
- * Wide screens: Services and Dosage forms open a list on click. Escape closes it and returns focus to its button.
- * Narrow screens: a Home button, and one Menu button that opens a full-height menu, with the quote button and any contact details at the bottom.
+ * Wide screens: Services and Dosage forms open a list when the mouse rests on them, or on click, tap or Enter. Escape closes it and returns focus to its button.
+ * Narrow screens: one Menu button opens a full-height menu that starts with Home, with the quote button and any contact details at the bottom.
  */
 export function SiteHeader() {
   const pathname = usePathname();
@@ -53,6 +62,9 @@ export function SiteHeader() {
   const dialog = useRef<HTMLDialogElement>(null);
   const buttons = useRef<Partial<Record<MenuId, HTMLButtonElement | null>>>({});
   const id = useId();
+  // Mouse: a short wait before opening and closing, so a list does not flash when the mouse only passes by.
+  const timer = useRef<number | undefined>(undefined);
+  const byMouse = useRef(false);
   const actions = contactActions();
 
   const current = (href: string) => (pathname === href || pathname.startsWith(`${href}/`) ? "page" : undefined);
@@ -66,6 +78,30 @@ export function SiteHeader() {
     document.addEventListener("pointerdown", onPointerDown);
     return () => document.removeEventListener("pointerdown", onPointerDown);
   }, [menu]);
+
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+
+  const onMouseEnter = (event: React.PointerEvent, item: MenuId) => {
+    if (event.pointerType !== "mouse") return;
+    window.clearTimeout(timer.current);
+    if (menu === item) return;
+    timer.current = window.setTimeout(() => {
+      byMouse.current = true;
+      setMenu(item);
+    }, 80);
+  };
+  // A list opened by the mouse closes when the mouse leaves. A list opened by a click stays until the next click.
+  const onMouseLeave = (event: React.PointerEvent) => {
+    if (event.pointerType !== "mouse") return;
+    window.clearTimeout(timer.current);
+    if (byMouse.current) timer.current = window.setTimeout(() => setMenu(null), 220);
+  };
+  const onMenuClick = (item: MenuId) => {
+    window.clearTimeout(timer.current);
+    const keepOpen = menu === item && byMouse.current;
+    byMouse.current = false;
+    setMenu(menu === item && !keepOpen ? null : item);
+  };
 
   const onNavKeyDown = (event: React.KeyboardEvent) => {
     if (event.key !== "Escape" || !menu) return;
@@ -94,7 +130,7 @@ export function SiteHeader() {
       <nav ref={nav} className="d-nav" aria-label="Main" onKeyDown={onNavKeyDown}>
         <ul>
           {MENUS.map((item) => (
-            <li key={item.id} onBlur={onItemBlur}>
+            <li key={item.id} onBlur={onItemBlur} onPointerEnter={(event) => onMouseEnter(event, item.id)} onPointerLeave={onMouseLeave}>
               <button
                 type="button"
                 ref={(node) => {
@@ -105,7 +141,7 @@ export function SiteHeader() {
                 aria-expanded={menu === item.id}
                 aria-controls={`${id}-${item.id}`}
                 data-current={current(item.all.href)}
-                onClick={() => setMenu(menu === item.id ? null : item.id)}
+                onClick={() => onMenuClick(item.id)}
               >
                 {item.label}
                 <Chevron />
@@ -148,10 +184,6 @@ export function SiteHeader() {
         {quoteLink.label}
       </Link>
 
-      <Link href="/" className="d-btn d-btn-ice d-btn-small d-header-home" aria-label="Home" aria-current={pathname === "/" ? "page" : undefined}>
-        <HomeIcon />
-      </Link>
-
       <button type="button" className="d-btn d-btn-ice d-btn-small d-header-menu" aria-haspopup="dialog" aria-expanded={phoneMenu} onClick={openPhoneMenu}>
         Menu
       </button>
@@ -178,24 +210,28 @@ export function SiteHeader() {
           </Link>
           {MENUS.map((item) => (
             <details key={item.id}>
-              <summary>
+              <summary onClick={closeSmoothly}>
                 {item.label}
                 <Chevron />
               </summary>
-              <ul>
-                {item.links.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} aria-current={current(link.href)} onClick={closePhoneMenu}>
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-                <li>
-                  <Link href={item.all.href} onClick={closePhoneMenu}>
-                    {item.all.label}
-                  </Link>
-                </li>
-              </ul>
+              <div className="d-menu-fold">
+                <div>
+                  <ul>
+                    {item.links.map((link) => (
+                      <li key={link.href}>
+                        <Link href={link.href} aria-current={current(link.href)} onClick={closePhoneMenu}>
+                          {link.label}
+                        </Link>
+                      </li>
+                    ))}
+                    <li>
+                      <Link href={item.all.href} onClick={closePhoneMenu}>
+                        {item.all.label}
+                      </Link>
+                    </li>
+                  </ul>
+                </div>
+              </div>
             </details>
           ))}
           {pageLinks.map((link) => (
