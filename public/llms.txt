@@ -13,6 +13,14 @@ Dosage forms covered: tablets, capsules, injectables, semi-solids (ointments, cr
 - [CTD dossier preparation (Module 3)](https://www.noralixlabs.com/services/dossier-preparation): quality documentation and dossier compilation support
 - [Technology transfer services](https://www.noralixlabs.com/services/technology-transfer): transfer protocol, process knowledge package, analytical method transfer, transfer report
 - [Dosage form development](https://www.noralixlabs.com/dosage-forms): tablets, capsules, injectables, semi-solids, liquid orals, dry powders and sachets
+- [Tablet formulation development](https://www.noralixlabs.com/dosage-forms/tablets)
+- [Capsule formulation development](https://www.noralixlabs.com/dosage-forms/capsules)
+- [Injectable formulation and analytical development](https://www.noralixlabs.com/dosage-forms/injectables): formulation and analytical development only, no sterile manufacturing
+- [Cream, ointment and gel formulation development](https://www.noralixlabs.com/dosage-forms/semi-solids)
+- [Liquid oral formulation development](https://www.noralixlabs.com/dosage-forms/liquid-orals)
+- [Dry powder and sachet formulation development](https://www.noralixlabs.com/dosage-forms/dry-powders-sachets)
+- [How a development project runs](https://www.noralixlabs.com/how-we-work): the five steps, confidentiality, records and what to prepare
+- [Sample documents](https://www.noralixlabs.com/sample-documents): contents lists of a development report, a validation report and a Module 3 quality section
 - [Quality and data integrity approach](https://www.noralixlabs.com/quality)
 - [Request a quote](https://www.noralixlabs.com/rfq)
 - [Contact](https://www.noralixlabs.com/contact)

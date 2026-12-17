@@ -1,23 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Serif_Display, Inter } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
-import { Navbar } from "@/components/landing/Navbar";
-import { Footer } from "@/components/landing/Footer";
+import "./redesign.css";
 import { StructuredData } from "@/components/seo/StructuredData";
+import ContactClicks from "@/components/analytics/ContactClicks";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import { SITE_NAME, SITE_URL } from "@/lib/seo";
 
-const inter = Inter({
-  variable: "--font-sans",
+// One family for the whole site. Normal width only: no heading uses the width axis, so it is not downloaded.
+const archivo = Archivo({
   subsets: ["latin"],
   display: "swap",
-});
-
-const dmSerif = DM_Serif_Display({
-  variable: "--font-serif",
-  subsets: ["latin"],
-  weight: "400",
-  display: "swap",
+  variable: "--font-archivo",
 });
 
 // No canonical here on purpose: each page sets its own self-referencing
@@ -62,7 +56,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#080d1a",
+  themeColor: "#c9e0ee",
 };
 
 export default function RootLayout({
@@ -73,20 +67,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${dmSerif.variable} h-full antialiased`}
+      className={archivo.variable}
     >
-      <body className="min-h-full bg-white text-[#0b1a14]">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-[#00c4b4] focus:px-4 focus:py-2 focus:text-white"
-        >
+      {/* Every page brings its own header, <main> and footer through SiteFrame. */}
+      <body className="redesign">
+        <a href="#main-content" className="d-skip">
           Skip to main content
         </a>
+        {/* Without JavaScript, controls that can do nothing are hidden. Their content stays readable. */}
+        <noscript>
+          <style>{".redesign [data-needs-js]{display:none!important}"}</style>
+        </noscript>
         <GoogleAnalytics />
+        <ContactClicks />
         <StructuredData />
-        <Navbar />
-        <main id="main-content">{children}</main>
-        <Footer />
+        {children}
       </body>
     </html>
   );

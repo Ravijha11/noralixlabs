@@ -1,10 +1,15 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 
+import { JsonLd } from "@/components/seo/StructuredData";
+import { NextStep, PageIntro, Panel, RowList, SiteFrame, Split } from "@/components/site/frame";
 import { blogPostIndex, getPostMetaBySlug } from "@/content/blog";
-import { Breadcrumbs, JsonLd } from "@/components/seo/StructuredData";
+import { guideSources } from "@/content/blog/sources";
 import { ORG_ID, SITE_NAME, absoluteUrl, ogImageUrl, pageMetadata } from "@/lib/seo";
+import { headingText, slugify } from "@/lib/slug";
 
 export function generateStaticParams() {
   return blogPostIndex.map((p) => ({ slug: p.slug }));
@@ -15,9 +20,10 @@ export const dynamicParams = false;
 export async function generateMetadata({
   params,
 }: {
-  params: { slug: string };
+  params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
-  const post = getPostMetaBySlug(params.slug);
+  const { slug } = await params;
+  const post = getPostMetaBySlug(slug);
   if (!post) return {};
   return pageMetadata({
     title: post.meta.title,
@@ -60,15 +66,29 @@ function formatDate(iso: string) {
   });
 }
 
-export default async function BlogPostPage({ params }: { params: { slug: string } }) {
-  const post = getPostMetaBySlug(params.slug);
+/** The second-level headings of a guide, read from its file when the page is built. */
+function headingsOf(slug: string) {
+  const text = readFileSync(join(process.cwd(), "src", "content", "blog", `${slug}.mdx`), "utf8");
+  return Array.from(text.matchAll(/^## (.+)$/gm), (match) => {
+    const title = headingText(match[1]);
+    return { id: slugify(title), title };
+  });
+}
+
+export default async function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const post = getPostMetaBySlug(slug);
   if (!post) notFound();
 
-  const mdxModule = await loadPost(params.slug);
+  const mdxModule = await loadPost(slug);
   if (!mdxModule) notFound();
   const Component = mdxModule.default;
 
-  const url = absoluteUrl(`/blog/${post.slug}`);
+  const path = `/blog/${post.slug}`;
+  const url = absoluteUrl(path);
+  const updated = post.meta.updated && post.meta.updated !== post.meta.date ? post.meta.updated : null;
+  const headings = headingsOf(post.slug);
+  const sources = guideSources[post.slug] ?? [];
   const related = post.meta.related
     .map((slug) => getPostMetaBySlug(slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -89,73 +109,80 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
   };
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-4 pb-24 pt-24 sm:px-6 lg:px-8">
+    <SiteFrame>
       <JsonLd data={article} />
-      <Breadcrumbs
-        crumbs={[
-          { name: "Blog", path: "/blog" },
-          { name: post.meta.title, path: `/blog/${post.slug}` },
-        ]}
-      />
-      <header className="mt-6 space-y-4">
-        <p className="text-xs font-semibold tracking-[0.24em] text-[#00c4b4]">GUIDE</p>
-        <h1 className="text-balance font-[var(--font-serif)] text-4xl tracking-tight sm:text-5xl">
-          {post.meta.h1}
-        </h1>
-        <p className="text-sm text-black/55">
-          By {SITE_NAME} · Published{" "}
-          <time dateTime={post.meta.date}>{formatDate(post.meta.date)}</time>
-          {post.meta.updated && post.meta.updated !== post.meta.date ? (
-            <>
-              {" "}
-              · Updated <time dateTime={post.meta.updated}>{formatDate(post.meta.updated)}</time>
-            </>
-          ) : null}
-        </p>
-        <p className="text-pretty text-base text-black/60">{post.meta.excerpt}</p>
-      </header>
-
-      <div className="prose mt-10 max-w-none">
-        <Component />
-      </div>
-
-      <aside className="mt-14 space-y-6 border-t border-black/10 pt-10" aria-label="Related">
-        <div className="rounded-2xl border border-black/10 bg-[#eef7f4] p-6">
-          <h2 className="text-lg font-semibold text-[#0b1a14]">Work with Noralix Labs</h2>
-          <p className="mt-2 text-sm text-black/60">
-            This guide relates to our{" "}
-            <Link href={post.meta.service.href} className="text-[#00a89a] hover:underline">
-              {post.meta.service.label.toLowerCase()}
-            </Link>{" "}
-            work. Tell us your dosage form, stage and target market and we will propose a scope.
+      <article className="d-article">
+        <PageIntro title={post.meta.h1} crumbName={post.meta.title} crumbs={[{ href: "/blog", label: "Guides" }]} path={path} lead={post.meta.excerpt}>
+          <p className="d-small d-article-meta">
+            By {SITE_NAME}. Published <time dateTime={post.meta.date}>{formatDate(post.meta.date)}</time>
+            {updated ? (
+              <>
+                . Last updated <time dateTime={updated}>{formatDate(updated)}</time>
+              </>
+            ) : null}
+            .
           </p>
-          <div className="mt-4 flex flex-wrap gap-3">
-            <Link href="/rfq" className="button is-primary inline-flex">
-              Request a Quote
-            </Link>
-            <Link
-              href="/services"
-              className="inline-flex h-11 items-center rounded-full border border-black/15 px-5 text-sm font-medium hover:bg-black/5"
-            >
-              All services
-            </Link>
+        </PageIntro>
+
+        <div className="d-panel d-reading">
+          {headings.length > 0 ? (
+            <nav className="d-contents" aria-labelledby="contents-title">
+              <h2 id="contents-title">In this guide</h2>
+              <ol>
+                {headings.map((heading) => (
+                  <li key={heading.id}>
+                    <a href={`#${heading.id}`}>{heading.title}</a>
+                  </li>
+                ))}
+                {sources.length > 0 ? (
+                  <li>
+                    <a href="#sources-title">Sources</a>
+                  </li>
+                ) : null}
+              </ol>
+            </nav>
+          ) : null}
+          <div className="d-prose">
+            <Component />
           </div>
         </div>
-        {related.length > 0 ? (
-          <div>
-            <h2 className="text-lg font-semibold text-[#0b1a14]">Related guides</h2>
-            <ul className="mt-3 space-y-2">
-              {related.map((r) => (
-                <li key={r.slug}>
-                  <Link href={`/blog/${r.slug}`} className="text-[#00a89a] hover:underline">
-                    {r.meta.h1}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+
+        {sources.length > 0 ? (
+          <Panel tone="ice" aria-labelledby="sources-title">
+            <Split heading="Sources" headingId="sources-title">
+              <p>The guidelines this guide refers to. Read the current version on the publisher&rsquo;s own page before you rely on a detail.</p>
+              <ul className="d-list d-sources">
+                {sources.map((source) => (
+                  <li key={source.name}>
+                    <strong>{source.name}</strong>. {source.subject}.{" "}
+                    {source.href ? (
+                      <a href={source.href} rel="noopener noreferrer">
+                        {source.publisher}
+                      </a>
+                    ) : (
+                      source.publisher
+                    )}
+                    .
+                  </li>
+                ))}
+              </ul>
+            </Split>
+          </Panel>
         ) : null}
-      </aside>
-    </article>
+      </article>
+
+      <Panel aria-labelledby="related-title">
+        <Split heading="Related" headingId="related-title">
+          <RowList
+            rows={[
+              { href: post.meta.service.href, title: post.meta.service.label, meta: "Service" },
+              ...related.map((item) => ({ href: `/blog/${item.slug}`, title: item.meta.h1, meta: "Guide" })),
+            ]}
+          />
+        </Split>
+      </Panel>
+
+      <NextStep text={`This guide relates to our ${post.meta.service.label.toLowerCase()} work. Tell us your dosage form, stage and target market and we will propose a scope.`} />
+    </SiteFrame>
   );
 }

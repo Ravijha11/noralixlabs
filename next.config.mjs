@@ -1,10 +1,9 @@
 import createMDX from "@next/mdx";
 
+// Options must stay serializable for Turbopack (the default bundler in Next 16).
+// MDX component overrides live in src/mdx-components.tsx.
 const withMDX = createMDX({
   extension: /\.(md|mdx)$/,
-  options: {
-    providerImportSource: undefined,
-  },
 });
 
 /** @type {import('next').NextConfig} */
@@ -35,10 +34,6 @@ const nextConfig = {
       {
         source: "/api/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex" }],
-      },
-      {
-        source: "/images/:path*",
-        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
     ];
   },

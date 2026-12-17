@@ -1,10 +1,9 @@
 import type { Metadata } from "next";
 
-import { RfqForm } from "@/components/site/forms/rfq-form";
-import { Container } from "@/components/site/container";
-import { PageHeader, PageSection, PageShell } from "@/components/site/page-shell";
-import { JsonLd } from "@/components/seo/StructuredData";
-import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
+import { QuoteSteps } from "@/components/site/forms/QuoteSteps";
+import { PageIntro, Panel, RuleList, SiteFrame } from "@/components/site/frame";
+import { TextLink } from "@/components/site/buttons";
+import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
   title: "Request a Quote for Pharma Development",
@@ -16,35 +15,38 @@ export const metadata: Metadata = pageMetadata({
 
 export default function RfqPage() {
   return (
-    <PageShell>
-      <JsonLd data={breadcrumbJsonLd([{ name: "Request a quote", path: "/rfq" }])} />
-      <PageHeader
-        title="Request a Quote (RFQ)"
-        description="Share the minimum details needed to scope your workstream. You can keep confidential details high-level at first."
+    <SiteFrame>
+      <PageIntro
+        title="Request a quote (RFQ)"
+        crumbName="Request a quote"
+        path="/rfq"
+        lead="Three short steps: your product, what you need, and how to reach you. Share the minimum needed to scope your work. You can keep confidential details high-level at first."
       />
-      <PageSection>
-        <Container className="grid gap-6 lg:grid-cols-3">
-          <div className="rounded-2xl border bg-card p-6 shadow-sm lg:col-span-2">
-            <RfqForm />
-          </div>
-          <div className="rounded-2xl border bg-muted/20 p-6">
-            <h2 className="text-sm font-medium">We’ll help you define</h2>
-            <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
-              <li>Scope & deliverables</li>
-              <li>Timeline and key milestones</li>
-              <li>Documentation needed for CTD Module 3</li>
-              <li>Risk areas (stability, compatibility, method strategy)</li>
-            </ul>
-            <h2 className="mt-6 text-sm font-medium">Attachments</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Optional. If your form provider supports file uploads, you can add
-              specs or existing data. Otherwise, we can share a secure method
-              after initial contact.
-            </p>
-          </div>
-        </Container>
-      </PageSection>
-    </PageShell>
+
+      <div className="d-form-layout">
+        <Panel aria-labelledby="rfq-form-title" className="d-form-panel">
+          <h2 id="rfq-form-title" className="sr-only">
+            Your request
+          </h2>
+          <QuoteSteps />
+        </Panel>
+
+        <Panel tone="ice" aria-labelledby="rfq-side-title" className="d-form-side">
+          <h2 id="rfq-side-title" className="d-h3">
+            What the proposal covers
+          </h2>
+          <RuleList
+            items={[
+              "Scope and deliverables",
+              "Timeline and key milestones",
+              "Documentation needed for CTD Module 3",
+              "Risk areas: stability, compatibility and method strategy",
+            ]}
+          />
+          <p className="d-small">Do not attach files yet. Once we have replied, we agree how you send specifications or existing data.</p>
+          <TextLink href="/how-we-work">How we work</TextLink>
+        </Panel>
+      </div>
+    </SiteFrame>
   );
 }
-

@@ -17,6 +17,8 @@ export type ServicePage = {
   /** Meta description. Keep ≤ 160 characters. */
   description: string;
   h1: string;
+  /** When a company needs this service. General statements, no claims about us. */
+  need: string;
   /** schema.org Service.serviceType */
   serviceType: string;
   lead: string;
@@ -46,6 +48,7 @@ export const servicePages: ServicePage[] = [
     description:
       "Pharmaceutical formulation development in India: prototype design, excipient screening, compatibility studies, scale-up strategy and development reports.",
     h1: "Pharmaceutical Formulation Development Services",
+    need: "You have an API and a target product, but no formula your site can make at scale. Or you have a marketed product whose cost, process or supply has to change. Either way, the formula and the process must be chosen and written down so that production can repeat them and a regulator can follow them.",
     serviceType: "Pharmaceutical formulation development",
     lead: "We design and optimise formulations for generic and value-added medicines: prototype formulation, excipient selection, drug–excipient compatibility and a scale-up strategy, documented so that your manufacturing site and your regulator can follow every decision. We work with small and mid-size pharmaceutical companies, and single-product projects are welcome.",
     covers: [
@@ -111,6 +114,7 @@ export const servicePages: ServicePage[] = [
     description:
       "Analytical method development and validation services aligned to ICH Q2(R2) and Q14: HPLC assay, related substances, dissolution and method transfer.",
     h1: "Analytical Method Development and Validation Services",
+    need: "Every result in your specification, your stability study and your dossier depends on a method. A regulator expects each method to be validated for its purpose, and a pharmacopoeial method to be verified for your product. You need this work when a product is new, when a method changes, or when testing moves to another laboratory.",
     serviceType: "Analytical method development and validation",
     lead: "We develop and validate analytical procedures for drug products (assay, related substances, dissolution and content uniformity) aligned to ICH Q2(R2) and ICH Q14. Each method is developed to be fit for its purpose, validated against acceptance criteria fixed before testing starts, and documented so your QC laboratory can take it over.",
     covers: [
@@ -175,6 +179,7 @@ export const servicePages: ServicePage[] = [
     description:
       "ICH stability study design, coordination and reporting: long-term, intermediate, accelerated and photostability conditions chosen for your target markets.",
     h1: "Pharmaceutical Stability Study Services (ICH Q1A(R2))",
+    need: "A shelf life has to be supported by data from the product in its market pack, stored at the conditions of the countries you file in. You need a study when you develop a new product, change a formula, a process or a pack, or enter a market in a different climatic zone.",
     serviceType: "Pharmaceutical stability studies",
     lead: "We design stability programmes to ICH Q1A(R2) and Q1B, coordinate storage and testing, and report the data with a shelf-life assessment. Conditions are chosen for the climatic zones of your target markets: for hot and humid markets, this usually means long-term data at 30 °C/75% RH (zone IVb).",
     covers: [
@@ -243,6 +248,7 @@ export const servicePages: ServicePage[] = [
     description:
       "CTD Module 3 dossier preparation: quality documentation authored from your development, manufacturing and stability data, in your authority's format.",
     h1: "CTD Dossier Preparation Services: Module 3 Quality Documentation",
+    need: "You hold development, manufacturing and stability data, and an authority wants it in CTD format. Reports written for internal use rarely follow the Module 3 headings, and gaps often show only when the sections are written.",
     serviceType: "Pharmaceutical dossier preparation",
     lead: "We prepare CTD-format quality documentation (Module 3) from your development, manufacturing and stability data, and support compilation of the dossier in the format your target authority requires. The aim is a quality section in which every claim is backed by a report you hold.",
     covers: [
@@ -301,6 +307,7 @@ export const servicePages: ServicePage[] = [
     description:
       "Technology transfer documentation for pharmaceutical products: transfer protocol, process description, analytical method transfer and transfer report.",
     h1: "Pharmaceutical Technology Transfer Services",
+    need: "A product developed in one place must be made and tested in another. The receiving site needs more than a formula: it needs the process, its limits, the test methods and the reasons behind them. Without these, the problems appear in the first batches at the new site.",
     serviceType: "Pharmaceutical technology transfer",
     lead: "We prepare the documentation that lets a receiving site make and test your product the way it was developed: the transfer protocol, the process description with its critical parameters, analytical method transfer and the transfer report.",
     covers: [

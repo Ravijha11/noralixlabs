@@ -1,6 +1,6 @@
 import { Resend } from "resend";
 
-import { renderContactNotification, renderRfqNotification } from "@/emails/inquiry-notification";
+import { contactSubject, renderContactNotification, renderRfqNotification, rfqSubject } from "@/emails/inquiry-notification";
 import type { ContactSubmission, RfqSubmission } from "@/lib/inquiries";
 
 function requiredEnv(name: string) {
@@ -41,7 +41,7 @@ async function sendNotification(subject: string, notification: { html: string; t
 
 export function sendContactNotification(payload: ContactSubmission, createdAt: Date) {
   return sendNotification(
-    "New Contact Submission — Noralix Labs",
+    contactSubject(payload),
     renderContactNotification({ ...payload, createdAt }),
     payload.email || undefined,
   );
@@ -49,7 +49,7 @@ export function sendContactNotification(payload: ContactSubmission, createdAt: D
 
 export function sendRfqNotification(payload: RfqSubmission, createdAt: Date) {
   return sendNotification(
-    "New RFQ Submission — Noralix Labs",
+    rfqSubject(payload),
     renderRfqNotification({ ...payload, createdAt }),
     payload.email || undefined,
   );

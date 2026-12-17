@@ -1,0 +1,2293 @@
+/*
+ * Redesign styles, scoped to .redesign so the current site is untouched.
+ * Tokens and rules are documented in docs/redesign/DESIGN.md.
+ */
+.redesign {
+  --navy: #00205b;
+  --blue: #0069a8;
+  --cyan: #00a0d0;
+  --slate: #44587a;
+  --foil: #e6ecf1;
+  --sky: #c9e0ee;
+  --white: #ffffff;
+  --amber: #e8a33d;
+  --amber-text: #8a4b00;
+  --field: #6b7f9c;
+  --error: #b3261e;
+
+  --gutter: 16px;
+  --wrap: 1280px;
+  --edge: max(var(--gutter), calc((100vw - var(--wrap)) / 2));
+
+  min-height: 100vh;
+  background: var(--white);
+  color: var(--navy);
+  font-family: var(--font-archivo), system-ui, sans-serif;
+  font-stretch: 100%;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-synthesis: none;
+}
+@media (min-width: 768px) {
+  .redesign {
+    --gutter: 32px;
+    font-size: 1.125rem;
+  }
+}
+
+.redesign .wrap {
+  width: 100%;
+  max-width: calc(var(--wrap) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.redesign .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+/* About 70 characters a line: in this typeface 1ch (the width of "0") is wider than the average letter. */
+.redesign p {
+  max-width: 52ch;
+}
+.redesign :focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* Type. One family, normal width. */
+.redesign .h2,
+.redesign .h3 {
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-wrap: balance;
+}
+.redesign .h2 {
+  font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem);
+  line-height: 1.08;
+}
+.redesign .h3 {
+  font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  line-height: 1.2;
+}
+
+/* Buttons and links */
+.redesign .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 4px;
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+.redesign .btn-secondary {
+  background: var(--white);
+  color: var(--navy);
+  box-shadow: inset 0 0 0 2px var(--navy);
+}
+.redesign .btn-secondary:hover {
+  background: var(--sky);
+}
+.redesign .btn-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 4px;
+  color: var(--navy);
+  cursor: pointer;
+  transition: background-color 120ms linear;
+}
+.redesign .btn-icon:hover {
+  background: var(--white);
+}
+.redesign .med-detail a,
+.redesign .receive-foot a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.redesign .med-detail a:hover,
+.redesign .receive-foot a:hover {
+  color: var(--navy);
+}
+
+/* Preview chrome (not part of the design) */
+.redesign .preview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  padding: 8px var(--gutter);
+  background: var(--navy);
+  color: var(--white);
+  font-size: 0.875rem;
+}
+.redesign .preview-bar a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.redesign .preview-bar a[aria-current] {
+  font-weight: 700;
+  text-decoration: none;
+}
+.redesign .preview-bar :focus-visible {
+  outline-color: var(--white);
+}
+
+/* ---------- The medicine stage ---------- */
+.redesign .med-viewport {
+  position: relative;
+  width: calc(100% + 2 * var(--gutter));
+  margin-inline: calc(-1 * var(--gutter));
+  aspect-ratio: 5 / 4;
+  user-select: none;
+}
+.redesign .med-still {
+  position: absolute;
+  inset: 0;
+}
+.redesign .med-still img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+/* The ground shadow fades out before the edge of the box, so it is never cut off. */
+.redesign .med-still {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 86%, transparent 99%);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 86%, transparent 99%);
+}
+.redesign .med-still {
+  transition: opacity 160ms linear, visibility 0s linear 160ms;
+}
+.redesign .med-still[data-visible="true"] {
+  transition: opacity 160ms linear;
+}
+.redesign .med-still[data-visible="false"] {
+  opacity: 0;
+  visibility: hidden;
+}
+.redesign .stage-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.redesign .med-note {
+  margin-left: auto;
+  color: var(--slate);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.redesign .med-forms {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.redesign .med-form {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--navy);
+  text-align: center;
+}
+.redesign .med-form[aria-pressed="true"] {
+  background: var(--white);
+  font-weight: 600;
+  box-shadow: inset 0 -3px 0 var(--blue);
+}
+.redesign .med-form:disabled {
+  color: var(--field);
+}
+@media (min-width: 640px) {
+  .redesign .med-forms {
+    grid-template-columns: repeat(6, auto);
+    justify-content: start;
+  }
+}
+
+.redesign .med-parts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.redesign .med-part {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 4px;
+  background: var(--white);
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+.redesign .med-part:hover {
+  background: var(--sky);
+}
+.redesign .med-part[aria-pressed="true"] {
+  background: var(--blue);
+  color: var(--white);
+}
+.redesign .med-detail {
+  min-height: 8.5em;
+  font-size: 1rem;
+}
+.redesign .med-detail h3 {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+.redesign .med-detail p + p {
+  margin-top: 8px;
+}
+.redesign .med-hint {
+  color: var(--slate);
+}
+
+.redesign .med-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+  font-variant-numeric: tabular-nums;
+}
+.redesign .med-table th,
+.redesign .med-table td {
+  padding: 0;
+  text-align: left;
+  vertical-align: middle;
+  font-weight: 400;
+}
+.redesign .med-table thead th {
+  padding: 0 12px 8px;
+  color: var(--slate);
+  font-size: 0.9375rem;
+}
+.redesign .med-table tbody tr:nth-child(odd) {
+  background: var(--white);
+}
+.redesign .med-table tbody td {
+  padding: 0 12px;
+  color: var(--slate);
+}
+.redesign .med-table button {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 12px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--blue);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.redesign .med-table tr[data-selected="true"] {
+  background: var(--blue) !important;
+}
+.redesign .med-table tr[data-selected="true"] button,
+.redesign .med-table tr[data-selected="true"] td {
+  color: var(--white);
+}
+.redesign .med-table tr[data-selected="true"] :focus-visible {
+  outline-color: var(--white);
+  outline-offset: -4px;
+}
+
+@media (min-width: 1024px) {
+  .redesign .med-viewport {
+    width: 100%;
+    margin-inline: 0;
+  }
+}
+
+/* ---------- What you receive: an open document on a sky block ---------- */
+.redesign .receive {
+  background: var(--sky);
+  padding: 56px 0;
+}
+.redesign .receive-grid {
+  display: grid;
+  gap: 28px;
+}
+.redesign .receive-intro p {
+  margin-top: 16px;
+}
+.redesign .receive-tabs {
+  display: grid;
+  gap: 4px;
+  margin-top: 24px;
+}
+.redesign .receive-tabs button {
+  min-height: 52px;
+  padding: 0 16px;
+  text-align: left;
+  font-weight: 500;
+  font-size: 1.0625rem;
+  cursor: pointer;
+  box-shadow: inset 4px 0 0 transparent;
+  transition: background-color 120ms linear;
+}
+.redesign .receive-tabs button:hover {
+  background: rgb(255 255 255 / 0.5);
+}
+.redesign .receive-tabs button[aria-pressed="true"] {
+  background: var(--white);
+  font-weight: 600;
+  box-shadow: inset 4px 0 0 var(--blue);
+}
+.redesign .book {
+  display: grid;
+  gap: 8px;
+}
+.redesign .page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 28px 24px;
+  background: var(--white);
+  font-size: 1rem;
+}
+.redesign .page-basis {
+  color: var(--slate);
+}
+.redesign .sample {
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--amber-text);
+  font-weight: 600;
+}
+.redesign .page-heading {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+.redesign .toc {
+  display: grid;
+  gap: 2px;
+  font-variant-numeric: tabular-nums;
+}
+.redesign .toc li {
+  display: grid;
+  grid-template-columns: var(--num, 1.8em) minmax(0, 1fr);
+  gap: 12px;
+  padding: 7px 0;
+  line-height: 1.35;
+}
+.redesign .toc-number {
+  color: var(--slate);
+}
+.redesign .receive-foot {
+  max-width: none;
+  font-size: 1rem;
+}
+@media (min-width: 768px) {
+  .redesign .book {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: 0;
+    min-height: 500px;
+  }
+  .redesign .page {
+    padding: 44px 40px;
+  }
+  /* The fold between the two pages. */
+  .redesign .page-left {
+    box-shadow: inset -28px 0 28px -28px rgb(0 32 91 / 0.2);
+  }
+  .redesign .page-right {
+    box-shadow: inset 28px 0 28px -28px rgb(0 32 91 / 0.2);
+  }
+}
+@media (min-width: 1024px) {
+  .redesign .receive {
+    padding: 104px 0 96px;
+  }
+  .redesign .receive-grid {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 32px 56px;
+    align-items: start;
+  }
+  .redesign .receive-foot {
+    grid-column: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .redesign *,
+  .redesign *::before,
+  .redesign *::after {
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+  }
+}
+
+/* ---------- Style D: rounded colour panels on a sky ground ---------- */
+.redesign:has(.style-d) {
+  background: var(--sky);
+}
+.redesign .style-d {
+  --lime: #d4e764;
+  --ice: #eef4f8;
+  --radius: 14px;
+  --pad: 20px;
+  --gap: 8px;
+  display: grid;
+  gap: var(--gap);
+  max-width: 1440px;
+  margin-inline: auto;
+  padding: var(--gap);
+}
+.redesign .d-panel {
+  border-radius: var(--radius);
+  padding: var(--pad);
+  background: var(--white);
+  overflow: hidden;
+}
+.redesign .d-display,
+.redesign .d-h1,
+.redesign .d-h2,
+.redesign .d-h3,
+.redesign .d-stack {
+  font-stretch: 100%;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+.redesign .d-display {
+  font-size: clamp(2.375rem, 0.9rem + 6.2vw, 6.25rem);
+  line-height: 0.98;
+}
+.redesign .d-h1 {
+  font-size: clamp(2.25rem, 1.2rem + 4.4vw, 5rem);
+  line-height: 1;
+}
+.redesign .d-h2 {
+  font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3.25rem);
+  line-height: 1.04;
+}
+.redesign .d-h3 {
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.redesign .d-stack {
+  font-size: clamp(2.5rem, 1.6rem + 3vw, 4.25rem);
+  line-height: 1.12;
+}
+.redesign .d-lead {
+  color: var(--slate);
+  max-width: 34em;
+}
+.redesign .d-small {
+  color: var(--slate);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.redesign .d-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+.redesign .d-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+.redesign .d-btn-navy {
+  background: var(--navy);
+  color: var(--white);
+}
+.redesign .d-btn-navy:hover {
+  background: var(--blue);
+}
+.redesign .d-btn-white {
+  background: var(--white);
+  color: var(--navy);
+}
+.redesign .d-btn-white:hover {
+  background: var(--sky);
+}
+.redesign .d-btn-lime {
+  background: var(--lime);
+  color: var(--navy);
+}
+.redesign .d-btn-lime:hover {
+  background: var(--white);
+}
+.redesign .d-link {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.redesign .d-link:hover {
+  color: var(--blue);
+}
+
+/* The design team's images */
+.redesign .d-photo {
+  position: relative;
+  margin: 0;
+  background: #c9d5e2;
+}
+.redesign .d-photo picture,
+.redesign .d-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.redesign .d-photo img {
+  object-fit: cover;
+}
+/* The caption sits on the picture, so it carries its own white background: navy on white, whatever is behind it. */
+.redesign .d-photo figcaption {
+  position: absolute;
+  left: calc(var(--pad) - 10px);
+  bottom: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--navy);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+/* Hero panel */
+.redesign .d-hero .d-display {
+  margin-top: 28px;
+  max-width: 13.5em;
+}
+.redesign .d-hero-grid {
+  display: grid;
+  gap: 24px;
+  margin-top: 28px;
+}
+.redesign .d-hero-intro,
+.redesign .d-hero-parts {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+.redesign .d-stage {
+  display: grid;
+  gap: 12px;
+  padding: 12px;
+  border-radius: var(--radius);
+  background: var(--foil);
+}
+.redesign .style-d .med-viewport {
+  width: 100%;
+  margin-inline: 0;
+}
+.redesign .style-d .med-form[aria-pressed="true"] {
+  border-radius: 999px;
+  box-shadow: none;
+}
+.redesign .style-d .med-forms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.redesign .style-d .med-form {
+  padding: 0 16px;
+  white-space: nowrap;
+}
+/* Phones: the six forms sit in two even rows of three. */
+@media (max-width: 559px) {
+  .redesign .style-d .med-forms {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .redesign .style-d .med-form {
+    padding: 0 4px;
+    font-size: 0.9375rem;
+  }
+}
+.redesign .style-d .med-table thead th,
+.redesign .style-d .med-table tbody td {
+  padding-left: 0;
+}
+/* A description that wraps to two lines keeps space above and below it. */
+.redesign .style-d .med-table tbody td:last-child {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.redesign .style-d .med-table tbody tr {
+  background: none;
+  border-top: 1px solid rgb(0 32 91 / 0.18);
+}
+.redesign .style-d .med-table tbody tr:last-child {
+  border-bottom: 1px solid rgb(0 32 91 / 0.18);
+}
+.redesign .style-d .med-table button {
+  padding-left: 0;
+  color: var(--navy);
+  text-decoration: none;
+}
+.redesign .style-d .med-table tr[data-selected="true"] {
+  background: var(--lime) !important;
+}
+.redesign .style-d .med-table tr[data-selected="true"] button,
+.redesign .style-d .med-table tr[data-selected="true"] td {
+  color: var(--navy);
+}
+.redesign .style-d .med-table tr[data-selected="true"] button {
+  padding-left: 12px;
+}
+.redesign .style-d .med-table tr[data-selected="true"] :focus-visible {
+  outline-color: var(--navy);
+}
+.redesign .style-d .med-detail {
+  min-height: 4.5em;
+}
+
+/* Supplied pictures in place of the model: the picture runs edge to edge in the stage. */
+.redesign .med-photo {
+  aspect-ratio: 4 / 3;
+}
+.redesign .med-photo .med-still {
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(180deg, transparent, #000 7%, #000 93%, transparent);
+}
+.redesign .med-photo .med-still img {
+  object-fit: cover;
+}
+.redesign .style-d [data-photo="true"] .d-stage {
+  background: #c9d5e2;
+  padding-inline: 0;
+}
+.redesign .style-d [data-photo="true"] .med-forms,
+.redesign .style-d [data-photo="true"] .stage-bar {
+  padding-inline: 12px;
+}
+
+/* Three cards */
+.redesign .d-trio {
+  display: grid;
+  gap: var(--gap);
+}
+.redesign .d-card {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.redesign .d-card-text {
+  display: grid;
+  gap: 16px;
+}
+.redesign .d-card-text p {
+  color: var(--slate);
+}
+.redesign .d-photo-t1 {
+  aspect-ratio: 4 / 3;
+  margin: auto calc(-1 * var(--pad)) calc(-1 * var(--pad));
+}
+.redesign .d-card-navy {
+  background: var(--navy);
+  color: var(--white);
+}
+.redesign .d-card-navy :focus-visible {
+  outline-color: var(--white);
+}
+.redesign .d-steps {
+  display: grid;
+  margin-top: auto;
+  font-size: 1rem;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+}
+.redesign .d-steps li {
+  display: grid;
+  grid-template-columns: 1.5em minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid rgb(255 255 255 / 0.28);
+}
+.redesign .d-steps span {
+  color: var(--lime);
+  font-weight: 600;
+}
+.redesign .d-card-image {
+  position: relative;
+  min-height: 460px;
+  padding: 0;
+  justify-content: flex-end;
+}
+.redesign .d-photo-t2 {
+  position: absolute;
+  inset: 0;
+}
+.redesign .d-photo-t2 img {
+  object-position: right top;
+}
+.redesign .d-card-image .d-stack {
+  position: relative;
+  padding: var(--pad);
+}
+/* From 1024 px the card is one of three columns, and the longest word, "Documented.", must fit it.
+   A plain viewport rule: a container query here made the first layout of the homepage slower. */
+@media (min-width: 1024px) {
+  .redesign .d-card-image .d-stack {
+    font-size: clamp(2.25rem, 5.55vw - 1.05rem, 3.9375rem);
+  }
+}
+/* The heading sits at the bottom of this picture, so its caption goes to the top. */
+.redesign .d-photo-t2 figcaption {
+  top: 12px;
+  bottom: auto;
+}
+
+/* Dosage forms: wide image, then the list */
+.redesign .d-forms {
+  padding: 0;
+  background: var(--ice);
+}
+.redesign .d-photo-w1 {
+  aspect-ratio: 4 / 3;
+}
+.redesign .d-forms-body {
+  display: grid;
+  gap: 20px;
+  padding: var(--pad);
+}
+.redesign .d-forms-list {
+  display: grid;
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.redesign .d-forms-list li {
+  padding: 12px 0;
+  border-top: 1px solid rgb(0 32 91 / 0.18);
+}
+
+/* Services: lime panel with a table */
+.redesign .d-services {
+  display: grid;
+  gap: 28px;
+  background: var(--lime);
+}
+.redesign .d-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.redesign .d-table thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.redesign .d-table tr {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border-top: 1px solid rgb(0 32 91 / 0.3);
+}
+.redesign .d-table th,
+.redesign .d-table td {
+  padding: 0;
+  text-align: left;
+  font-weight: 400;
+}
+.redesign .d-table tbody th {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.redesign .d-table a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.redesign .d-table a:hover {
+  text-decoration-thickness: 4px;
+}
+
+/* What you receive, as a panel */
+.redesign .d-receive .receive {
+  border-radius: var(--radius);
+  background: var(--white);
+  padding: 32px 0;
+}
+.redesign .d-receive .wrap {
+  padding-inline: var(--pad);
+  max-width: none;
+}
+.redesign .d-receive .h2 {
+  font-stretch: 100%;
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  font-size: clamp(1.875rem, 1.3rem + 2.4vw, 3.25rem);
+  line-height: 1.04;
+}
+.redesign .d-receive .h3 {
+  font-stretch: 100%;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.redesign .d-receive .page {
+  background: var(--ice);
+}
+.redesign .d-receive .page-left {
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.redesign .d-receive .page-right {
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+.redesign .d-receive .receive-tabs button {
+  border-radius: 999px;
+  box-shadow: none;
+}
+.redesign .d-receive .receive-tabs button:hover {
+  background: var(--ice);
+}
+.redesign .d-receive .receive-tabs button[aria-pressed="true"] {
+  background: var(--lime);
+  box-shadow: none;
+}
+.redesign .d-receive .receive-foot a {
+  color: var(--navy);
+}
+
+/* Closing panel */
+.redesign .d-close {
+  display: grid;
+  gap: 32px;
+  background: var(--navy);
+  color: var(--white);
+  padding-block: 40px;
+}
+.redesign .d-close-side {
+  display: grid;
+  gap: 24px;
+  align-content: end;
+}
+.redesign .d-close .d-small {
+  color: var(--sky);
+}
+.redesign .d-close .d-link:hover {
+  color: var(--lime);
+}
+.redesign .d-close :focus-visible {
+  outline-color: var(--white);
+}
+
+@media (min-width: 768px) {
+  .redesign .style-d {
+    --radius: 20px;
+    --pad: 32px;
+    --gap: 16px;
+  }
+  .redesign .d-trio {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .redesign .d-card-image {
+    grid-column: 1 / -1;
+  }
+  .redesign .d-photo-w1 {
+    aspect-ratio: 20 / 9;
+  }
+  .redesign .d-forms-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+  .redesign .d-table tr {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px;
+    align-items: baseline;
+    padding: 20px 0;
+  }
+  .redesign .d-receive .book {
+    gap: 0;
+  }
+  .redesign .d-receive .page-left {
+    border-radius: var(--radius) 0 0 var(--radius);
+  }
+  .redesign .d-receive .page-right {
+    border-radius: 0 var(--radius) var(--radius) 0;
+  }
+}
+@media (min-width: 1024px) {
+  .redesign .style-d {
+    --pad: 40px;
+  }
+  .redesign .d-hero {
+    padding-top: 24px;
+  }
+  .redesign .d-hero .d-display {
+    margin-top: 56px;
+  }
+  .redesign .d-hero-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px 56px;
+    align-items: start;
+    margin-top: 48px;
+  }
+  .redesign .d-hero-intro {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: 12px;
+  }
+  .redesign .d-hero-parts {
+    grid-column: 1;
+    grid-row: 2;
+    align-self: end;
+  }
+  .redesign .d-stage {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    padding: 20px 24px 24px;
+  }
+  .redesign .style-d [data-photo="true"] .med-forms,
+  .redesign .style-d [data-photo="true"] .stage-bar {
+    padding-inline: 24px;
+  }
+  .redesign .d-trio {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+  .redesign .d-card {
+    min-height: 660px;
+  }
+  .redesign .d-card-navy {
+    margin-top: 72px;
+  }
+  .redesign .d-card-image {
+    grid-column: auto;
+  }
+  .redesign .d-forms {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .redesign .d-forms-body {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 20px 56px;
+    align-items: start;
+  }
+  .redesign .d-forms-body .d-h2 {
+    grid-row: span 3;
+  }
+  .redesign .d-services {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 56px;
+    padding-block: 56px;
+  }
+  .redesign .d-receive .receive {
+    padding: 64px 0 56px;
+  }
+  .redesign .d-close {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 56px;
+    padding-block: 72px;
+    min-height: 420px;
+  }
+}
+
+/* ---------- Shared parts (Phase 2): header, footer, buttons, fields, page layouts ---------- */
+.redesign .d-main {
+  display: grid;
+  gap: var(--gap);
+}
+@media (prefers-reduced-motion: reduce) {
+  .redesign .style-d *,
+  .redesign .style-d *::before,
+  .redesign .style-d *::after {
+    transition-duration: 0s !important;
+  }
+}
+
+/* Panel colours */
+.redesign .d-tone-ice {
+  background: var(--ice);
+}
+.redesign .d-tone-lime {
+  background: var(--lime);
+}
+.redesign .d-tone-navy {
+  background: var(--navy);
+  color: var(--white);
+}
+.redesign .d-tone-navy .d-lead,
+.redesign .d-tone-navy .d-small {
+  color: var(--sky);
+}
+.redesign .d-tone-navy .d-link:hover {
+  color: var(--lime);
+}
+.redesign .d-tone-navy :focus-visible {
+  outline-color: var(--white);
+}
+
+/* Buttons: more sizes and states */
+.redesign .d-btn-small {
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: 1rem;
+}
+.redesign .d-btn-ice {
+  background: var(--ice);
+  color: var(--navy);
+}
+.redesign .d-btn-ice:hover {
+  background: var(--sky);
+}
+.redesign .d-btn:disabled,
+.redesign .d-btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Header */
+.redesign .d-header {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 64px;
+  padding: 10px var(--pad);
+  border-radius: var(--radius);
+  background: var(--white);
+  font-size: 1rem;
+  font-weight: 500;
+}
+.redesign .d-header-logo {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-right: auto;
+}
+.redesign .d-header-logo img,
+.redesign .d-menu-top img {
+  width: auto;
+  height: 36px;
+}
+.redesign .d-nav,
+.redesign .d-header-quote {
+  display: none;
+}
+.redesign .d-nav > ul {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.redesign .d-nav > ul > li {
+  position: relative;
+}
+.redesign .d-nav-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 120ms linear;
+}
+.redesign .d-nav-item:hover,
+.redesign .d-nav-item[aria-expanded="true"] {
+  background: var(--ice);
+}
+.redesign .d-nav-item[aria-current="page"],
+.redesign .d-nav-item[data-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.redesign .d-nav-item svg {
+  transition: transform 120ms linear;
+}
+.redesign .d-nav-item[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+/* The open list floats over the page, so it has an edge and a shadow. Nothing else on the site does. */
+.redesign .d-nav-menu {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: 0;
+  width: max-content;
+  max-width: min(440px, 90vw);
+  padding: 12px;
+  border: 1px solid rgb(0 32 91 / 0.14);
+  border-radius: 16px;
+  background: var(--white);
+  box-shadow: 0 16px 40px rgb(0 32 91 / 0.16);
+}
+.redesign .d-nav-menu[hidden] {
+  display: none;
+}
+.redesign .d-nav-menu li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  line-height: 1.3;
+}
+.redesign .d-nav-menu li a:hover {
+  background: var(--ice);
+}
+.redesign .d-nav-menu li a[aria-current="page"] {
+  background: var(--lime);
+}
+.redesign .d-nav-menu .d-nav-all {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid rgb(0 32 91 / 0.14);
+}
+.redesign .d-nav-menu .d-nav-all a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* On the homepage the header and the hero read as one white block. */
+.redesign .style-d[data-joined="true"] .d-header {
+  margin-bottom: calc(-1 * var(--gap));
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+.redesign .style-d[data-joined="true"] .d-main > .d-panel:first-child {
+  padding-top: 0;
+  border-radius: 0 0 var(--radius) var(--radius);
+}
+
+/* Full-height menu on phones */
+html:has(.d-menu[open]) {
+  overflow: hidden;
+}
+.redesign .d-menu {
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--white);
+  color: var(--navy);
+}
+.redesign .d-menu[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+.redesign .d-menu::backdrop {
+  background: var(--sky);
+}
+.redesign .d-menu-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 64px;
+  padding: 18px calc(var(--pad) + var(--gap)) 10px;
+}
+.redesign .d-menu-links {
+  display: grid;
+  align-content: start;
+  overflow-y: auto;
+  padding: 8px calc(var(--pad) + var(--gap));
+}
+.redesign .d-menu-links > a,
+.redesign .d-menu-links summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  border-top: 1px solid rgb(0 32 91 / 0.18);
+  font-size: 1.375rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+}
+.redesign .d-menu-links summary {
+  list-style: none;
+}
+.redesign .d-menu-links summary::-webkit-details-marker {
+  display: none;
+}
+.redesign .d-menu-links details[open] summary svg {
+  transform: rotate(180deg);
+}
+.redesign .d-menu-links details ul {
+  padding-bottom: 12px;
+}
+.redesign .d-menu-links details li a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+.redesign .d-menu-links a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+.redesign .d-menu-foot {
+  display: grid;
+  gap: 16px;
+  padding: 16px calc(var(--pad) + var(--gap)) 24px;
+  border-top: 1px solid rgb(0 32 91 / 0.18);
+}
+.redesign .d-contact-list {
+  display: grid;
+  gap: 4px;
+  font-size: 1rem;
+}
+.redesign .d-contact-list span {
+  color: var(--slate);
+}
+.redesign .d-contact-list a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Footer */
+.redesign .d-footer {
+  display: grid;
+  gap: 32px;
+  padding-block: 36px 24px;
+  background: var(--navy);
+  color: var(--white);
+}
+.redesign .d-footer :focus-visible {
+  outline-color: var(--white);
+}
+.redesign .d-footer-links,
+.redesign .d-footer-nav {
+  display: grid;
+  gap: 28px 32px;
+}
+.redesign .d-footer-company {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  color: var(--sky);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.redesign .d-footer-name {
+  color: var(--white);
+  font-size: 1.25rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+.redesign .d-footer h2 {
+  margin-bottom: 8px;
+  color: var(--sky);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.redesign .d-footer li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.redesign .d-footer li a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+.redesign .d-footer address {
+  display: grid;
+  margin-bottom: 8px;
+  font-style: normal;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.redesign .d-footer-legal {
+  max-width: none;
+  padding-top: 20px;
+  border-top: 1px solid rgb(255 255 255 / 0.28);
+  color: var(--sky);
+  font-size: 0.9375rem;
+}
+
+/* First panel of an inner page */
+.redesign .d-intro {
+  display: grid;
+  gap: 28px;
+  padding-block: 28px 36px;
+}
+.redesign .d-intro-side {
+  display: grid;
+  gap: 24px;
+}
+.redesign .d-crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  color: var(--slate);
+  font-size: 0.9375rem;
+}
+.redesign .d-crumbs li + li::before {
+  content: "/";
+  margin-right: 8px;
+}
+.redesign .d-crumbs a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.redesign .d-tone-navy .d-crumbs ol,
+.redesign .d-tone-navy .d-crumbs a {
+  color: var(--white);
+}
+
+/* Heading on the narrow side, content on the wide side */
+.redesign .d-split {
+  display: grid;
+  gap: 20px;
+}
+.redesign .d-split-body {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+}
+.redesign .d-split-body > p {
+  color: var(--slate);
+}
+.redesign .d-tone-navy .d-split-body > p {
+  color: var(--sky);
+}
+.redesign .d-tone-navy .d-table tr {
+  border-top-color: rgb(255 255 255 / 0.28);
+}
+
+/* Long reading text */
+.redesign .d-prose {
+  display: grid;
+  gap: 1.1em;
+  max-width: 52ch;
+}
+.redesign .d-prose h2 {
+  margin-top: 0.9em;
+  font-size: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+.redesign .d-prose h3 {
+  margin-top: 0.5em;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.redesign .d-prose ul,
+.redesign .d-prose ol {
+  display: grid;
+  gap: 0.4em;
+  padding-left: 1.3em;
+}
+.redesign .d-prose ul {
+  list-style: disc;
+}
+.redesign .d-prose ol {
+  list-style: decimal;
+}
+.redesign .d-prose a {
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.redesign .d-prose a:hover {
+  color: var(--navy);
+}
+
+/* Form fields */
+.redesign .d-form {
+  display: grid;
+  gap: 24px;
+  max-width: 640px;
+}
+.redesign .d-field {
+  display: grid;
+  gap: 6px;
+}
+.redesign .d-field label,
+.redesign .d-choices legend {
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.redesign .d-field-optional {
+  color: var(--slate);
+  font-weight: 400;
+}
+.redesign .d-field-hint {
+  color: var(--slate);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.redesign .d-field input,
+.redesign .d-field select,
+.redesign .d-field textarea {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--field);
+  border-radius: 12px;
+  background: var(--white);
+  color: var(--navy);
+  font: inherit;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+.redesign .d-field textarea {
+  min-height: 140px;
+  resize: none;
+}
+/* The resize handle is for a mouse only. On a touch screen it cannot be used, and its first paint
+   made the step change of the quote form about 100 ms slower on a slow phone. */
+@media (hover: hover) and (pointer: fine) {
+  .redesign .d-field textarea {
+    resize: vertical;
+  }
+}
+.redesign .d-field select {
+  appearance: none;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%2300205b' stroke-width='2'%3E%3Cpath d='M3 6l5 5 5-5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 16px;
+}
+.redesign .d-field input:hover,
+.redesign .d-field select:hover,
+.redesign .d-field textarea:hover {
+  border-color: var(--navy);
+}
+.redesign .d-field[data-invalid="true"] input,
+.redesign .d-field[data-invalid="true"] select,
+.redesign .d-field[data-invalid="true"] textarea {
+  border: 2px solid var(--error);
+}
+.redesign .d-field-error {
+  color: var(--error);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.redesign .d-choices {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.redesign .d-choices-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.redesign .d-choice {
+  position: relative;
+  display: inline-flex;
+}
+.redesign .d-choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.redesign .d-choice span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border: 1.5px solid var(--field);
+  border-radius: 999px;
+  background: var(--white);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background-color 120ms linear, color 120ms linear;
+}
+.redesign .d-choice input:hover + span {
+  border-color: var(--navy);
+}
+.redesign .d-choice input:checked + span {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: var(--white);
+}
+/* The tick means "chosen" without relying on colour. */
+.redesign .d-choice input:checked + span::before {
+  content: "";
+  width: 11px;
+  height: 6px;
+  margin-top: -3px;
+  border-left: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+}
+.redesign .d-choice input:focus-visible + span {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.redesign .d-choices[data-invalid="true"] .d-choice span {
+  border-color: var(--error);
+}
+.redesign .d-error-summary {
+  display: grid;
+  gap: 8px;
+  padding: 16px 20px;
+  border: 2px solid var(--error);
+  border-radius: 12px;
+  background: var(--white);
+}
+.redesign .d-error-summary h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.redesign .d-error-summary a {
+  color: var(--error);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.redesign .d-form-note {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--ice);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+.redesign .d-tone-ice .d-form-note {
+  background: var(--white);
+}
+
+/* Preview only: a medicine whose pictures have not arrived */
+.redesign .med-missing {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  width: calc(100% - 24px);
+  margin-inline: 12px;
+  padding: 24px;
+  border: 2px dashed rgb(0 32 91 / 0.4);
+  border-radius: 14px;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+  text-align: center;
+}
+.redesign .med-missing p {
+  max-width: 34ch;
+}
+
+/* Preview only: the shared-parts page */
+.redesign .sys-group {
+  display: grid;
+  gap: 16px;
+}
+.redesign .sys-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 16px;
+}
+.redesign .sys-label {
+  color: var(--slate);
+  font-size: 0.9375rem;
+}
+.redesign .d-tone-navy .sys-label {
+  color: var(--sky);
+}
+
+@media (min-width: 480px) {
+  .redesign .d-header-quote {
+    display: inline-flex;
+  }
+}
+@media (min-width: 560px) {
+  .redesign .d-footer-nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .redesign .d-header {
+    gap: 16px;
+  }
+  .redesign .d-nav {
+    display: block;
+    margin-right: auto;
+  }
+  .redesign .d-header-menu,
+  .redesign .d-header-menu-fallback {
+    display: none;
+  }
+  .redesign .d-footer {
+    gap: 48px;
+    padding-block: 48px 28px;
+  }
+  .redesign .d-footer-links {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 9fr);
+  }
+  .redesign .d-footer-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .redesign .d-intro {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 40px 32px;
+    padding-block: 40px 56px;
+  }
+  .redesign .d-intro > * {
+    grid-column: 1 / -1;
+  }
+  .redesign .d-intro .d-intro-side {
+    grid-column: 7 / -1;
+  }
+  .redesign .d-split {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px;
+  }
+}
+
+/* ---------- Pages (Phase 3) ---------- */
+
+/* Skip link: hidden until it has keyboard focus. */
+.redesign .d-skip {
+  position: absolute;
+  left: 12px;
+  top: -80px;
+  z-index: 60;
+  padding: 12px 18px;
+  border-radius: 999px;
+  background: var(--navy);
+  color: var(--white);
+  font-weight: 600;
+}
+.redesign .d-skip:focus {
+  top: 12px;
+}
+
+/* Homepage: where is your product today */
+.redesign .d-where {
+  display: grid;
+  gap: 28px;
+  padding-block: 36px;
+}
+.redesign .d-where-head {
+  display: grid;
+  gap: 16px;
+}
+.redesign .d-stages {
+  display: grid;
+  gap: 20px;
+}
+.redesign .d-stages-list {
+  display: grid;
+  gap: var(--gap);
+}
+.redesign .d-stage-item {
+  display: grid;
+  gap: 20px;
+  padding: var(--pad);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+.redesign .d-stage-situation {
+  max-width: 30em;
+  font-size: 1.25rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+.redesign .d-stage-facts {
+  display: grid;
+}
+.redesign .d-stage-facts > div {
+  display: grid;
+  gap: 4px;
+  padding: 14px 0;
+  border-top: 1px solid rgb(0 32 91 / 0.18);
+}
+.redesign .d-stage-facts dt {
+  font-weight: 600;
+}
+.redesign .d-stage-facts dd {
+  margin: 0;
+  color: var(--slate);
+}
+/*
+ * With :has(), the radio buttons pick one stage and the other five are hidden. No JavaScript is involved.
+ * Without :has(), or with scripting off, the chooser is hidden and all six stages are listed.
+ */
+@supports selector(:has(*)) {
+  .redesign .d-stages:has(input[value="concept"]:checked) .d-stage-item:not([data-stage="concept"]),
+  .redesign .d-stages:has(input[value="development"]:checked) .d-stage-item:not([data-stage="development"]),
+  .redesign .d-stages:has(input[value="analytical"]:checked) .d-stage-item:not([data-stage="analytical"]),
+  .redesign .d-stages:has(input[value="stability"]:checked) .d-stage-item:not([data-stage="stability"]),
+  .redesign .d-stages:has(input[value="tech_transfer"]:checked) .d-stage-item:not([data-stage="tech_transfer"]),
+  .redesign .d-stages:has(input[value="regulatory"]:checked) .d-stage-item:not([data-stage="regulatory"]) {
+    display: none;
+  }
+  /* The chosen pill already names the stage, so its heading is kept for screen readers only. */
+  .redesign .d-stage-item > h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@supports not selector(:has(*)) {
+  .redesign .d-stages-pick {
+    display: none;
+  }
+}
+@media (scripting: none) {
+  .redesign .d-stages-pick {
+    display: none;
+  }
+  .redesign .d-stages .d-stage-item {
+    display: grid !important;
+  }
+  .redesign .d-stages .d-stage-item > h3 {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+    white-space: normal;
+  }
+}
+
+.redesign .d-card-navy .d-link {
+  margin-top: 20px;
+  justify-self: start;
+}
+.redesign .d-card-navy .d-link:hover {
+  color: var(--lime);
+}
+.redesign .d-forms-list a:hover,
+.redesign .d-guides-list a:hover,
+.redesign .d-rows a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* Homepage: what we do, and what we do not do */
+.redesign .d-scope,
+.redesign .d-start {
+  display: grid;
+  gap: var(--gap);
+}
+.redesign .d-scope .d-services {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+  align-content: start;
+}
+.redesign .d-limits {
+  display: grid;
+  gap: 28px;
+  align-content: start;
+}
+.redesign .d-limits-list li {
+  display: grid;
+  gap: 4px;
+  padding: 16px 0;
+  border-top: 1px solid rgb(0 32 91 / 0.18);
+}
+.redesign .d-limits-list strong {
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.redesign .d-limits-list span {
+  color: var(--slate);
+}
+
+/* Homepage: start a conversation */
+.redesign .d-start-intro {
+  display: grid;
+  gap: 32px;
+  align-content: space-between;
+  padding-block: 40px;
+}
+.redesign .d-start-side {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.redesign .d-tone-navy .d-contact-list span {
+  color: var(--sky);
+}
+.redesign .d-start-form {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+.redesign .d-guides {
+  display: grid;
+  gap: 20px;
+}
+.redesign .d-guides-list li {
+  border-top: 1px solid rgb(0 32 91 / 0.18);
+}
+.redesign .d-guides-list a {
+  display: block;
+  padding: 14px 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+@media (min-width: 768px) {
+  .redesign .d-stage-facts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 32px;
+  }
+  .redesign .d-guides {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 32px;
+  }
+}
+@media (min-width: 1024px) {
+  .redesign .d-where {
+    padding-block: 56px;
+    gap: 40px;
+  }
+  .redesign .d-where-head {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: 56px;
+    align-items: end;
+  }
+  .redesign .d-scope {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  }
+  .redesign .d-scope .d-services,
+  .redesign .d-limits {
+    padding-block: 48px;
+  }
+  .redesign .d-start {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+  .redesign .d-start-intro,
+  .redesign .d-start-form {
+    padding-block: 48px;
+  }
+  .redesign .d-guides {
+    gap: 56px;
+  }
+}
+
+/* Inner pages: lists, link rows, questions */
+.redesign .d-list li {
+  padding: 14px 0;
+  border-top: 1px solid rgb(0 32 91 / 0.22);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+.redesign .d-tone-navy .d-list li {
+  border-top-color: rgb(255 255 255 / 0.28);
+}
+.redesign .d-rows li {
+  display: grid;
+  gap: 6px;
+  padding: 18px 0;
+  border-top: 1px solid rgb(0 32 91 / 0.22);
+}
+.redesign .d-rows h2,
+.redesign .d-rows h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.redesign .d-rows p {
+  color: var(--slate);
+}
+.redesign .d-rows .d-rows-meta {
+  font-size: 0.9375rem;
+}
+.redesign .d-faq {
+  display: grid;
+}
+.redesign .d-faq > div {
+  display: grid;
+  gap: 8px;
+  padding: 20px 0;
+  border-top: 1px solid rgb(0 32 91 / 0.22);
+}
+.redesign .d-faq h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.redesign .d-faq p {
+  color: var(--slate);
+}
+.redesign .d-panel > .d-split {
+  padding-block: 12px;
+}
+.redesign .d-close .d-steps {
+  margin-top: 0;
+}
+@media (min-width: 1024px) {
+  .redesign .d-panel > .d-split {
+    padding-block: 24px;
+  }
+}
+
+/* Dosage-form page: the medicine and its parts */
+.redesign .d-inside .d-hero-intro {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.redesign .d-inside .d-stage {
+  background: var(--white);
+}
+@media (min-width: 1024px) {
+  .redesign .d-inside {
+    padding-block: 48px;
+  }
+  .redesign .d-inside .d-hero-grid {
+    margin-top: 0;
+  }
+  .redesign .d-forms-choose .d-h2 {
+    grid-row: auto;
+  }
+}
+
+/* Steps with a name, on a navy panel */
+.redesign .d-steps-named {
+  font-size: 1.0625rem;
+}
+.redesign .d-steps-named strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.redesign .d-split-body .d-steps {
+  margin-top: 0;
+}
+.redesign .d-split-body > .d-small {
+  color: var(--slate);
+}
+.redesign .d-split-body a:not(.d-link):not(.d-btn) {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Links to parts of the same page */
+.redesign .d-jump {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+.redesign .d-jump a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* Sample documents */
+.redesign .d-sample-mark {
+  justify-self: start;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--lime);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.redesign .d-doc tbody th {
+  display: grid;
+  grid-template-columns: var(--num, 1.8em) minmax(0, 1fr);
+  gap: 8px;
+  font-size: 1.125rem;
+  font-variant-numeric: tabular-nums;
+}
+.redesign .d-doc-number {
+  color: var(--slate);
+  font-weight: 400;
+}
+.redesign .d-panel[id] {
+  scroll-margin-top: 16px;
+}
+
+/* Form pages: the form on the wide side, help on the narrow side */
+.redesign .d-form-layout {
+  display: grid;
+  gap: var(--gap);
+}
+.redesign .d-form-panel,
+.redesign .d-form-side {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+.redesign .d-form-pair {
+  display: grid;
+  gap: 20px;
+}
+.redesign .d-trap {
+  display: none;
+}
+.redesign .d-form-sent {
+  display: grid;
+  gap: 12px;
+  padding: 24px;
+  border-radius: var(--radius);
+  background: var(--lime);
+}
+.redesign .d-form-sent:focus-visible {
+  outline-offset: 4px;
+}
+.redesign .d-form-side address {
+  display: grid;
+  font-style: normal;
+}
+@media (min-width: 640px) {
+  .redesign .d-form-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+@media (min-width: 1024px) {
+  .redesign .d-form-layout {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+  .redesign .d-form-panel,
+  .redesign .d-form-side {
+    padding-block: 48px;
+  }
+}
+
+/* Guides: a contents list beside the reading text */
+.redesign .d-article {
+  display: grid;
+  gap: var(--gap);
+}
+.redesign .d-reading {
+  display: grid;
+  gap: 32px;
+}
+.redesign .d-reading .d-prose {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  min-width: 0;
+}
+.redesign .d-contents {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--ice);
+}
+.redesign .d-contents h2 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.redesign .d-contents ol {
+  display: grid;
+  gap: 2px;
+}
+.redesign .d-contents a {
+  display: block;
+  padding: 6px 0;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 4px;
+}
+.redesign .d-contents a:hover {
+  text-decoration-color: currentColor;
+}
+.redesign .d-prose h2,
+.redesign .d-prose h3,
+.redesign #sources-title {
+  scroll-margin-top: 24px;
+}
+.redesign .d-prose h4 {
+  font-size: 1.0625rem;
+  font-weight: 600;
+}
+.redesign .d-prose strong {
+  font-weight: 600;
+}
+.redesign .d-prose li > ul,
+.redesign .d-prose li > ol {
+  margin-top: 0.4em;
+}
+.redesign .d-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.redesign .d-prose th,
+.redesign .d-prose td {
+  padding: 10px 12px 10px 0;
+  border-top: 1px solid rgb(0 32 91 / 0.18);
+  text-align: left;
+  vertical-align: top;
+  overflow-wrap: break-word;
+}
+.redesign .d-prose thead th {
+  border-top: 0;
+  color: var(--slate);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+.redesign .d-prose tbody th {
+  font-weight: 600;
+}
+.redesign .d-prose hr {
+  border: 0;
+  border-top: 1px solid rgb(0 32 91 / 0.18);
+}
+.redesign .d-sources a,
+.redesign .d-intro .d-lead a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.redesign .d-article-meta {
+  color: var(--slate);
+}
+.redesign .d-guide-index {
+  display: grid;
+  gap: 24px;
+}
+@media (min-width: 1024px) {
+  .redesign .d-reading {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 48px;
+    padding-block: 48px;
+    align-items: start;
+  }
+  .redesign .d-contents {
+    position: sticky;
+    top: 16px;
+    max-height: calc(100vh - 32px);
+    overflow-y: auto;
+  }
+  .redesign .d-guide-index {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+    gap: 48px;
+    padding-block: 48px;
+  }
+}
+
+/* Quote form in three steps (Phase 4) */
+.redesign .d-quote-step {
+  display: grid;
+  gap: 24px;
+}
+/* Not the hidden attribute: the no-JavaScript style in QuoteSteps.tsx must be able to show every step. */
+.redesign .d-quote-step[data-off] {
+  display: none;
+}
+.redesign .d-quote-title:focus {
+  outline: none;
+}
+.redesign .d-quote-title:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+.redesign .d-quote-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.redesign .d-quote-progress li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 0 14px 0 6px;
+  border-radius: 999px;
+  background: var(--ice);
+}
+.redesign .d-quote-progress li > span[aria-hidden] {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--white);
+  font-variant-numeric: tabular-nums;
+}
+.redesign .d-quote-progress li[aria-current="step"] {
+  background: var(--navy);
+  color: var(--white);
+}
+.redesign .d-quote-progress li[aria-current="step"] > span[aria-hidden] {
+  color: var(--navy);
+}
+.redesign .d-quote-progress li[data-done="true"] > span[aria-hidden] {
+  background: var(--lime);
+}
+.redesign .d-quote-saved {
+  color: var(--slate);
+}
+.redesign .d-quote-clear {
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--navy);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}

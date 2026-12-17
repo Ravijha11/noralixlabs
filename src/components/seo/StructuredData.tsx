@@ -1,5 +1,4 @@
 import * as React from "react";
-import Link from "next/link";
 
 import {
   LEGAL_NAME,
@@ -7,8 +6,6 @@ import {
   SITE_NAME,
   SITE_URL,
   WEBSITE_ID,
-  breadcrumbJsonLd,
-  type Crumb,
 } from "@/lib/seo";
 
 export function JsonLd({ data }: { data: unknown }) {
@@ -79,32 +76,3 @@ export function StructuredData() {
   );
 }
 
-/** Visible breadcrumb trail plus matching BreadcrumbList JSON-LD. */
-export function Breadcrumbs({ crumbs, className }: { crumbs: Crumb[]; className?: string }) {
-  const all = [{ name: "Home", path: "/" }, ...crumbs];
-  return (
-    <>
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
-      <nav aria-label="Breadcrumb" className={className ?? "text-xs text-slate-500"}>
-        <ol className="flex flex-wrap items-center gap-1.5">
-          {all.map((c, i) => (
-            <li key={c.path} className="flex items-center gap-1.5">
-              {i < all.length - 1 ? (
-                <>
-                  <Link href={c.path} className="hover:text-slate-800 hover:underline">
-                    {c.name}
-                  </Link>
-                  <span aria-hidden="true">/</span>
-                </>
-              ) : (
-                <span aria-current="page" className="text-slate-700">
-                  {c.name}
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
-      </nav>
-    </>
-  );
-}
