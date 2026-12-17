@@ -17,10 +17,11 @@ const SOURCE_NAME = { "dry-powder": "liquid-oral", "liquid-oral": "liquid-oral-b
 
 // crop: a region of the source, as fractions of its width and height.
 const JOBS = [
-  { code: "h1-closed", name: "photo-tablet-closed", widths: [800, 1600], form: "tablet" },
-  { code: "h1-open", name: "photo-tablet-open", widths: [800, 1600], form: "tablet" },
+  // 1200 is for phones with dense screens: they need about 1100 pixels and would otherwise take the 1600 file.
+  { code: "h1-closed", name: "photo-tablet-closed", widths: [800, 1200, 1600], form: "tablet" },
+  { code: "h1-open", name: "photo-tablet-open", widths: [800, 1200, 1600], form: "tablet" },
   ...["capsule", "injectable", "semi-solid", "liquid-oral", "dry-powder"].flatMap((form) =>
-    ["closed", "open"].map((state) => ({ code: `${SOURCE_NAME[form] ?? form}-${state}`, name: `photo-${form}-${state}`, widths: [800, 1600], form })),
+    ["closed", "open"].map((state) => ({ code: `${SOURCE_NAME[form] ?? form}-${state}`, name: `photo-${form}-${state}`, widths: [800, 1200, 1600], form })),
   ),
   { code: "t1", name: "photo-t1", widths: [800, 1600] },
   { code: "t2", name: "photo-t2", widths: [800, 1600] },

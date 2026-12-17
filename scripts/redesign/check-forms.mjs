@@ -21,7 +21,11 @@ const consoleErrors = [];
 const run = Math.floor(Math.random() * 250) + 1;
 const client = (n) => `203.0.113.${(run + n) % 250}`;
 
-const inbox = async () => (mail ? (await (await fetch(`${mail}/__mail`)).json()).messages : []);
+// Each enquiry sends two emails: one to the team's address and one to the visitor.
+const allMail = async () => (mail ? (await (await fetch(`${mail}/__mail`)).json()).messages : []);
+const toTeam = (message) => [].concat(message.to).join() === "inbox@example.com";
+const inbox = async () => (await allMail()).filter(toTeam);
+const visitorMail = async () => (await allMail()).filter((message) => !toTeam(message));
 if (mail) {
   const info = await (await fetch(`${mail}/__mail`)).json().catch(() => null);
   if (!info || info.site !== base) {
@@ -231,9 +235,9 @@ const move = (page, label) => page.locator(`#rfq-form .d-quote-step:not([data-of
       headers: { "content-type": "application/x-www-form-urlencoded", "x-forwarded-for": ip, ...(json ? { accept: "application/json" } : { accept: "text/html" }) },
       body: new URLSearchParams(fields).toString(),
     });
-  const before = (await inbox()).length;
+  const before = (await allMail()).length;
   const trap = await post({ _gotcha: "I am a robot", name: "Robot" });
-  check("Spam trap: a filled hidden field is answered as sent, and nothing is sent", trap.status === 200 && (await trap.json()).ok === true && (await inbox()).length === before);
+  check("Spam trap: a filled hidden field is answered as sent, and nothing is sent", trap.status === 200 && (await trap.json()).ok === true && (await allMail()).length === before);
 
   const plain = await post({ name: "Automated Check" }, { json: false });
   const html = await plain.text();
@@ -339,7 +343,19 @@ if (mail) {
     const expected = ["Automated Check", "check@example.com", "Example Pharma", "Saudi Arabia", "+966512345678", "Dry powders or sachets", "Technology transfer", "India, Oman", "Stability studies, CTD dossier", "Automated check of a complete request.\nSecond line."];
     const missing = expected.filter((part) => !body.includes(part));
     check("The email has every answer in words: product, need and contact", missing.length === 0, missing);
-    check("The email subject names the company, the dosage form and the sender", message.subject === "Quote request: Example Pharma, Dry powders or sachets (Automated Check)", message.subject);
+    const reference = /\[(NLX-\d{6}-[A-Z2-9]{4})\]$/.exec(String(message.subject))?.[1] ?? "";
+    check("The email subject names the company, the dosage form and the sender, and ends with a reference", message.subject === `Quote request: Example Pharma, Dry powders or sachets (Automated Check) [${reference}]` && reference !== "" && body.includes(`Reference\n${reference}`), message.subject);
+    const logo = [].concat(message.attachments ?? [])[0] ?? {};
+    check("The logo travels inside the email, and the email carries its own id so Gmail does not fold enquiries together", String(message.html).includes(`src="cid:${logo.content_id}"`) && String(logo.content ?? "").length > 2000 && !String(message.html).includes("https://www.noralixlabs.com/logo.png") && message.headers?.["X-Entity-Ref-ID"] === reference, { cid: logo.content_id, headers: message.headers });
+
+    // The visitor gets a confirmation with the same reference, and without anything they typed freely.
+    const confirmations = await visitorMail();
+    const confirmation = confirmations.at(-1) ?? {};
+    const said = `${confirmation.text}\n${confirmation.html}`;
+    check("The visitor receives one confirmation, at the address they gave, with the same reference", confirmations.length === 1 && [].concat(confirmation.to).join() === "check@example.com" && confirmation.subject === `We have received your quote request [${reference}]`, { count: confirmations.length, to: confirmation.to, subject: confirmation.subject });
+    check("A reply to the confirmation goes to the address shown on the site, not to the visitor", [].concat(confirmation.reply_to ?? confirmation.replyTo).join() === "ojha.pharma@yahoo.com" && confirmation.headers?.["Auto-Submitted"] === "auto-generated", { reply: confirmation.reply_to ?? confirmation.replyTo, headers: confirmation.headers });
+    check("The confirmation repeats the fixed choices and says what happens next", ["Thank you, Automated Check.", "Dry powders or sachets", "Technology transfer", "Stability studies, CTD dossier", "We reply by email"].every((part) => said.includes(part)));
+    check("The confirmation repeats nothing the visitor typed freely, and promises no response time", !["Automated check of a complete request", "Example Pharma", "Oman", "+966512345678"].some((part) => said.includes(part)) && !/within \d+|\d+ (hours|business days|working days)|shortly|same day|24\/7/i.test(String(confirmation.text)));
     check("The email has a reply button and clickable email and phone", String(message.html).includes("Reply to Automated Check</a>") && String(message.html).includes('href="mailto:check@example.com?') && String(message.html).includes('href="tel:+966512345678"'));
     await close();
   }

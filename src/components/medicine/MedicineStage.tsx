@@ -4,6 +4,7 @@ import Link from "next/link";
 import { createContext, useCallback, useContext, useMemo, useState } from "react";
 
 import { track } from "@/lib/analytics";
+import { photoUrl } from "@/lib/photo-url";
 
 import { DOSAGE_FORMS, getDosageForm, type DosageFormContent, type FormId } from "./content";
 import { PHOTO_FORMS } from "./photos";
@@ -23,6 +24,9 @@ type Stage = {
   setOpen: (open: boolean) => void;
   part: string | null;
   selectPart: (part: string | null) => void;
+  /** Forms whose closed picture is fetched ahead, so choosing one shows it at once. */
+  warmed: readonly FormId[];
+  warm: (form: FormId) => void;
 };
 
 const hasPhotos = (form: FormId) => (PHOTO_FORMS as readonly string[]).includes(form);
@@ -51,6 +55,8 @@ export function MedicineRoot({
   const [formId, setFormId] = useState<FormId>(initialForm);
   const [open, setOpenState] = useState(false);
   const [part, setPart] = useState<string | null>(null);
+  const [warmed, setWarmed] = useState<readonly FormId[]>([]);
+  const warm = useCallback((id: FormId) => setWarmed((list) => (list.includes(id) ? list : [...list, id])), []);
   // A form is offered once both of its pictures exist.
   const canShow = useCallback((id: FormId) => showMissing || hasPhotos(id), [showMissing]);
 
@@ -62,6 +68,8 @@ export function MedicineRoot({
         setFormId(next);
         setOpenState(false);
         setPart(null);
+        // A visitor who changes the form once is likely to look at the others too.
+        setWarmed(DOSAGE_FORMS.map((item) => item.id).filter(canShow));
       },
       canShow,
       open,
@@ -76,8 +84,10 @@ export function MedicineRoot({
         if (next && !open) track("medicine_opened", { dosage_form: formId });
         if (next) setOpenState(true);
       },
+      warmed,
+      warm,
     }),
-    [formId, canShow, open, part],
+    [formId, canShow, open, part, warmed, warm],
   );
 
   return (
@@ -90,24 +100,27 @@ export function MedicineRoot({
 }
 
 const PHOTO_SIZE = { width: 800, height: 600 };
+// 1200 is what a phone with a dense screen needs. Without it such a phone takes the 1600 file.
+const PHOTO_WIDTHS = [800, 1200, 1600];
 
-function Still({ form, state, sizes, visible, eager }: { form: FormId; state: "closed" | "open"; sizes: string; visible: boolean; eager: boolean }) {
-  const name = `photo-${form}`;
+/** priority: the picture on show is fetched first; a hidden one waits for it. */
+function Still({ form, state, sizes, visible, priority }: { form: FormId; state: "closed" | "open"; sizes: string; visible: boolean; priority: "high" | "low" }) {
+  const name = `photo-${form}-${state}`;
   const size = PHOTO_SIZE;
-  const set = (type: string) => `/redesign/${name}-${state}-800.${type} 800w, /redesign/${name}-${state}-1600.${type} 1600w`;
+  const set = (type: string) => PHOTO_WIDTHS.map((width) => `${photoUrl(`${name}-${width}.${type}`)} ${width}w`).join(", ");
   return (
     <picture className="med-still" data-visible={visible}>
       <source type="image/avif" srcSet={set("avif")} sizes={sizes} />
       <source type="image/webp" srcSet={set("webp")} sizes={sizes} />
       <img
-        src={`/redesign/${name}-${state}-800.webp`}
+        src={photoUrl(`${name}-800.webp`)}
         width={size.width}
         height={size.height}
         alt=""
         aria-hidden="true"
         decoding="async"
         loading="eager"
-        fetchPriority={eager ? "high" : "auto"}
+        fetchPriority={priority}
         draggable={false}
       />
     </picture>
@@ -116,7 +129,7 @@ function Still({ form, state, sizes, visible, eager }: { form: FormId; state: "c
 
 /** The picture area: the closed picture and the opened picture in the same box, with a short fade between them. */
 export function MedicineViewport({ sizes }: { sizes: string }) {
-  const { form, open } = useStage();
+  const { form, open, warmed } = useStage();
 
   if (!hasPhotos(form.id)) {
     // Preview only. A public page never offers a form without its pictures.
@@ -134,8 +147,14 @@ export function MedicineViewport({ sizes }: { sizes: string }) {
   return (
     <div className="med-viewport med-photo">
       <p className="sr-only">Picture: {open ? form.opened : form.closed}</p>
-      <Still key={`${form.id}-closed`} form={form.id} state="closed" sizes={sizes} visible={!open} eager={form.id === "tablet"} />
-      <Still key={`${form.id}-open`} form={form.id} state="open" sizes={sizes} visible={open} eager={false} />
+      {/* Fetched ahead and kept hidden. When one of these forms is chosen, its picture is already here. */}
+      {warmed
+        .filter((id) => id !== form.id && hasPhotos(id))
+        .map((id) => (
+          <Still key={`${id}-closed`} form={id} state="closed" sizes={sizes} visible={false} priority="low" />
+        ))}
+      <Still key={`${form.id}-closed`} form={form.id} state="closed" sizes={sizes} visible={!open} priority="high" />
+      <Still key={`${form.id}-open`} form={form.id} state="open" sizes={sizes} visible={open} priority="low" />
     </div>
   );
 }
@@ -151,14 +170,14 @@ export function OpenButton({ className = "btn btn-secondary" }: { className?: st
 
 /** The six dosage forms. A form that cannot be shown here is listed but cannot be chosen. */
 export function FormChoices({ className = "" }: { className?: string }) {
-  const { form, setForm, canShow } = useStage();
+  const { form, setForm, canShow, warm } = useStage();
   // Only forms that can be shown are offered. With one form there is nothing to choose, so no control is drawn.
   const offered = DOSAGE_FORMS.filter((item) => canShow(item.id));
   if (offered.length < 2) return null;
   return (
     <div className={`med-forms ${className}`} role="group" aria-label="Dosage form">
       {offered.map((item) => (
-        <button key={item.id} type="button" className="med-form" aria-pressed={form.id === item.id} onClick={() => setForm(item.id)}>
+        <button key={item.id} type="button" className="med-form" aria-pressed={form.id === item.id} onClick={() => setForm(item.id)} onPointerEnter={() => warm(item.id)} onFocus={() => warm(item.id)}>
           {item.name}
         </button>
       ))}

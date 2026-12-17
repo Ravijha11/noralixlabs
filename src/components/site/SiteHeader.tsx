@@ -1,13 +1,23 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 
 import { contactActions, dosageFormLinks, pageLinks, quoteLink, serviceLinks, type NavLink } from "@/content/site";
+import { photoUrl } from "@/lib/photo-url";
 
 type MenuId = "services" | "forms";
+
+/* The logo at the size it is shown, from a file the browser keeps (scripts/redesign/make-site-logo.mjs). */
+function Logo({ first = false }: { first?: boolean }) {
+  return (
+    <picture>
+      <source type="image/avif" srcSet={`${photoUrl("logo-234.avif")} 2x, ${photoUrl("logo-351.avif")} 3x`} />
+      <img src={photoUrl("logo-234.png")} width={117} height={36} alt="Noralix Labs Pvt Ltd" decoding={first ? "sync" : "async"} fetchPriority={first ? "high" : "auto"} />
+    </picture>
+  );
+}
 
 const MENUS: { id: MenuId; label: string; all: NavLink; links: NavLink[] }[] = [
   { id: "services", label: "Services", all: { href: "/services", label: "All services" }, links: serviceLinks },
@@ -70,7 +80,7 @@ export function SiteHeader() {
   return (
     <header className="d-header">
       <Link href="/" className="d-header-logo" aria-label="Noralix Labs home">
-        <Image src="/logo.png" alt="Noralix Labs Pvt Ltd" width={143} height={44} priority />
+        <Logo first />
       </Link>
 
       <nav ref={nav} className="d-nav" aria-label="Main" onKeyDown={onNavKeyDown}>
@@ -144,7 +154,7 @@ export function SiteHeader() {
       <dialog ref={dialog} className="d-menu" aria-label="Menu" onClose={() => setPhoneMenu(false)}>
         <div className="d-menu-top">
           <Link href="/" aria-label="Noralix Labs home" onClick={closePhoneMenu}>
-            <Image src="/logo.png" alt="Noralix Labs Pvt Ltd" width={143} height={44} />
+            <Logo />
           </Link>
           <button type="button" className="d-btn d-btn-ice d-btn-small" onClick={closePhoneMenu}>
             Close

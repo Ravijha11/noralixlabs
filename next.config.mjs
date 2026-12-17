@@ -1,4 +1,19 @@
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
+
 import createMDX from "@next/mdx";
+
+// A fingerprint of the pictures in public/redesign. It goes into their addresses (src/lib/photo-url.ts),
+// so browsers can keep them for a year and still get a changed picture after the next build.
+function photoVersion() {
+  const folder = new URL("./public/redesign/", import.meta.url);
+  const hash = createHash("sha256");
+  for (const name of readdirSync(folder).sort()) {
+    hash.update(name);
+    hash.update(readFileSync(new URL(name, folder)));
+  }
+  return hash.digest("hex").slice(0, 10);
+}
 
 // Options must stay serializable for Turbopack (the default bundler in Next 16).
 // MDX component overrides live in src/mdx-components.tsx.
@@ -12,6 +27,9 @@ const nextConfig = {
   poweredByHeader: false,
   images: {
     formats: ["image/avif", "image/webp"],
+  },
+  env: {
+    NEXT_PUBLIC_PHOTO_VERSION: photoVersion(),
   },
   async redirects() {
     return [
@@ -30,6 +48,12 @@ const nextConfig = {
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
           { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
         ],
+      },
+      {
+        // Pictures asked for with their fingerprint never change at that address.
+        source: "/redesign/:path*",
+        has: [{ type: "query", key: "v" }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
       {
         source: "/api/:path*",

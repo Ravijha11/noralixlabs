@@ -39,6 +39,7 @@ export default function DosageFormsPage() {
             { name: "photo-w1-phone", widths: [800, 1200] },
           ]}
           sizes="(min-width: 1440px) 1408px, 100vw"
+          first
           width={800}
           height={600}
           alt="A tablet, a capsule, an injection vial, an ointment tube, a syrup bottle and a sachet."

@@ -4,7 +4,7 @@ import { problemPage, tooManyMessage } from "@/lib/form-pages";
 import { validateContactSubmission } from "@/lib/inquiries";
 import { takeSubmissionSlot } from "@/lib/rate-limit";
 import { parseFormBody, readLimitedBody } from "@/lib/request-body";
-import { sendContactNotification } from "@/lib/resend";
+import { sendContactEmails } from "@/lib/resend";
 
 const MAX_BODY_BYTES = 20_000;
 
@@ -50,7 +50,7 @@ export async function POST(req: Request) {
     const validated = validateContactSubmission(input);
     if (!validated.ok) return fail("Please correct the highlighted fields.", 400, validated.errors);
 
-    await sendContactNotification(validated.data, new Date());
+    await sendContactEmails(validated.data, new Date());
     return succeed();
   } catch (error) {
     console.error("[contact] notification submission failed", error instanceof Error ? error.message : "unknown error");
