@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ButtonLink, TextLink } from "@/components/site/buttons";
 import { NextStep, PageIntro, Panel, RuleList, SiteFrame, SpecTable, Split } from "@/components/site/frame";
 import { servicePagePath } from "@/content/services";
+import { CertificateBlock } from "@/components/site/proof";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -111,6 +112,9 @@ export default function QualityPage() {
           </p>
         </Split>
       </Panel>
+
+      {/* Hidden until src/content/proof.ts holds real content. */}
+      <CertificateBlock />
 
       <NextStep />
     </SiteFrame>

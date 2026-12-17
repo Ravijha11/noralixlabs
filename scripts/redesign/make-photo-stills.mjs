@@ -3,6 +3,7 @@
 // Sources are named noralix-<code>.* (h1-closed, h1-open, t1, t2, w1, w1-phone, and <form>-closed / <form>-open
 // for capsule, injectable, semi-solid, liquid-oral, dry-powder). Missing files are skipped.
 // Phone pictures (4:5) are named noralix-<form>-closed-phone / -open-phone, for all six forms.
+// Service pictures (4:3) are named noralix-service-<formulation|analytical|stability|dossier|transfer>.
 // --only=text makes only the pictures whose new name contains that text; the list of forms is always rewritten.
 // Also writes src/components/medicine/photos.ts: the forms that have both pictures, wide and for phones.
 import fs from "node:fs";
@@ -29,6 +30,11 @@ const PHONE_REGION = {
 // No picture a phone loads may be heavier than this.
 const PHONE_LIMIT_KB = 60;
 const FORMS = ["tablet", "capsule", "injectable", "semi-solid", "liquid-oral", "dry-powder"];
+// One picture for the top of each service page. Phones load it too, so it has the phone weight limit.
+const SERVICES = ["formulation", "analytical", "stability", "dossier", "transfer"];
+// The three dishes sit in the lower half of the formulation picture. This 4:3 region of the 1792 x 1344 source
+// puts them in the middle, so the wide crops on tablets and phones do not cut them.
+const SERVICE_REGION = { formulation: { left: 179, top: 269, width: 1434, height: 1075 } };
 
 // crop: a region of the source, as fractions of its width and height. region: the same in pixels.
 const JOBS = [
@@ -43,6 +49,7 @@ const JOBS = [
   // The wide panel is 20:9. The supplied file is 4:3, so a band around the row of objects is used.
   { code: "w1", name: "photo-w1", widths: [900, 1792], crop: { top: 0.235, height: 0.6 } },
   { code: "w1-phone", name: "photo-w1-phone", widths: [800, 1200] },
+  ...SERVICES.map((service) => ({ code: `service-${service}`, name: `photo-service-${service}`, widths: [800, 1200], region: SERVICE_REGION[service], limitKb: PHONE_LIMIT_KB })),
   ...FORMS.flatMap((form) =>
     ["closed", "open"].map((state) => ({
       code: `${PHONE_SOURCE_NAME[form] ?? form}-${state}-phone`,

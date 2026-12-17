@@ -5,6 +5,7 @@ import { ButtonLink, TextLink } from "@/components/site/buttons";
 import { LimitsList, NextStep, PageIntro, Panel, RowList, SiteFrame, SpecTable, Split } from "@/components/site/frame";
 import { servicePagePath, servicePages } from "@/content/services";
 import { site } from "@/content/site";
+import { EquipmentBlock, LaboratoryBlock, TeamBlock } from "@/components/site/proof";
 import { pageMetadata } from "@/lib/seo";
 
 export const metadata: Metadata = pageMetadata({
@@ -101,6 +102,11 @@ export default function AboutPage() {
           <SpecTable caption="Company facts" head={["Fact", "Value"]} rows={facts} />
         </Split>
       </Panel>
+
+      {/* Hidden until src/content/proof.ts holds real content. */}
+      <TeamBlock />
+      <LaboratoryBlock />
+      <EquipmentBlock />
 
       <NextStep />
     </SiteFrame>

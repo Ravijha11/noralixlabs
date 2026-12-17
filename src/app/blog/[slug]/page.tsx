@@ -5,7 +5,10 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { JsonLd } from "@/components/seo/StructuredData";
+import { ButtonLink, TextLink } from "@/components/site/buttons";
 import { NextStep, PageIntro, Panel, RowList, SiteFrame, Split } from "@/components/site/frame";
+import { Photo } from "@/components/site/Photo";
+import { getServicePage } from "@/content/services";
 import { blogPostIndex, getPostMetaBySlug } from "@/content/blog";
 import { guideSources } from "@/content/blog/sources";
 import { ogImagePath } from "@/content/og";
@@ -104,6 +107,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
       ) : null}
     </ol>
   );
+  // The one service this guide supports. A guide that points at the list of services has no card.
+  const service = getServicePage(post.meta.service.href.replace("/services/", ""));
   const related = post.meta.related
     .map((slug) => getPostMetaBySlug(slug))
     .filter((p): p is NonNullable<typeof p> => Boolean(p));
@@ -138,6 +143,23 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             .
           </p>
         </PageIntro>
+
+        <Panel tone="lime" className="d-answer" aria-labelledby="answer-title">
+          <div>
+            <h2 id="answer-title" className="d-h3">
+              Short answer
+            </h2>
+            <p className="d-lead">{post.meta.answer}</p>
+          </div>
+          <div>
+            <h2 className="d-h3">Key points</h2>
+            <ul className="d-list">
+              {post.meta.keyPoints.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </div>
+        </Panel>
 
         <div className="d-panel d-reading">
           {headings.length > 0 ? (
@@ -185,11 +207,39 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
         ) : null}
       </article>
 
+      {service ? (
+        <div className="d-duo d-service-card">
+          {service.photo ? (
+            <Photo
+              sets={[{ name: service.photo.name, widths: [800, 1200] }]}
+              sizes="(min-width: 1440px) 584px, (min-width: 1024px) 42vw, 100vw"
+              width={800}
+              height={600}
+              alt={service.photo.alt}
+              className="d-photo-service"
+            />
+          ) : null}
+          <Panel tone="navy" className="d-need" aria-labelledby="service-card-title">
+            <p className="d-small">The service behind this guide</p>
+            <h2 id="service-card-title" className="d-h2">
+              {service.name}
+            </h2>
+            <p>{service.need}</p>
+            <p className="d-actions">
+              <ButtonLink href={post.meta.service.href} tone="lime" arrow>
+                See the service
+              </ButtonLink>
+              <TextLink href={`/rfq?service=${service.slug}`}>Request a quote</TextLink>
+            </p>
+          </Panel>
+        </div>
+      ) : null}
+
       <Panel aria-labelledby="related-title">
         <Split heading="Related" headingId="related-title">
           <RowList
             rows={[
-              { href: post.meta.service.href, title: post.meta.service.label, meta: "Service" },
+              ...(service ? [] : [{ href: post.meta.service.href, title: post.meta.service.label, meta: "Service" }]),
               ...related.map((item) => ({ href: `/blog/${item.slug}`, title: item.meta.h1, meta: "Guide" })),
             ]}
           />
