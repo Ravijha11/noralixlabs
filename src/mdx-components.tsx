@@ -1,6 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import { isValidElement } from "react";
 
+import { GuideTable } from "@/components/blog/GuideTable";
 import { headingText, slugify } from "@/lib/slug";
 
 /** The plain text of a heading, whatever it is made of. */
@@ -16,6 +17,7 @@ function textOf(node: React.ReactNode): string {
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
     ...components,
+    GuideTable,
     h2: ({ children, ...rest }) => {
       const plain = textOf(children);
       const shown = headingText(plain);

@@ -59,7 +59,7 @@ export function StabilityPlanner() {
                     <div className="d-plan-track" aria-hidden="true">
                       <span className="d-plan-bar" data-len={study.months} />
                       {study.pulls.map((month) => (
-                        <span key={month} className="d-plan-dot" data-m={month} data-mark={month === study.submission ? "true" : undefined}>
+                        <span key={month} className="d-plan-dot" data-m={month} data-mark={study.submission?.includes(month) ? "true" : undefined}>
                           <i>{month}</i>
                         </span>
                       ))}

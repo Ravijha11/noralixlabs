@@ -1,19 +1,48 @@
 export const meta = {
-  title: "ICH Q1A(R2) Stability Studies: Complete Guide for Pharmaceutical Companies",
+  title: "ICH Q1 Stability Studies: A Practical Guide",
   excerpt:
-    "A practical, regulatory-aligned guide to ICH Q1A(R2) stability studies—study designs, storage conditions, data expectations for CTD dossiers, and how a CRO should execute stability programs.",
+    "ICH Q1 (2026) replaced ICH Q1A(R2) and six other stability guidelines. What changed, the storage conditions by climatic zone, the data needed at submission, and how to plan a study.",
   date: "2026-04-24",
-  keyword: "ICH Q1A stability studies",
+  keyword: "ICH Q1 stability studies",
 };
 
 
-**ICH Q1A stability studies** are the backbone of shelf-life assignment, storage statements, and many CMC decisions that determine whether a product can be registered and supplied reliably. For pharma teams, stability is not “a set of time points”—it is a controlled program that links formulation, container–closure, analytical methods, and regulatory strategy.
+## What changed: ICH Q1 (2026) replaces Q1A(R2)
 
-This guide explains what ICH Q1A(R2) expects, how to design stability studies that hold up during review, what data is typically needed for the CTD dossier, and where companies commonly lose time (and how to avoid it). It is written for development and CMC professionals who need technical clarity without unnecessary jargon.
+ICH adopted a new stability guideline, [ICH Q1](https://database.ich.org/sites/default/files/ICH_Q1_Step4_FinalGuideline_2026_1711.pdf), on 17 November 2026. It is one document that replaces seven: ICH Q1A(R2), Q1B, Q1C, Q1D, Q1E, Q1F and Q5C.
 
-## What is ICH Q1A(R2) and why it matters
+Each regulator brings it into force on its own schedule. Until your target authority applies ICH Q1, its current rules still apply. These can be the earlier ICH guidelines, or national or WHO-based rules. ICH had already withdrawn Q1F before this change. Check before you write a protocol.
 
-ICH Q1A(R2) is the core ICH guideline that defines stability testing expectations for new drug substances and new drug products. In practice, it helps ensure that:
+Most of the familiar numbers are the same: 25°C/60% RH, 30°C/65% RH, 30°C/75% RH, 40°C/75% RH, three primary batches, six months of accelerated data. What is new for a generic product team:
+
+- **One guideline for all zones.** Zones III, IVa and IVb are now inside the ICH guideline (section 7.2).
+- **Generics are named in the scope** (section 1.2).
+- **Data at submission is set by type of submission** (section 3.2.1). See the table further down.
+- **Photostability, reduced designs and data evaluation are in the same document:** section 8, Annex 1, and section 13 with Annex 2.
+- **More topics have their own section:** stress and forced degradation studies (section 2), holding times (section 9), short-term storage (section 10) and in-use stability (section 11).
+
+<GuideTable>
+  <thead>
+    <tr><th scope="col">Old guideline</th><th scope="col">Topic</th><th scope="col">Where it is in ICH Q1</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Q1A(R2)</th><td>Stability testing: batches, frequency, conditions</td><td>Sections 3 to 7</td></tr>
+    <tr><th scope="row">Q1B</th><td>Photostability</td><td>Section 8</td></tr>
+    <tr><th scope="row">Q1C</th><td>New dosage forms</td><td>Section 15.4</td></tr>
+    <tr><th scope="row">Q1D</th><td>Bracketing and matrixing</td><td>Annex 1</td></tr>
+    <tr><th scope="row">Q1E</th><td>Evaluation of stability data</td><td>Section 13 and Annex 2</td></tr>
+    <tr><th scope="row">Q1F</th><td>Data for climatic zones III and IV</td><td>Section 7.2</td></tr>
+    <tr><th scope="row">Q5C</th><td>Biological products</td><td>The parts on biologicals in each section</td></tr>
+  </tbody>
+</GuideTable>
+
+**ICH Q1 stability studies** are the backbone of shelf-life assignment, storage statements, and many CMC decisions that determine whether a product can be registered and supplied reliably. For pharma teams, stability is not “a set of time points”—it is a controlled program that links formulation, container–closure, analytical methods, and regulatory strategy.
+
+This guide explains what ICH Q1 expects, how to design stability studies that hold up during review, what data is typically needed for the CTD dossier, and where companies commonly lose time (and how to avoid it). It is written for development and CMC professionals who need technical clarity without unnecessary jargon.
+
+## What ICH Q1 is and why it matters
+
+ICH Q1 is the ICH guideline for stability testing of drug substances and drug products. It applies to new products and to generics. In practice, it helps ensure that:
 
 - Your **proposed shelf-life** is supported by real-time data.
 - Your **storage condition** statement is defensible (e.g., “Store below 25°C” vs “Do not refrigerate”).
@@ -37,24 +66,47 @@ The correct choice depends on target market expectations, the dosage form, and p
 
 **Key point:** stability conditions are not chosen “because the chamber is available.” They are selected because they match the product’s intended distribution environment and the regulatory plan.
 
-### ICH stability storage conditions by climatic zone
+### ICH Q1 storage conditions by climatic zone
 
-The long-term condition follows the climatic zone of the markets you file in (WHO guidance on stability testing, TRS 1010 Annex 10). For products stored at room temperature, accelerated testing is 40°C/75% RH for 6 months; refrigerated and frozen products use different conditions.
+The long-term condition follows the climatic zone of the markets you file in (ICH Q1, section 7.2). For products stored at room temperature, the accelerated condition is 40°C/75% RH for all zones.
 
-<table>
+<GuideTable>
   <thead>
-    <tr><th>Climatic zone</th><th>Typical climate</th><th>Long-term condition</th></tr>
+    <tr><th scope="col">Climatic zone</th><th scope="col">Long-term condition</th><th scope="col">Intermediate condition</th></tr>
   </thead>
   <tbody>
-    <tr><td>I and II</td><td>Temperate and subtropical</td><td>25°C / 60% RH</td></tr>
-    <tr><td>IVa</td><td>Hot and humid</td><td>30°C / 65% RH</td></tr>
-    <tr><td>IVb</td><td>Hot and very humid</td><td>30°C / 75% RH</td></tr>
+    <tr><th scope="row">I and II</th><td>25°C/60% RH</td><td>30°C/65% RH or 30°C/75% RH</td></tr>
+    <tr><th scope="row">I and II, other choice</th><td>30°C/65% RH or 30°C/75% RH</td><td>None</td></tr>
+    <tr><th scope="row">III (hot and dry)</th><td>30°C/35% RH, 30°C/65% RH or 30°C/75% RH</td><td>None</td></tr>
+    <tr><th scope="row">IVa (hot and humid)</th><td>30°C/65% RH or 30°C/75% RH</td><td>None</td></tr>
+    <tr><th scope="row">IVb (hot and very humid)</th><td>30°C/75% RH</td><td>None</td></tr>
   </tbody>
-</table>
+</GuideTable>
 
-If you plan to file in several zones, the most demanding long-term condition usually sets the programme, so one data set can support all the markets.
+Data generated at a more severe condition is accepted for the milder zones. If you plan to file in several zones, long-term data at 30°C/75% RH can support all of them, as long as the product stays within its limits at that condition and the labelling meets regional requirements. If it does not, ICH Q1 names four ways forward: another long-term condition for the intended zone, a shorter shelf life, a different pack, or a change to the formulation or process.
 
-## Real-time vs accelerated stability studies
+Refrigerated products are stored at 5°C, with 25°C/60% RH as the accelerated condition. Water-based products in semi-permeable packs are tested at low humidity. WHO has its own stability guidance (Technical Report Series 1010, Annex 10), so check whether your target authority refers to it.
+
+## Types of stability studies
+
+A complete stability programme usually combines several study types, each answering a different question:
+
+<GuideTable>
+  <thead>
+    <tr><th scope="col">Study</th><th scope="col">What it involves and what it shows</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Long-term (real-time) studies</th><td>Storage at the long-term condition for the target markets; the main evidence for shelf life. For a shelf life of 12 months or more: every 3 months in the first year, every 6 months in the second year, and once a year after that.</td></tr>
+    <tr><th scope="row">Accelerated studies</th><td>For room-temperature products, 6 months at 40°C/75% RH, tested at a minimum of three time points (for example 0, 3 and 6 months), to show how the product responds to stress and to support a provisional shelf life.</td></tr>
+    <tr><th scope="row">Intermediate studies</th><td>30°C/65% RH or 30°C/75% RH, needed when the long-term condition is 25°C/60% RH and the accelerated study shows a significant change. At least four time points (for example 0, 6, 9 and 12 months).</td></tr>
+    <tr><th scope="row">Stress studies</th><td>Conditions more severe than accelerated, such as higher heat and humidity, thermal cycling or freeze-thaw, to learn what an unexpected exposure would do.</td></tr>
+    <tr><th scope="row">Forced degradation studies</th><td>The sample is broken down on purpose with heat, humidity, pH, oxidation and light, to find the degradation pathways and show that the analytical methods are stability-indicating.</td></tr>
+    <tr><th scope="row">Photostability studies</th><td>Testing to ICH Q1 section 8, to decide whether the product or its packaging needs light protection.</td></tr>
+    <tr><th scope="row">Commitment and ongoing studies</th><td>Post-approval stability on production batches, to confirm the shelf life over the product’s life.</td></tr>
+  </tbody>
+</GuideTable>
+
+### Real-time vs accelerated stability studies
 
 Most filings require a combination of:
 
@@ -70,27 +122,25 @@ Accelerated data can help you make earlier decisions (packaging, formulation twe
 
 If accelerated shows a meaningful change, you may need intermediate conditions or deeper investigation—this is where pre-defined decision criteria helps prevent surprise rework.
 
-## Types of stability studies
+## How much data you need at submission
 
-A complete stability programme usually combines several study types, each answering a different question:
+For synthetic (chemical) products, ICH Q1 recommends this data by type of submission (section 3.2.1). Biological products generally need long-term data for the whole proposed shelf life (section 3.2.2).
 
-<table>
+<GuideTable>
   <thead>
-    <tr><th scope="col">Study</th><th scope="col">What it involves and what it shows</th></tr>
+    <tr><th scope="col">Submission</th><th scope="col">Long-term data</th><th scope="col">Accelerated data</th><th scope="col">Primary batches</th></tr>
   </thead>
   <tbody>
-    <tr><th scope="row">Long-term (real-time) studies</th><td>Storage at the long-term condition for the target markets; the main evidence for shelf life. At submission, ICH Q1A(R2) normally expects at least 12 months of data on three primary batches.</td></tr>
-    <tr><th scope="row">Accelerated studies</th><td>For room-temperature products, 6 months at 40°C/75% RH, tested at a minimum of three time points (for example 0, 3 and 6 months), to show how the product responds to stress and to support a provisional shelf life.</td></tr>
-    <tr><th scope="row">Intermediate studies</th><td>30°C/65% RH, needed when the long-term condition is 25°C/60% RH and the accelerated study shows a significant change.</td></tr>
-    <tr><th scope="row">Stress testing (forced degradation)</th><td>Exposure to heat, humidity, acid, base, oxidation and light, to identify degradation pathways and prove that the analytical methods are stability-indicating.</td></tr>
-    <tr><th scope="row">Photostability studies</th><td>Testing to ICH Q1B, to decide whether the product or its packaging needs light protection.</td></tr>
-    <tr><th scope="row">Commitment and ongoing studies</th><td>Post-approval stability on production batches, to confirm the shelf life over the product’s life.</td></tr>
+    <tr><th scope="row">New chemical entity</th><td>12 months</td><td>6 months</td><td>3</td></tr>
+    <tr><th scope="row">Existing drug substance, abbreviated or abridged submission (for example a generic)</th><td>6 months</td><td>6 months</td><td>3</td></tr>
   </tbody>
-</table>
+</GuideTable>
 
-## ICH Q1A stability studies: protocol structure that survives review
+A primary batch does not have to be a production batch. For a drug product, at least two of the three should be made at pilot scale or larger, with the same formulation and the same pack as you will market (section 4.1). For an abbreviated submission, fewer batches can be justified where regional rules allow, and more long-term data may be needed during the review.
 
-For teams running **ICH Q1A stability studies**, the fastest path to a submission-ready data package is a protocol that is unambiguous. A good protocol is also a training document: a new analyst should be able to execute pulls, testing, and documentation without “tribal knowledge.”
+## ICH Q1 stability studies: protocol structure that survives review
+
+For teams running **ICH Q1 stability studies**, the fastest path to a submission-ready data package is a protocol that is unambiguous. A good protocol is also a training document: a new analyst should be able to execute pulls, testing, and documentation without “tribal knowledge.”
 
 A review-friendly stability protocol typically includes:
 
@@ -99,7 +149,7 @@ A review-friendly stability protocol typically includes:
 - **Container–closure system**: complete description (materials of construction, configuration, desiccant, liner)
 - **Storage conditions**: long-term, intermediate (if needed), accelerated
 - **Orientation**: particularly relevant for liquids and semi-solids
-- **Time points**: all pulls defined up front (including initial \(t_0\))
+- **Time points**: all pulls defined up front (including the initial one)
 - **Tests and specifications**: what will be tested at which time point, and acceptance criteria (with references)
 - **Methods**: method IDs, validation/verification status, system suitability, and change control
 - **Data handling**: OOT and OOS procedure references, trend review cadence, and escalation points
@@ -133,11 +183,11 @@ Stability is not “the product alone.” It is the product *in its packaging sy
 Time points depend on study type (accelerated vs long-term), expected submission timeline, and regional expectations. A robust plan uses:
 
 - More frequent early time points to detect trends
-- A consistent schedule that supports interim decisions (e.g., “Can we submit with 6 months accelerated + 6 months long-term?”)
+- A consistent schedule that supports interim decisions (e.g., “Can we submit with 6 months accelerated + 6 months long-term?”). For a generic filed under ICH Q1, that is the stated minimum.
 
-## ICH Q1A stability studies: bracketing and matrixing (when appropriate)
+### Bracketing and matrixing (ICH Q1, Annex 1)
 
-Not every program needs bracketing or matrixing, but when a product has multiple strengths or pack sizes, these approaches can reduce testing burden while remaining scientifically defensible.
+Not every program needs bracketing or matrixing, but when a product has multiple strengths or pack sizes, these approaches can reduce testing burden while remaining scientifically defensible. ICH Q1 covers these reduced designs in Annex 1.
 
 - **Bracketing**: testing only the extremes (e.g., lowest and highest strength, smallest and largest pack), assuming intermediates behave similarly.
 - **Matrixing**: testing a subset of samples at each time point, so all combinations are covered over time but not all at every pull.
@@ -170,9 +220,11 @@ Stability data is only as credible as the methods used. This is where ICH Q2(R2)
 
 If the methods evolve mid-program, you need a documented bridging strategy—otherwise trend interpretation becomes risky.
 
-## Stability-indicating methods: the non-negotiable link between Q1A and Q2
+### Stability-indicating methods: the non-negotiable link between Q1 and Q2
 
-In practical terms, your stability program is only as good as your ability to detect change. To support ICH Q1A(R2) claims, methods should demonstrate:
+A [forced degradation study](/blog/forced-degradation-studies-guide) is how you show that a method is stability-indicating.
+
+In practical terms, your stability program is only as good as your ability to detect change. To support ICH Q1 stability claims, methods should demonstrate:
 
 - **Specificity to degradants**: chromatographic separation of critical degradants from the main peak
 - **Sensitivity near reporting thresholds**: LOQ precision and accuracy suitable for stability trending
@@ -180,33 +232,7 @@ In practical terms, your stability program is only as good as your ability to de
 
 Even if full method validation is staged, the method’s stability-indicating performance should be established early enough to avoid repeating stability pulls or reanalyzing retained samples later.
 
-## How to interpret trends and “significant change”
-
-ICH stability work is not only about passing specifications at time points; it’s about the trajectory. Programs should define how they will:
-
-- Detect and investigate trends
-- Handle out-of-trend (OOT) and out-of-specification (OOS) events
-- Assess whether a change is meaningful (e.g., dissolution drift even if within spec)
-
-For accelerated studies, “significant change” triggers deeper evaluation. A smart approach is to establish statistical and practical thresholds early, including:
-
-- Impurity growth rate thresholds
-- Assay drift thresholds
-- Dissolution profile shift criteria
-
-This reduces debate late in the program when submission deadlines are near.
-
-## Using ICH Q1E for shelf-life extrapolation and trend evaluation
-
-ICH Q1E provides principles for evaluating stability data statistically, especially for shelf-life estimation and trend analysis. While the detailed statistical approach depends on product behavior, the general expectations include:
-
-- Assessing **time-dependent trends** (e.g., assay decline, impurity growth)
-- Determining whether **pooling** across batches is appropriate
-- Justifying any **extrapolation** beyond the available long-term data window
-
-Teams often miss time because stability tables are presented without a clear statistical or scientific narrative. Even when the shelf-life is conservative, a disciplined trend interpretation reduces reviewer uncertainty.
-
-## Practical “data package” structure for CTD Module 3
+### Practical “data package” structure for CTD Module 3
 
 When the goal is a clean CTD inclusion, the stability report package is usually easiest to review when it includes:
 
@@ -216,6 +242,39 @@ When the goal is a clean CTD inclusion, the stability report package is usually 
 - Any **deviations/OOS/OOT** investigations summarized with conclusions and CAPA outcomes (if applicable)
 
 This package should read consistently with other Module 3 sections (specifications, methods, container–closure description), so reviewers do not have to reconcile conflicting statements.
+
+## How to interpret trends and “significant change”
+
+ICH stability work is not only about passing specifications at time points; it’s about the trajectory. Programs should define how they will:
+
+- Detect and investigate trends
+- Handle out-of-trend (OOT) and out-of-specification (OOS) events
+- Assess whether a change is meaningful (e.g., dissolution drift even if within spec)
+
+ICH Q1 defines “significant change” for a synthetic drug product. Any one of these counts:
+
+- a 5% change in assay from the first value
+- any degradation product above its limit
+- failure of appearance, physical attributes or functionality tests
+- failure of the pH limit
+- failure of dissolution
+- a 5% loss of water, for products in semi-permeable packs
+
+There are exceptions. Softening of a suppository designed to melt at 37°C, a dissolution failure clearly caused by cross-linking of gelatine, or water loss alone does not by itself call for the intermediate study.
+
+Agree on your own earlier warning limits as well, so that a trend is investigated before it becomes a significant change. This reduces debate late in the program when submission deadlines are near.
+
+## Shelf-life estimation and extrapolation (ICH Q1, section 13)
+
+ICH Q1 section 13 and Annex 2 (formerly ICH Q1E) set out how to evaluate stability data and estimate shelf life. While the detailed statistical approach depends on product behavior, the general expectations include:
+
+- Assessing **time-dependent trends** (e.g., assay decline, impurity growth)
+- Determining whether **pooling** across batches is appropriate
+- Justifying any **extrapolation** beyond the available long-term data window
+
+ICH Q1 limits extrapolation. Its decision tree gives these limits; enhanced stability modelling can support more, if it is justified. For a synthetic product stored at room temperature, where the long-term and accelerated data show little change and little variability, the proposed shelf life can be up to twice the period covered by long-term data, and not more than 12 months beyond it. For refrigerated products the limit is one and a half times, and not more than 6 months beyond it. Other cases have tighter limits: see [accelerated vs long-term stability studies](/blog/accelerated-vs-long-term-stability) for a table of what 6 or 12 months of data can support.
+
+Teams often miss time because stability tables are presented without a clear statistical or scientific narrative. Even when the shelf-life is conservative, a disciplined trend interpretation reduces reviewer uncertainty.
 
 ## Common pitfalls that delay stability-driven submissions
 
@@ -230,7 +289,7 @@ Teams often lose weeks or months due to preventable issues:
 
 Enterprise-grade stability is a documentation discipline as much as it is laboratory execution.
 
-## How Noralix Labs conducts ICH Q1A stability studies
+## How Noralix Labs plans stability studies
 
 At Noralix Labs, our stability programs are built to be submission-ready from day one:
 
@@ -253,7 +312,6 @@ See our [stability study services](/services/stability-studies) for scope and de
 
 ## CTA: Start your stability program with confidence
 
-If you are planning **ICH Q1A stability studies** for a new product, a reformulation, or a market expansion, Noralix Labs can help you design and execute a program that is scientifically robust and regulator-friendly.
+If you are planning **ICH Q1 stability studies** for a new product, a reformulation, or a market expansion, Noralix Labs can help you design and execute a program that is scientifically robust and regulator-friendly.
 
 [Contact Noralix Labs](/contact) to discuss your dosage form, target markets, and submission timeline—and we’ll propose a stability protocol and deliverables plan that supports your CTD dossier.
-

@@ -1,0 +1,147 @@
+export const meta = {
+  title: "HPLC Method Development Steps",
+  excerpt:
+    "HPLC method development in nine steps: what to record at each one for ICH Q14, a robustness plan, system suitability and a ready-to-validate checklist.",
+  date: "2026-12-17",
+  keyword: "hplc method development steps",
+};
+
+## The nine steps, and what to record at each one
+
+[ICH Q14](https://database.ich.org/sites/default/files/ICH_Q14_Guideline_2023_1116.pdf) is the ICH guideline for developing analytical procedures. It does not ask for one fixed way of working, but a reviewer will want to see why the method looks as it does. The easiest time to write that down is while you do the work.
+
+<GuideTable>
+  <thead>
+    <tr><th scope="col">Step</th><th scope="col">The question</th><th scope="col">What to record</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">1. Define the purpose</th><td>What must be measured, in what sample, at what level?</td><td>The attribute, the limits and the range the method must cover</td></tr>
+    <tr><th scope="row">2. Study the molecule</th><td>How does it behave in solution and in light?</td><td>pKa, polarity, solubility, UV spectrum, known impurities</td></tr>
+    <tr><th scope="row">3. Choose the detector</th><td>Can it see the drug and every impurity?</td><td>The reason for the detector and the wavelength</td></tr>
+    <tr><th scope="row">4. Choose the column and mobile phase</th><td>Which combination gives the best start?</td><td>The columns, pH values and solvents tried, with the chromatograms</td></tr>
+    <tr><th scope="row">5. Optimise the separation</th><td>Which two peaks are hardest to separate?</td><td>The critical pair and the conditions that separate it</td></tr>
+    <tr><th scope="row">6. Develop the sample preparation</th><td>Does all of the drug get into the vial?</td><td>Extraction, filter and solution stability data</td></tr>
+    <tr><th scope="row">7. Challenge with degraded samples</th><td>Is anything hidden under the main peak?</td><td>Forced degradation chromatograms and peak purity</td></tr>
+    <tr><th scope="row">8. Test the robustness</th><td>What happens when a condition drifts?</td><td>The range tested for each parameter, and its effect</td></tr>
+    <tr><th scope="row">9. Set the system suitability</th><td>How will the laboratory know on the day that the method works?</td><td>The criteria, and the data behind each limit</td></tr>
+  </tbody>
+</GuideTable>
+
+## Step 1: define the purpose
+
+An assay and an impurity method are different jobs. An assay measures one large peak very precisely. An impurity method has to find very small peaks next to a large one. One method can do both, but only if you plan for it.
+
+Write down the sample (drug substance, product or stability sample), the specification limits, the reporting level for impurities and the range. Add the performance you need, such as accuracy and precision, and you have an analytical target profile. ICH Q14 links it to the enhanced approach, but it can help with either approach, and submitting it is optional.
+
+## Step 2: study the molecule
+
+Collect what is known before you inject anything: the structure, the pKa, the solubility, the UV spectrum, the impurities from the synthesis and the likely degradation products. Check whether a pharmacopoeia already has a method. If it does, you may need verification and not development: see [validation vs verification vs transfer](/blog/analytical-method-validation-vs-verification-vs-transfer).
+
+## Step 3: choose the detector
+
+UV detection is the usual first choice, because most drug molecules absorb UV light. A photodiode array detector records the whole spectrum, which helps to check whether a peak is pure. Choose a wavelength where the impurities absorb too, not only the drug. If an impurity absorbs much more or much less than the drug, you will need its relative response factor, or another detector. ICH Q2(R2) asks for a correction factor when the relative response factor is outside 0.8 to 1.2; if the impurity is overestimated, it may be acceptable not to use one.
+
+## Step 4: choose the column and the mobile phase
+
+Reversed phase on a C18 column is a common starting point for small molecules. Three choices matter most:
+
+- **pH.** For a drug that can be ionised, the pH changes the retention more than almost anything else. Stay away from the pKa, where a small drift in pH moves the peak.
+- **Organic solvent.** Acetonitrile and methanol separate in different ways. Try both.
+- **Column chemistry.** Screen a few columns that are really different, not several similar C18 columns.
+
+A short screen of two or three columns, pH values and solvents tells you more than a long study of one column.
+
+## Step 5: optimise the separation
+
+Find the critical pair, the two peaks that are hardest to separate, and work on that. Change the gradient or the solvent strength first, then the temperature, and the flow rate last. Use a sample that contains all the known impurities, not the pure drug.
+
+Stop when the separation is good enough with a margin. A shorter run time is worth having, but not if a small change in the column then merges two peaks.
+
+## Step 6: develop the sample preparation
+
+Many methods fail here, not on the column. Check four things:
+
+- the drug is fully extracted from the product, also from aged samples
+- the filter does not hold back the drug or add a peak
+- the sample solvent is not so strong that it distorts the peak
+- the solution stays stable for as long as the longest run
+
+## Step 7: challenge the method with degraded samples
+
+Inject samples exposed to heat, humidity, acid, base, oxidation and light, together with an exposed placebo. If a new peak comes out under the drug peak, go back to step 4. It costs a few days now. After validation, it costs the whole validation. Our [forced degradation studies guide](/blog/forced-degradation-studies-guide) covers the conditions and how far to go.
+
+## Step 8: test the robustness
+
+Robustness means that small, deliberate changes do not affect the result. ICH Q14 places this work in development, and it does not normally have to be repeated during validation. [ICH Q2(R2)](https://database.ich.org/sites/default/files/ICH_Q2%28R2%29_Guideline_2023_1130.pdf) gives examples of what to vary in a liquid chromatography method. This plan is built on them:
+
+<GuideTable>
+  <thead>
+    <tr><th scope="col">Parameter</th><th scope="col">What to watch</th><th scope="col">If it is sensitive</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">pH of the mobile phase</th><td>Resolution of the critical pair, retention time</td><td>Move the pH away from the pKa, or state a tight tolerance</td></tr>
+    <tr><th scope="row">Composition of the mobile phase</th><td>Resolution, run time</td><td>Give weights and volumes in the method, not only ratios</td></tr>
+    <tr><th scope="row">Column temperature</th><td>Order of the peaks, resolution</td><td>Require a column oven and state the range</td></tr>
+    <tr><th scope="row">Flow rate</th><td>Resolution, pressure</td><td>State the range allowed</td></tr>
+    <tr><th scope="row">Column lot</th><td>Resolution, peak shape</td><td>Name the column and test more than one lot</td></tr>
+    <tr><th scope="row">Detection wavelength</th><td>Peak areas of the impurities</td><td>Choose a flatter part of the spectrum</td></tr>
+    <tr><th scope="row">Extraction time, volume and temperature</th><td>Recovery from the product</td><td>Extend the extraction until the result no longer changes</td></tr>
+    <tr><th scope="row">Stability of the sample and standard solutions</th><td>Assay, and new impurity peaks</td><td>State how long and at what temperature they can be kept</td></tr>
+  </tbody>
+</GuideTable>
+
+You can change one parameter at a time, or several together in a designed experiment. ICH Q14 accepts both.
+
+## Step 9: set the system suitability
+
+System suitability is a short test before each run. It shows that the equipment, the column and the solutions work on that day. Take the limits from your own development and robustness data, not from a template:
+
+- **Resolution** of the critical pair, because that is the first thing to fail
+- **Peak symmetry** of the main peak
+- **Repeatability** of replicate injections of the standard
+- **Signal-to-noise ratio** at the quantitation limit, for an impurity method
+
+Do not use the sample under test for this check. WHO asks for reference or established standards ([Technical Report Series 1019, Annex 3](https://www.who.int/publications/m/item/trs1019-annex3)).
+
+## Minimal or enhanced approach?
+
+ICH Q14 describes two ways of developing a method, and both are acceptable.
+
+<GuideTable>
+  <thead>
+    <tr><th scope="col">Question</th><th scope="col">Minimal approach</th><th scope="col">Enhanced approach</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">How it starts</th><td>The attributes to be tested</td><td>An analytical target profile</td></tr>
+    <tr><th scope="row">How the conditions are chosen</th><td>Suitable technology, tests of performance and robustness</td><td>Risk assessment, prior knowledge and planned experiments on several parameters</td></tr>
+    <tr><th scope="row">What you get</th><td>A method with set conditions and a control strategy</td><td>The same, and where justified, proven ranges for the parameters</td></tr>
+    <tr><th scope="row">When it pays off</th><td>A simple method with a stable future</td><td>A complex method, several sites, or changes expected after approval</td></tr>
+  </tbody>
+</GuideTable>
+
+## Is the method ready for validation?
+
+Start the validation only when you can tick every line:
+
+- The purpose, the limits and the range are written down.
+- All known impurities and degradation products are separated from the drug.
+- The excipients do not interfere, in fresh and in exposed placebo.
+- Nothing is hidden under the main peak in the degraded samples.
+- The quantitation limit is low enough for the reporting level.
+- The drug is fully recovered from the product.
+- The solutions are stable for the longest run.
+- The robustness ranges are known, and the sensitive parameters have limits in the method.
+- The system suitability limits come from data.
+- The method is written so that a new analyst can run it without asking.
+
+The next step is in our guide to [analytical method validation parameters](/blog/analytical-method-validation-ich-q2).
+
+## Common mistakes
+
+- Developing with the pure drug only, and meeting the real sample for the first time in validation.
+- Choosing a pH close to the pKa.
+- Copying system suitability limits from another product.
+- Using one column lot for the whole development.
+- Fixing a poor separation by changing the way the peaks are integrated.
+
+Noralix Labs develops HPLC methods for assay, related substances, dissolution and content uniformity as part of its [analytical method development and validation](/services/analytical-method-development-validation) service, aligned to ICH Q2(R2) and ICH Q14.

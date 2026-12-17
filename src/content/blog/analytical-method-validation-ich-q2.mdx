@@ -14,7 +14,7 @@ This guide is a practical, submission-oriented checklist for the methods that ma
 
 If your SOPs and templates were written against Q2(R1), these are the changes to check first:
 
-<table>
+<GuideTable>
   <thead>
     <tr><th scope="col">Area</th><th scope="col">What changed in Q2(R2)</th></tr>
   </thead>
@@ -25,7 +25,7 @@ If your SOPs and templates were written against Q2(R1), these are the changes to
     <tr><th scope="row">Link to development</th><td>Robustness and the understanding behind it are expected to come from development work described in ICH Q14, so validation builds on development data instead of repeating it.</td></tr>
     <tr><th scope="row">Lifecycle</th><td>Validation is treated as part of the analytical procedure lifecycle, with Q14 describing how knowledge supports later changes.</td></tr>
   </tbody>
-</table>
+</GuideTable>
 
 Treat this list as a starting point for a gap assessment. Always read the guideline text itself: [ICH Q2(R2)](https://database.ich.org/sites/default/files/ICH_Q2%28R2%29_Guideline_2023_1130.pdf) and [ICH Q14](https://database.ich.org/sites/default/files/ICH_Q14_Guideline_2023_1116.pdf).
 
@@ -49,7 +49,7 @@ Validation is not a set of experiments performed because a template requires it.
 
 ## Analytical method validation parameters (ICH Q2(R2) checklist)
 
-Not every method needs every characteristic; selection must be justified by method type and intended use.
+Not every method needs every characteristic; selection must be justified by method type and intended use. A pharmacopoeial method needs verification instead, and a method that moves to another laboratory needs a transfer: see [validation vs verification vs transfer](/blog/analytical-method-validation-vs-verification-vs-transfer).
 
 ### 1) Specificity and selectivity (stability-indicating capability)
 
@@ -63,7 +63,7 @@ For stability-indicating methods, include forced degradation where appropriate a
 
 **Questions to ask:**
 
-- Can we detect degradants that matter under ICH Q1A(R2) conditions?
+- Can we detect the degradants that matter under the storage conditions in ICH Q1?
 - Are known impurities resolved from the main peak?
 
 ### 1a) Forced degradation design: meaningful, not extreme
@@ -71,10 +71,12 @@ For stability-indicating methods, include forced degradation where appropriate a
 Forced degradation should help you understand degradation pathways and demonstrate separation:
 
 - Use conditions that generate degradants **without destroying the API completely**
-- Include acid/base hydrolysis, oxidation, heat, humidity and light where relevant (photostability links to ICH Q1B)
+- Include acid/base hydrolysis, oxidation, heat, humidity and light where relevant (photostability is section 8 of ICH Q1, formerly ICH Q1B)
 - Confirm that degradants do not co-elute with the analyte peak and that reporting is consistent
 
-This strengthens the stability-indicating claim that stability programs under ICH Q1A(R2) rely on. See our [ICH Q1A(R2) stability studies guide](/blog/ich-q1a-stability-studies-guide).
+Our [forced degradation studies guide](/blog/forced-degradation-studies-guide) covers the conditions, how far to go and the evidence a reviewer looks for.
+
+This strengthens the stability-indicating claim that stability programs under ICH Q1 rely on. ICH adopted Q1 on 17 November 2026 to replace Q1A to Q1F and Q5C, and each regulator brings it into force on its own schedule. See our [ICH Q1 stability studies guide](/blog/ich-q1a-stability-studies-guide).
 
 ### 2) Response (linearity) and reportable range
 
@@ -119,7 +121,7 @@ If your impurity LOQ is too high, you may miss early growth trends, making it di
 
 ### 6) Robustness
 
-Robustness checks whether small, deliberate variations affect results. Under ICH Q14 it is normally studied during development, and validation references that evidence. Typical variations:
+Robustness checks whether small, deliberate variations affect results. Under ICH Q14 it is normally studied during development, and validation references that evidence. Our [HPLC method development steps](/blog/hplc-method-development-steps) include a robustness plan. Typical variations:
 
 - Flow rate
 - Column temperature
@@ -182,7 +184,7 @@ This avoids template criteria that look arbitrary during review.
 
 Method validation is not isolated. It supports:
 
-- Stability trending and shelf-life assignment (ICH Q1A(R2))
+- Stability trending and shelf-life assignment (ICH Q1)
 - Impurity qualification strategies
 - CTD Module 3 narratives (test methods, validation summaries). See [CTD vs eCTD dossier formats](/blog/ctd-vs-ectd-dossier-guide).
 

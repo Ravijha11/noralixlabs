@@ -173,6 +173,10 @@ export const servicePages: ServicePage[] = [
     ],
     guides: [
       { href: "/blog/analytical-method-validation-ich-q2", label: "Analytical method validation parameters (ICH Q2(R2))" },
+      { href: "/blog/hplc-method-development-steps", label: "HPLC method development steps" },
+      { href: "/blog/analytical-method-validation-vs-verification-vs-transfer", label: "Method validation, verification or transfer: which one you need" },
+      { href: "/blog/forced-degradation-studies-guide", label: "Forced degradation studies guide" },
+      { href: "/blog/dissolution-method-development", label: "Dissolution method development guide" },
       { href: "/blog/ich-q1a-stability-studies-guide", label: "ICH stability studies guide" },
     ],
   },
@@ -182,11 +186,11 @@ export const servicePages: ServicePage[] = [
     title: "Pharmaceutical Stability Study Services",
     description:
       "ICH stability study design, coordination and reporting: long-term, intermediate, accelerated and photostability conditions chosen for your target markets.",
-    h1: "Pharmaceutical Stability Study Services (ICH Q1A(R2))",
+    h1: "Pharmaceutical stability study services (ICH Q1)",
     need: "A shelf life has to be supported by data from the product in its market pack, stored at the conditions of the countries you file in. You need a study when you develop a new product, change a formula, a process or a pack, or enter a market in a different climatic zone.",
     serviceType: "Pharmaceutical stability studies",
     photo: { name: "photo-service-stability", alt: "A blister strip of ten blue tablets, a white plastic bottle and three tablets in a glass dish." },
-    lead: "We design stability programmes to ICH Q1A(R2) and Q1B, coordinate storage and testing, and report the data with a shelf-life assessment. Conditions are chosen for the climatic zones of your target markets: for hot and humid markets, this usually means long-term data at 30 °C/75% RH (zone IVb).",
+    lead: "We design stability programmes to the ICH stability guideline your target authority applies: ICH Q1 (2026), or ICH Q1A(R2) and Q1B where they are still in force. We coordinate storage and testing, and report the data with a shelf-life assessment. Conditions are chosen for the climatic zones of your target markets: for hot and very humid markets (zone IVb), this means long-term data at 30 °C/75% RH.",
     covers: [
       {
         title: "Protocol design",
@@ -198,7 +202,7 @@ export const servicePages: ServicePage[] = [
       },
       {
         title: "Photostability",
-        text: "Photostability testing designed to ICH Q1B, to decide whether the product or its packaging needs light protection.",
+        text: "Photostability testing designed to ICH Q1 section 8 (formerly ICH Q1B), to decide whether the product or its packaging needs light protection.",
       },
       {
         title: "Stability-indicating methods",
@@ -222,27 +226,29 @@ export const servicePages: ServicePage[] = [
     ],
     scopeNotes: [
       "Where samples are stored and tested is set out in the proposal, before the study starts.",
+      "ICH Q1 was adopted by ICH on 17 November 2026 and replaces ICH Q1A to Q1F and Q5C. Each regulator brings it into force on its own schedule, so check which version your target authority applies.",
     ],
     faqs: [
       {
         q: "Which long-term condition does my product need?",
-        a: "It depends on the climatic zones of your markets: 25 °C/60% RH for zones I and II, 30 °C/65% RH for zone IVa and 30 °C/75% RH for zone IVb. If you plan to file in several zones, the most demanding condition usually sets the programme.",
+        a: "It depends on the climatic zones of your markets. ICH Q1 lists 25 °C/60% RH for zones I and II, with 30 °C/65% RH or 30 °C/75% RH as another choice; 30 °C/35% RH, 30 °C/65% RH or 30 °C/75% RH for zone III; 30 °C/65% RH or 30 °C/75% RH for zone IVa; and 30 °C/75% RH for zone IVb. Data at 30 °C/75% RH can support all the zones, as long as the product stays within its limits at that condition and the labelling meets regional requirements.",
       },
       {
         q: "How long do accelerated stability studies run?",
-        a: "For products stored at room temperature, ICH Q1A(R2) sets 6 months at 40 °C/75% RH, with at least three time points including the start and the end (for example 0, 3 and 6 months).",
+        a: "For products stored at room temperature, ICH Q1 recommends 6 months at 40 °C/75% RH, with at least three time points including the start and the end (for example 0, 3 and 6 months).",
       },
       {
         q: "What happens if the accelerated study shows a significant change?",
-        a: "When the long-term condition is 25 °C/60% RH, ICH Q1A(R2) calls for testing at the intermediate condition, 30 °C/65% RH. The shelf life is then based on the long-term and intermediate data.",
+        a: "When the long-term condition is 25 °C/60% RH, ICH Q1 calls for testing at the intermediate condition (30 °C/65% RH or 30 °C/75% RH), with at least four time points. When the long-term condition is already 30 °C/65% RH or 30 °C/75% RH, there is no intermediate condition.",
       },
       {
         q: "How much stability data is needed at submission?",
-        a: "Under ICH Q1A(R2), a registration application normally includes at least 12 months of long-term data on at least three primary batches, plus 6 months of accelerated data. Regional requirements can differ.",
+        a: "Under ICH Q1, it depends on the type of submission. For a new synthetic chemical entity: 12 months of long-term and 6 months of accelerated data on three primary batches. For an existing drug substance filed as an abbreviated or abridged submission, such as a generic: 6 months of long-term and 6 months of accelerated data on three primary batches. Regional requirements can differ, and reviewers may ask for more long-term data.",
       },
     ],
     guides: [
       { href: "/blog/ich-q1a-stability-studies-guide", label: "ICH stability studies: types, conditions and zones" },
+      { href: "/blog/accelerated-vs-long-term-stability", label: "Accelerated vs long-term stability: how much shelf life the data supports" },
       { href: "/blog/analytical-method-validation-ich-q2", label: "Analytical method validation parameters" },
     ],
   },
@@ -370,6 +376,7 @@ export const servicePages: ServicePage[] = [
     ],
     guides: [
       { href: "/blog/pharmaceutical-technology-transfer-guide", label: "Technology transfer in the pharmaceutical industry" },
+      { href: "/blog/analytical-method-validation-vs-verification-vs-transfer", label: "Analytical method transfer, validation and verification" },
       { href: "/blog/tablet-formulation-development-process", label: "Tablet formulation development process" },
       { href: "/blog/cdmo-services-explained", label: "CDMO, CRO, CMO or development partner: which one you need" },
     ],

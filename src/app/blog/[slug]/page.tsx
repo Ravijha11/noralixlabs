@@ -55,6 +55,16 @@ async function loadPost(slug: string) {
       return await import("@/content/blog/pharmaceutical-technology-transfer-guide.mdx");
     case "cdmo-services-explained":
       return await import("@/content/blog/cdmo-services-explained.mdx");
+    case "hplc-method-development-steps":
+      return await import("@/content/blog/hplc-method-development-steps.mdx");
+    case "dissolution-method-development":
+      return await import("@/content/blog/dissolution-method-development.mdx");
+    case "accelerated-vs-long-term-stability":
+      return await import("@/content/blog/accelerated-vs-long-term-stability.mdx");
+    case "analytical-method-validation-vs-verification-vs-transfer":
+      return await import("@/content/blog/analytical-method-validation-vs-verification-vs-transfer.mdx");
+    case "forced-degradation-studies-guide":
+      return await import("@/content/blog/forced-degradation-studies-guide.mdx");
     default:
       return null;
   }

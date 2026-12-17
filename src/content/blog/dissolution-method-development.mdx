@@ -1,0 +1,136 @@
+export const meta = {
+  title: "Dissolution Method Development: A Guide",
+  excerpt:
+    "How to develop a dissolution method for tablets and capsules: starting conditions from FDA, EMA and ICH, proving it can discriminate, and setting Q.",
+  date: "2026-12-17",
+  keyword: "dissolution method development",
+};
+
+## Is there already an official method?
+
+Check this before you open a bottle of buffer. For a generic product, the FDA guidance on [dissolution testing of immediate release solid oral dosage forms](https://www.fda.gov/media/70936/download) (1997) gives an order:
+
+1. **The USP has a test for the product.** Use it as the quality control test, and take a full profile for your product and the reference product, 12 units each.
+2. **No USP test, but the method of the reference product is public.** Compare both products with that method. The FDA lists methods in its [Dissolution Methods Database](https://www.accessdata.fda.gov/scripts/cder/dissolution/).
+3. **Neither exists.** Compare the two products under several conditions: media from pH 1 to 6.8, with a surfactant if needed, and with both the basket and the paddle.
+
+Only the third case is full method development. Even in the first two, you still have to show that the method works for your product: see [validation vs verification vs transfer](/blog/analytical-method-validation-vs-verification-vs-transfer).
+
+## Starting conditions, guideline by guideline
+
+The guidelines agree on mild conditions, but not on every number. They also have different purposes, so use the column that fits your case.
+
+<GuideTable>
+  <thead>
+    <tr><th scope="col">Condition</th><th scope="col">FDA 1997, general</th><th scope="col">FDA 2018, highly soluble drugs</th><th scope="col">EMA, generic tablets and capsules</th><th scope="col">ICH M9, biowaiver</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Paddle speed</th><td>50 or 75 rpm</td><td>50 rpm</td><td>Start at 50 rpm</td><td>50 rpm</td></tr>
+    <tr><th scope="row">Basket speed</th><td>50 or 100 rpm</td><td>100 rpm</td><td>Start at 100 rpm</td><td>100 rpm</td></tr>
+    <tr><th scope="row">Volume</th><td>500, 900 or 1000 mL</td><td>500 mL</td><td>Justified by the drug and the dose</td><td>900 mL or less</td></tr>
+    <tr><th scope="row">Medium</th><td>Water-based, pH 1.2 to 6.8</td><td>0.1 N hydrochloric acid</td><td>Water-based, physiological pH range first</td><td>pH 1.2, 4.5 and 6.8</td></tr>
+    <tr><th scope="row">Surfactant</th><td>For poorly soluble drugs, with the need and the amount justified</td><td>None</td><td>Avoid. If needed, as little as possible</td><td>None</td></tr>
+    <tr><th scope="row">Purpose</th><td>Choosing a method and setting limits</td><td>A standard method and limit for drugs that qualify</td><td>The quality control limit of a generic</td><td>Replacing a bioequivalence study</td></tr>
+  </tbody>
+</GuideTable>
+
+Other values are possible in most of these guidelines, if you justify them.
+
+The [FDA 2018 guidance](https://www.fda.gov/media/92988/download) is a short cut for immediate-release products with a highly soluble drug. It sets the method and the limit (Q = 80% in 30 minutes), and you do not have to show that the method discriminates. It does not apply to drugs with a narrow therapeutic index, or where the time to peak concentration is critical, such as fast pain relief.
+
+## Developing the method, step by step
+
+1. **Measure the solubility.** Test the drug substance across pH 1.2 to 6.8 at 37°C. Check that it stays stable in the medium for as long as the test and the analysis take.
+2. **Choose the medium.** Use the simplest buffer that dissolves the dose. Sink conditions, where the medium could dissolve much more than the dose, are desirable but not mandatory. The FDA guidance discourages plain water, because its pH and surface tension can vary.
+3. **Add a surfactant only with data.** Test several levels and take the lowest one that works. Too much hides differences between batches.
+4. **Choose the apparatus.** Use the paddle or the basket. Capsules tend to float with the paddle: a few turns of wire helix, or the basket, solve this.
+5. **Set the speed.** Start at 50 rpm for the paddle or 100 rpm for the basket. Raise it only for a reason you can show, such as a cone of powder under the paddle. A higher speed usually makes the method less able to discriminate.
+6. **Choose the sampling times.** Take a full profile during development, every 15 minutes, or every 5 to 10 minutes for a fast product.
+7. **Check the small things.** Dissolved air, filter adsorption, tablets that stick to the vessel and the position of the sampling probe cause many strange results.
+8. **Show that it discriminates.** See the next section.
+9. **Validate.** See the last table.
+
+## Can the method tell a good batch from a bad one?
+
+This is the question reviewers ask most often, and it is the part most often left until the end. The [EMA reflection paper](https://www.ema.europa.eu/en/documents/scientific-guideline/reflection-paper-dissolution-specification-generic-solid-oral-immediate-release-products-systemic-action-first-version_en.pdf) says how to answer it: make batches with meaningful changes compared with your product, and show that the method and its limit detect them.
+
+What you change depends on what controls the absorption of the drug:
+
+<GuideTable>
+  <thead>
+    <tr><th scope="col">Type of drug</th><th scope="col">Useful changes</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Poorly soluble (BCS class II or IV)</th><td>The particle size of the drug substance, or another property that changes how it dissolves</td></tr>
+    <tr><th scope="row">Highly soluble, fast dissolving (BCS class I or III)</th><td>Formulation or process factors that change disintegration, such as the amount of disintegrant, the amount of lubricant or the compression force</td></tr>
+  </tbody>
+</GuideTable>
+
+Checklist for the changed batches:
+
+- Change the proportions of the excipients, not the list. EMA does not support leaving an excipient out completely.
+- Keep the changes meaningful, not extreme. A batch that nobody would ever make proves nothing.
+- Change one thing at a time, so that you know what the method detects.
+- Test 12 units of each batch with the proposed method.
+- Compare the results with the proposed limit, not only with each other. A method that shows a difference but still passes the bad batch needs another limit or another time point.
+- Keep the data. It belongs in the development report.
+
+If the method cannot see the change, go back to the speed, the medium or the surfactant level. A method can also be too sensitive and fail batches that work well in patients. EMA says that a higher speed may be considered in that case, if the method still discriminates enough for quality control.
+
+There is one exception. For a very soluble drug (BCS class I or III) in a fast dissolving product, EMA accepts that no difference may be visible. The method may still be adequate, or a disintegration test may replace it.
+
+## Setting the limit
+
+The limit has two parts: the amount, called Q, and the time.
+
+EMA gives a simple rule for a generic. Take the mean result of 12 units of the biobatch, the batch that was used in the bioequivalence study, and subtract 10%. If the mean is 92% at 30 minutes, then Q comes out at about 80% at 30 minutes. Q is usually between 75% and 85%, in steps of 5%, at 15, 30 or 45 minutes. The limit should be set so that routine batches are expected to pass at the second stage of the test (S2).
+
+The FDA 1997 guidance describes two patterns:
+
+- **One time point** for a highly soluble, fast dissolving drug: at least 85% (Q = 80%) in 60 minutes or less. For products that meet the conditions of the 2018 guidance, use its limit: Q = 80% in 30 minutes.
+- **Two time points** for a slow or poorly soluble drug: a range at 15 minutes, and a later point, at 30, 45 or 60 minutes, to ensure 85%.
+
+[ICH Q6A](https://database.ich.org/sites/default/files/Q6A%20Guideline.pdf) adds the other product types. Extended-release products need several time points. Delayed-release products may need two stages, in acid and then in buffer. Where the drug is highly soluble and more than 80% dissolves in 15 minutes at pH 1.2, 4.0 and 6.8, a disintegration test may replace dissolution. This works best when you have shown that disintegration is related to dissolution, or tells batches apart better.
+
+## Comparing two profiles with f2
+
+The similarity factor f2 compares your product with the reference product, or a batch before a change with a batch after it. An f2 between 50 and 100 means that the profiles are similar. The calculation is only valid when:
+
+- 12 units of each product are tested under the same conditions
+- at least three time points are used, not counting zero, and they are the same for both products
+- not more than one time point is at or above 85%: for either product under ICH M9, or after both products under the FDA 1997 guidance
+- the variability is low: a coefficient of variation of not more than 20% at the early points (up to 10 minutes in ICH M9) and 10% at the others
+
+If both products release at least 85% in 15 minutes, [ICH M9](https://database.ich.org/sites/default/files/M9_Guideline_Step4_2019_1116.pdf) considers them similar without the calculation.
+
+## Validating the method
+
+A dissolution method has two parts, the release step in the vessel and the measurement, and both need evidence. The measurement is often by HPLC: see our [HPLC method development steps](/blog/hplc-method-development-steps). This follows [ICH Q2(R2)](https://database.ich.org/sites/default/files/ICH_Q2%28R2%29_Guideline_2023_1130.pdf).
+
+<GuideTable>
+  <thead>
+    <tr><th scope="col">What to show</th><th scope="col">How</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Specificity</th><td>The excipients, the capsule shell and the medium do not interfere</td></tr>
+    <tr><th scope="row">Accuracy</th><td>Known amounts of the drug added to the vessel with the excipients</td></tr>
+    <tr><th scope="row">Precision</th><td>Repeated tests, including the difference between vessels, and between days and analysts</td></tr>
+    <tr><th scope="row">Reportable range, immediate release, one time point</th><td>A linear response from Q minus 45% for the lowest strength to 130% of the declared content for the highest strength</td></tr>
+    <tr><th scope="row">Robustness, from development</th><td>Medium pH, volume, speed, surfactant level, dissolved air and sampling time</td></tr>
+    <tr><th scope="row">Solution stability</th><td>Samples and standards stay stable until the last injection</td></tr>
+  </tbody>
+</GuideTable>
+
+## Common mistakes
+
+- Raising the speed until every batch passes. The method then passes bad batches too.
+- Choosing the medium that gives the fastest result instead of the one that shows differences.
+- Leaving the discriminating batches until the dossier is being written, when nobody can make them any more.
+- Setting the limit from development batches, not from the batch used in the bioequivalence study.
+- Changing the method in the middle of the stability study without a comparison of the old and the new one.
+
+## Where it fits in the project
+
+Start the dissolution work with the first prototypes, because the method helps you choose between them. Our guide to the [tablet formulation development process](/blog/tablet-formulation-development-process) shows where it fits.
+
+Noralix Labs develops and validates dissolution methods as part of its [analytical method development and validation](/services/analytical-method-development-validation) service. We do not run bioequivalence studies.

@@ -17,7 +17,7 @@ export const metadata: Metadata = pageMetadata({
 const WITHIN_A_PROJECT: [string, string][] = [
   [
     "Packaging development and compatibility",
-    "Primary and secondary packaging selection and compatibility evaluation, including photostability per ICH Q1B. Extractables and leachables and container-closure integrity testing are coordinated with specialist laboratories where required.",
+    "Primary and secondary packaging selection and compatibility evaluation, including photostability per ICH Q1 section 8 (formerly ICH Q1B). Extractables and leachables and container-closure integrity testing are coordinated with specialist laboratories where required.",
   ],
   [
     "API and excipient vendor qualification",

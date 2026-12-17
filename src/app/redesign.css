@@ -1380,6 +1380,7 @@ html:has(.d-menu[open]) {
 /* Long reading text */
 .redesign .d-prose {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.1em;
   max-width: 52ch;
 }
@@ -2178,6 +2179,44 @@ html:has(.d-menu[open]) {
 }
 .redesign .d-prose tbody th {
   font-weight: 600;
+}
+/* Tables in guides: on a phone, a table with three or more columns becomes stacked rows */
+@media (max-width: 639.98px) {
+  .redesign .d-prose .d-stack,
+  .redesign .d-prose .d-stack tbody,
+  .redesign .d-prose .d-stack tr,
+  .redesign .d-prose .d-stack tbody th,
+  .redesign .d-prose .d-stack td {
+    display: block;
+  }
+  .redesign .d-prose .d-stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .redesign .d-prose .d-stack tr {
+    padding-block: 14px;
+    border-top: 1px solid rgb(0 32 91 / 0.18);
+  }
+  .redesign .d-prose .d-stack tbody th,
+  .redesign .d-prose .d-stack td {
+    padding: 0;
+    border: 0;
+  }
+  .redesign .d-prose .d-stack tbody th {
+    font-size: 1rem;
+  }
+  .redesign .d-prose .d-stack td {
+    margin-top: 8px;
+  }
+  .redesign .d-prose .d-stack td::before {
+    content: attr(data-label);
+    display: block;
+    color: var(--slate);
+    font-size: 0.875rem;
+  }
 }
 .redesign .d-prose hr {
   border: 0;
@@ -3389,6 +3428,7 @@ html:has(.d-menu[open]) {
 .redesign .d-transfer,
 .redesign .d-chrom {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 28px;
   padding-block: 32px 36px;
 }
@@ -3701,6 +3741,7 @@ html:has(.d-menu[open]) {
 /* Dossier: the Module 3 tree. Each section is a <details>. */
 .redesign .d-tree-body {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 16px;
 }
 .redesign .d-tree-root,
@@ -3721,7 +3762,9 @@ html:has(.d-menu[open]) {
   font-variant-numeric: tabular-nums;
 }
 .redesign .d-tree-title {
+  min-width: 0;
   font-weight: 600;
+  overflow-wrap: break-word;
 }
 .redesign .d-tree-root {
   padding: 16px 18px;
@@ -3735,6 +3778,7 @@ html:has(.d-menu[open]) {
 }
 .redesign .d-tree-list {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
   margin: 8px 0 0 20px;
   padding-left: 18px;
@@ -3826,6 +3870,30 @@ html:has(.d-menu[open]) {
 }
 .redesign .d-tree-section dd {
   margin: 0;
+}
+/* On a phone: less indent, and the number of a section above its title, so long words fit. */
+@media (max-width: 479.98px) {
+  .redesign .d-tree-list {
+    margin-left: 10px;
+    padding-left: 12px;
+  }
+  .redesign .d-tree-list > li::before {
+    left: -12px;
+    width: 12px;
+  }
+  .redesign .d-tree-list .d-tree-list summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    align-items: center;
+  }
+  .redesign .d-tree-list .d-tree-list summary > * {
+    grid-column: 1;
+  }
+  .redesign .d-tree-list .d-tree-list summary::after {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
 }
 
 /* Technology transfer: the two sites. On phones each stage reads top to bottom; on wide screens left to right. */

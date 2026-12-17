@@ -1,0 +1,121 @@
+export const meta = {
+  title: "Method Validation vs Verification vs Transfer",
+  excerpt:
+    "Validation, verification and transfer of analytical methods compared: when each one applies, what to test, who does what, and what the report must show.",
+  date: "2026-12-17",
+  keyword: "method validation vs verification",
+};
+
+## The three terms side by side
+
+All three give documented evidence that a method can be trusted. They differ in the starting point: where the method comes from, and what has already been proved.
+
+<GuideTable>
+  <thead>
+    <tr><th scope="col">Question</th><th scope="col">Validation</th><th scope="col">Verification</th><th scope="col">Transfer</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Where the method comes from</th><td>Your own development, or a method that was never validated</td><td>A pharmacopoeia, or a method already validated elsewhere</td><td>A laboratory that has already validated it</td></tr>
+    <tr><th scope="row">What it proves</th><td>The method is fit for its purpose</td><td>The method is suitable for this product in this laboratory</td><td>The second laboratory gets equivalent results</td></tr>
+    <tr><th scope="row">How much is tested</th><td>All the characteristics that fit the type of method</td><td>Only the characteristics that matter for the case, each justified</td><td>Usually accuracy and precision, by comparing results on the same samples</td></tr>
+    <tr><th scope="row">Laboratories involved</th><td>One, or several in a co-validation</td><td>One</td><td>Two or more</td></tr>
+    <tr><th scope="row">Main guidance</th><td>ICH Q2(R2)</td><td>WHO TRS 1019, Annex 3; FDA 2015 guidance</td><td>ICH Q2(R2); WHO TRS 1044, Annex 4; FDA 2015 guidance</td></tr>
+  </tbody>
+</GuideTable>
+
+## Which one do you need?
+
+Find your situation in the first column.
+
+<GuideTable>
+  <thead>
+    <tr><th scope="col">Your situation</th><th scope="col">What you need</th><th scope="col">Why</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">A new assay or impurity method for your own product</th><td>Full validation</td><td>Nothing has been proved yet</td></tr>
+    <tr><th scope="row">A pharmacopoeial method, followed without changes</th><td>Verification</td><td>The method is already validated, but not with your product and your equipment</td></tr>
+    <tr><th scope="row">A pharmacopoeial method that you changed beyond what the pharmacopoeia allows</th><td>Validation of what the change affects</td><td>It is no longer the published method</td></tr>
+    <tr><th scope="row">A validated method used for the first time on a reformulated product</th><td>Verification, with specificity first</td><td>New excipients can interfere</td></tr>
+    <tr><th scope="row">A new supplier or a new synthesis route for the drug substance</th><td>Verification of the impurity method</td><td>The impurity profile can change</td></tr>
+    <tr><th scope="row">A validated method that moves to another quality control laboratory</th><td>Transfer</td><td>The method is proved, the second laboratory is not</td></tr>
+    <tr><th scope="row">Development and manufacturing sites that will both use a new method</th><td>Co-validation</td><td>One study, with data from both sites, can also serve as the transfer</td></tr>
+    <tr><th scope="row">A change of column type, mobile phase or detector, beyond what the method or the pharmacopoeia allows</th><td>Partial or full revalidation</td><td>The change can affect the performance already proved</td></tr>
+  </tbody>
+</GuideTable>
+
+Two notes on the words. WHO calls the work after a change of formulation or synthesis route verification; ICH Q2(R2) and the FDA call it partial or full revalidation. And for a method that another laboratory validated, WHO accepts verification, but says that a transfer may be preferable in some cases.
+
+## Validation: proving a new method
+
+[ICH Q2(R2)](https://database.ich.org/sites/default/files/ICH_Q2%28R2%29_Guideline_2023_1130.pdf) sets out which characteristics to test for each type of method. A quantitative assay needs specificity, response, accuracy and precision over the reportable range. A quantitative impurity method also needs the quantitation limit. A limit test needs specificity and the detection limit.
+
+Robustness is normally studied earlier, during development, as ICH Q14 describes. The protocol, with its acceptance criteria, comes before the testing. Our guide to [analytical method validation parameters](/blog/analytical-method-validation-ich-q2) covers each characteristic in detail.
+
+## Verification: proving that a published method works for you
+
+A pharmacopoeial method does not have to be validated again. You do have to show that it works for your product. The FDA guidance [Analytical Procedures and Methods Validation for Drugs and Biologics](https://www.fda.gov/media/87801/download) says that its suitability should be verified under actual conditions of use, following a verification protocol.
+
+WHO describes verification as a partial validation ([Technical Report Series 1019, Annex 3](https://www.who.int/publications/m/item/trs1019-annex3)). You choose only the characteristics that matter, and you justify the choice. Specificity should be among the tests considered, because your excipients were not in the sample when the method was written. For an assay or impurity method on a finished product, WHO expects you to show that the method is specific for your product, with no interference from the placebo.
+
+These situations usually need more than the minimum:
+
+- your limits are tighter than the pharmacopoeia’s
+- the retention times or the impurity profile differ, because the drug substance is made by another route
+- your product has excipients that could interfere
+
+The robustness of a pharmacopoeial method does not need to be studied again if you follow the method without deviations.
+
+## Transfer: proving that the second laboratory gets the same result
+
+In a transfer, both laboratories normally test the same lots, and the results are compared against limits that were fixed in advance. ICH Q2(R2) allows two routes, alone or together: a partial or full revalidation at the receiving laboratory, or a comparison of results on representative samples. Both ICH Q2(R2) and WHO accept co-validation. WHO also lists confirmation testing and a transfer on paper only. The choice should be based on risk and justified. If you decide that no transfer experiments are needed, write down the justification.
+
+Two points are often missed:
+
+- **Order.** WHO asks for the transfer to be done before the receiving laboratory tests samples for critical dossier data, such as process validation or stability.
+- **Degraded samples.** For a stability-indicating method, the FDA guidance says that both sites should analyse forced degradation samples, or samples that contain the relevant impurities. Fresh samples with no impurities do not show that the second laboratory can measure them. See our [forced degradation studies guide](/blog/forced-degradation-studies-guide).
+
+### Who does what
+
+WHO names the two sides the sending unit and the receiving unit ([Technical Report Series 1044, Annex 4](https://www.who.int/publications/m/item/trs1044-annex4)).
+
+<GuideTable>
+  <thead>
+    <tr><th scope="col">Stage</th><th scope="col">Sending laboratory</th><th scope="col">Receiving laboratory</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Before the protocol</th><td>Shares the method, the validation report with the robustness data, and the equipment details</td><td>Reviews the method and checks that its equipment is suitable and qualified</td></tr>
+    <tr><th scope="row">Protocol</th><td>Defines the experimental design, the sampling and the acceptance criteria</td><td>Agrees the acceptance criteria before any testing</td></tr>
+    <tr><th scope="row">Training</th><td>Trains the receiving analysts, if needed</td><td>Makes sure its analysts are trained, with records</td></tr>
+    <tr><th scope="row">Testing</th><td>Tests the same lots</td><td>Carries out the protocol</td></tr>
+    <tr><th scope="row">Report</th><td>Reviews and approves</td><td>Writes the transfer report, including any deviations</td></tr>
+  </tbody>
+</GuideTable>
+
+### What a transfer protocol contains
+
+WHO TRS 1019 lists the minimum. Use it as a checklist:
+
+- title, objective and scope
+- responsibilities of the sending and the receiving unit
+- materials and methods
+- experimental design and acceptance criteria
+- documentation, including the report forms
+- how deviations are handled
+- references
+- details of the reference samples
+- authorisation and date
+
+## Common mistakes
+
+- Calling a system suitability test “verification”. System suitability shows that the equipment works on the day. It does not show that the method suits your product.
+- Setting the acceptance criteria after seeing the results.
+- Transferring a method that only just passed its validation. The second laboratory adds its own variability.
+- Testing transfer samples that have no impurities, for an impurity method.
+- Changing a pharmacopoeial method and still calling it pharmacopoeial.
+- Adjusting the conditions again and again until system suitability passes. The FDA guidance asks for the method to be evaluated again in that case.
+
+## Where it fits in a project
+
+In a development project, the usual order is development, validation, stability testing and then transfer to your quality control laboratory. If the receiving laboratory will test the stability or process validation samples, the transfer has to come first. Our [technology transfer guide](/blog/pharmaceutical-technology-transfer-guide) shows how the method transfer fits with the process transfer.
+
+Noralix Labs validates methods, verifies pharmacopoeial methods and prepares transfer protocols and reports as part of its [analytical method development and validation](/services/analytical-method-development-validation) service.

@@ -58,7 +58,7 @@ export function StructuredData() {
     knowsAbout: [
       "Pharmaceutical formulation development",
       "Analytical method development and validation (ICH Q2(R2), ICH Q14)",
-      "Stability studies (ICH Q1A(R2), ICH Q1B)",
+      "Stability studies (ICH Q1)",
       "CTD Module 3 quality documentation",
       "Pharmaceutical technology transfer",
       "Packaging compatibility studies",

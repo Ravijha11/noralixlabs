@@ -16,8 +16,7 @@ export const metadata: Metadata = pageMetadata({
 
 /* The guidelines our work is aligned to (claims register G10). Each line gives the guideline's own subject. */
 const GUIDELINES: [string, string][] = [
-  ["ICH Q1A(R2)", "Stability testing of new drug substances and products"],
-  ["ICH Q1B", "Photostability testing"],
+  ["ICH Q1", "Stability testing of drug substances and drug products, including photostability. Adopted by ICH on 17 November 2026; it replaces ICH Q1A to Q1F and Q5C. Each regulator brings it into force on its own schedule."],
   ["ICH Q2(R2)", "Validation of analytical procedures"],
   ["ICH Q3A and Q3B", "Impurities in new drug substances and in new drug products"],
   ["ICH Q6A", "Specifications: test procedures and acceptance criteria"],

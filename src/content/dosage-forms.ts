@@ -38,7 +38,8 @@ export type DosageFormPage = {
 const GUIDE = {
   tablets: { href: "/blog/tablet-formulation-development-process", label: "Tablet formulation development process" },
   validation: { href: "/blog/analytical-method-validation-ich-q2", label: "Analytical method validation under ICH Q2(R2)" },
-  stability: { href: "/blog/ich-q1a-stability-studies-guide", label: "ICH Q1A(R2) stability studies guide" },
+  stability: { href: "/blog/ich-q1a-stability-studies-guide", label: "ICH Q1 stability studies guide" },
+  dissolution: { href: "/blog/dissolution-method-development", label: "Dissolution method development guide" },
   transfer: { href: "/blog/pharmaceutical-technology-transfer-guide", label: "Technology transfer: process, stages and documents" },
   dossier: { href: "/blog/ctd-vs-ectd-dossier-guide", label: "CTD vs eCTD dossier guide" },
   partner: { href: "/blog/how-to-choose-pharmaceutical-cro", label: "How to choose a development partner" },
@@ -85,7 +86,7 @@ export const dosageFormPages: DosageFormPage[] = [
       { slug: "stability-studies", text: "A protocol for the packs you will market, at the conditions your target markets need." },
       { slug: "technology-transfer", text: "The process description and critical parameters, written for the receiving site." },
     ],
-    guides: [GUIDE.tablets, GUIDE.validation, GUIDE.transfer],
+    guides: [GUIDE.tablets, GUIDE.dissolution, GUIDE.transfer],
   },
   {
     slug: "capsules",
@@ -127,7 +128,7 @@ export const dosageFormPages: DosageFormPage[] = [
       { slug: "stability-studies", text: "Storage in the market pack, with dissolution followed at every time point." },
       { slug: "technology-transfer", text: "The process description and critical parameters, written for the receiving site." },
     ],
-    guides: [GUIDE.stability, GUIDE.validation, GUIDE.partner],
+    guides: [GUIDE.dissolution, GUIDE.stability, GUIDE.partner],
   },
   {
     slug: "injectables",
@@ -161,7 +162,7 @@ export const dosageFormPages: DosageFormPage[] = [
       },
       {
         title: "Light",
-        text: "Some drugs break down in light. A photostability study designed to ICH Q1B shows whether the product needs amber glass or a carton.",
+        text: "Some drugs break down in light. A photostability study designed to ICH Q1 section 8 (formerly ICH Q1B) shows whether the product needs amber glass or a carton.",
       },
       {
         title: "Heat",

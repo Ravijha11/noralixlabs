@@ -1,0 +1,126 @@
+export const meta = {
+  title: "Forced Degradation Studies: A Practical Guide",
+  excerpt:
+    "What forced degradation studies are for, which conditions ICH Q1 asks for, how far to degrade the sample, and a checklist of evidence for the dossier.",
+  date: "2026-12-17",
+  keyword: "forced degradation studies",
+};
+
+## What a forced degradation study is for
+
+A stability study only means something if the method can see the change. A method that cannot separate the drug from what it breaks down into can report a good assay result for a product that is degrading. A forced degradation study is how you find that out early, before samples go into long-term storage.
+
+[ICH Q1](https://database.ich.org/sites/default/files/ICH_Q1_Step4_FinalGuideline_2026_1711.pdf) (section 2.2) gives four uses:
+
+- to investigate the possible degradation pathways
+- to gain product knowledge
+- to understand the intrinsic stability of the product
+- to develop the analytical procedures and confirm that they are stability-indicating
+
+You do not always start from zero. ICH Q1 accepts existing knowledge about the degradation products and pathways, including the scientific literature.
+
+## Stress, forced degradation and accelerated: three different things
+
+These words are often mixed up. ICH Q1 separates them.
+
+<GuideTable>
+  <thead>
+    <tr><th scope="col">Study</th><th scope="col">Conditions</th><th scope="col">Question it answers</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Accelerated</th><td>40°C/75% RH for products stored at room temperature</td><td>How does the product change when ageing is speeded up, and can the shelf life be extrapolated?</td></tr>
+    <tr><th scope="row">Stress</th><td>More severe than accelerated, but not necessarily meant to degrade the sample: higher heat and humidity, thermal cycling, freeze-thaw</td><td>What happens if the product is exposed to something the label does not allow?</td></tr>
+    <tr><th scope="row">Forced degradation</th><td>Meant to degrade the sample: heat, humidity, pH, oxidation, agitation, light</td><td>How does it break down, and can the method see it?</td></tr>
+  </tbody>
+</GuideTable>
+
+Accelerated testing belongs to the formal stability study: see [accelerated vs long-term stability studies](/blog/accelerated-vs-long-term-stability). The other two are development studies.
+
+## Which conditions to test
+
+The list is not the same for the drug substance and the drug product. This is what ICH Q1 section 2.2 asks for, and what each condition tells you.
+
+<GuideTable>
+  <thead>
+    <tr><th scope="col">Condition</th><th scope="col">Drug substance</th><th scope="col">Drug product</th><th scope="col">What it tells you</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Elevated temperature</th><td>Yes</td><td>Yes</td><td>Breakdown driven by heat, and reactions with excipients in the product</td></tr>
+    <tr><th scope="row">Humidity, for example 75% RH or greater</th><td>Where appropriate</td><td>Where appropriate</td><td>Sensitivity to moisture, which guides the choice of pack</td></tr>
+    <tr><th scope="row">Hydrolysis across a range of pH</th><td>Yes</td><td>If it fits the dosage form</td><td>Breakdown in acid, neutral and basic solution, which guides the pH of a liquid product</td></tr>
+    <tr><th scope="row">Oxidation</th><td>Yes</td><td>If it fits the dosage form</td><td>Whether an antioxidant or protection from air may be needed</td></tr>
+    <tr><th scope="row">Light</th><td>Yes</td><td>Yes</td><td>Overall sensitivity to light</td></tr>
+    <tr><th scope="row">A combination, such as agitation and heat</th><td>Where appropriate</td><td>Where appropriate</td><td>Effects that one condition alone does not show</td></tr>
+  </tbody>
+</GuideTable>
+
+Forced light exposure is not the confirmatory photostability study. Forced exposure uses more extreme light to learn how sensitive the product is. The confirmatory study (ICH Q1, section 8) exposes the samples to at least 1.2 million lux hours of visible light and 200 watt hours per square metre of near-UV light, to decide whether the product or its pack needs light protection.
+
+## How far should the sample degrade?
+
+ICH Q1 does not give a percentage. It leaves the design to the applicant and asks for the exposure levels to be justified. It also sets two stopping rules:
+
+- If extensive decomposition occurs, limit the exposure and end the study.
+- If the product is stable, the study may stop after an appropriate exposure.
+
+WHO gives numbers. Its stability guidance ([WHO Technical Report Series 1010, Annex 10](https://www.who.int/publications/m/item/trs1010-annex10)) says the conditions should degrade the active ingredient to a small extent, typically 10–30% loss by assay compared with an undegraded sample. The aim is enough degradation to see the primary products, but not so much that secondary products appear. The same guidance says that an active ingredient with no degradation products at all after 10 days is considered stable under that condition, as long as the condition used is justified.
+
+Too much degradation is a common mistake. It creates products that would never form in the pack, and the method is then developed to separate peaks that do not matter.
+
+## How to run the study, step by step
+
+1. **Collect what is known.** Look at the structure of the molecule, the literature, the manufacturer’s data for the drug substance and the impurities named in the pharmacopoeia.
+2. **Write a short protocol.** State the conditions, the strengths, the time points, when you will stop and how the samples will be tested.
+3. **Run the controls.** Test an unexposed sample next to each exposed one. For the product, also expose a placebo, so that you can tell excipient peaks from drug degradation. For light, keep a dark control.
+4. **Sample before the end.** Take early samples as well, so that you can stop in time and see which products form first.
+5. **Test with the candidate method.** Check that the drug peak is separated from every degradation product, and that nothing is hidden under it.
+6. **Check the mass balance.** Compare the loss in assay with the rise in degradation products.
+7. **Change the method if you need to, then test the same samples again.**
+8. **Write down the pathways** and what they mean for the formulation, the pack and the specification.
+
+For a synthetic product, ICH Q1 recommends one batch of the drug substance and one batch of the exposed drug product. You do not need three.
+
+## What to do when the mass balance does not add up
+
+ICH Q1 (section 3.4) asks for the mass balance to be assessed during method validation, using degraded samples, where this is possible. A gap is not always a failure, but it needs an explanation. Check these first:
+
+- a degradation product that absorbs less light at the chosen wavelength, or none
+- a volatile product that is lost
+- a product that stays on the column or leaves with the solvent front
+- a product that does not dissolve in the sample solvent
+- normal variability of the method
+
+A second method that works on a different principle often finds the missing part. [ICH Q2(R2)](https://database.ich.org/sites/default/files/ICH_Q2%28R2%29_Guideline_2023_1130.pdf) also points to this comparison when a degradation product is not available as a standard.
+
+## Evidence checklist for the dossier
+
+ICH Q1 says the results should be in the submission when they support a claim on the label, the understanding of the degradation pathways or the stability-indicating nature of the methods. Before you file, check that you can answer each of these:
+
+<GuideTable>
+  <thead>
+    <tr><th scope="col">A reviewer may ask</th><th scope="col">What to have ready</th></tr>
+  </thead>
+  <tbody>
+    <tr><th scope="row">Why these conditions and these times?</th><td>A justification for each exposure level, including the conditions where nothing happened</td></tr>
+    <tr><th scope="row">Is the method stability-indicating?</th><td>Chromatograms of the unexposed sample, the exposed samples and the exposed placebo, with the evidence that the drug peak is pure</td></tr>
+    <tr><th scope="row">Do the numbers add up?</th><td>A table with the assay, the total degradation products and the mass balance for each condition</td></tr>
+    <tr><th scope="row">Which products matter in real storage?</th><td>A comparison with the peaks seen in accelerated and long-term samples</td></tr>
+    <tr><th scope="row">How does the drug break down?</th><td>The proposed pathways, with the source: your own data or the literature</td></tr>
+    <tr><th scope="row">Does it need light protection?</th><td>The result of the confirmatory photostability study, or data showing no change after full exposure to light</td></tr>
+  </tbody>
+</GuideTable>
+
+## Common mistakes
+
+- Running the study after validation, so that a hidden peak means validating again.
+- Testing the drug substance but not the product, and missing a reaction with an excipient.
+- No placebo, so that an excipient peak is reported as a degradation product.
+- One very harsh condition instead of several moderate ones.
+- Reporting “no degradation” without showing that the exposure was strong enough.
+- Changing the formulation later without asking whether the pathways still apply.
+
+## Where it fits in the programme
+
+Forced degradation comes after the first version of the method and before its validation. In our [HPLC method development steps](/blog/hplc-method-development-steps) it is step 7 of 9. The results feed three pieces of work: the [method validation](/blog/analytical-method-validation-ich-q2), the [stability protocol](/blog/ich-q1a-stability-studies-guide) and the limits for degradation products in the specification. If another laboratory will run the method, degraded samples are also useful in the [method transfer](/blog/analytical-method-validation-vs-verification-vs-transfer).
+
+Noralix Labs plans forced degradation studies as part of its [analytical method development and validation](/services/analytical-method-development-validation) service, so that a method is shown to be stability-indicating before it is used in a stability study.
