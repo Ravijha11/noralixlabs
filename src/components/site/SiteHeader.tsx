@@ -32,10 +32,18 @@ function Chevron() {
   );
 }
 
+function HomeIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+      <path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z" />
+    </svg>
+  );
+}
+
 /**
  * Site header.
  * Wide screens: Services and Dosage forms open a list on click. Escape closes it and returns focus to its button.
- * Narrow screens: one Menu button opens a full-height menu, with the quote button and any contact details at the bottom.
+ * Narrow screens: a Home button, and one Menu button that opens a full-height menu, with the quote button and any contact details at the bottom.
  */
 export function SiteHeader() {
   const pathname = usePathname();
@@ -140,6 +148,10 @@ export function SiteHeader() {
         {quoteLink.label}
       </Link>
 
+      <Link href="/" className="d-btn d-btn-ice d-btn-small d-header-home" aria-label="Home" aria-current={pathname === "/" ? "page" : undefined}>
+        <HomeIcon />
+      </Link>
+
       <button type="button" className="d-btn d-btn-ice d-btn-small d-header-menu" aria-haspopup="dialog" aria-expanded={phoneMenu} onClick={openPhoneMenu}>
         Menu
       </button>
@@ -161,6 +173,9 @@ export function SiteHeader() {
           </button>
         </div>
         <nav className="d-menu-links" aria-label="Main">
+          <Link href="/" aria-current={pathname === "/" ? "page" : undefined} onClick={closePhoneMenu}>
+            Home
+          </Link>
           {MENUS.map((item) => (
             <details key={item.id}>
               <summary>
