@@ -150,6 +150,9 @@ test("quote form: one checked box arrives as a string, and a typed market counts
     assert.deepEqual(single.data.services, ["not_sure"]);
   }
 
+  const several = validateRfqSubmission({ ...quote, markets: ["brazil", "russia", "mexico", "malaysia", "vietnam", "chile"] });
+  assert.equal(several.ok, true);
+
   const typed = validateRfqSubmission({ ...quote, markets: [], other_markets: "Oman" });
   assert.equal(typed.ok, true);
   if (typed.ok) assert.equal(typed.data.otherMarkets, "Oman");

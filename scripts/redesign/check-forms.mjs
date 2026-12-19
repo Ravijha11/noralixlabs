@@ -92,18 +92,33 @@ const move = (page, label) => page.locator(`#rfq-form .d-quote-step:not([data-of
   await page.locator('.d-start-form select[name="project_stage"]').selectOption("analytical");
   await page.locator('.d-start-form input[name="markets"][value="uae"]').check({ force: true });
   await page.locator('.d-start-form input[name="markets"][value="saudi_arabia"]').check({ force: true });
+  await pickCountry(page, "start-other_markets", "kenya");
   await Promise.all([page.waitForURL(/\/rfq\?/), page.locator(".d-start-form button[type=submit]").click()]);
   await page.waitForTimeout(600);
   const s = await state(page);
   const markets = await page.locator('#rfq-form input[name="markets"]:checked').evaluateAll((list) => list.map((input) => input.value).join());
   check("Homepage start form (step 1 of the form) fills in the dosage form, the stage and the target markets", s.dosage === "capsules" && s.stage === "analytical" && markets === "uae,saudi_arabia", { ...s, markets });
+  const others = () => page.locator("#rfq-other_markets-text").inputValue();
+  check("Homepage start form: a country chosen by search arrives too", (await others()) === "Kenya", await others());
+  const marketList = await page.locator('#rfq-form input[name="markets"]').evaluateAll((list) => list.map((input) => input.value).join());
+  check("The target markets offer the nine listed countries", marketList === "india,uae,saudi_arabia,brazil,russia,mexico,malaysia,vietnam,chile", marketList);
+  await pickCountry(page, "rfq-other_markets", "europe");
+  await pickCountry(page, "rfq-other_markets", "brazil");
+  const brazil = await page.locator('#rfq-form input[value="brazil"]').isChecked();
+  check("Other countries: several can be chosen, and one that has a checkbox ticks it instead", (await others()) === "Kenya, European Union" && brazil, { others: await others(), brazil });
+  await page.getByRole("button", { name: "Remove Kenya" }).click();
+  await page.locator('#rfq-form input[value="brazil"]').uncheck({ force: true });
+  await page.waitForTimeout(500);
+  await page.reload({ waitUntil: "load" });
+  await page.waitForTimeout(600);
+  check("Other countries: a removed one stays removed after a reload, and the link adds its own again", (await others()) === "European Union, Kenya", await others());
 
   // A link with a value that is not on the list changes nothing, also not an answer saved before.
-  await page.goto(base + "/rfq?dosage_form=bogus_value&project_stage=nonsense&markets=mars", { waitUntil: "load" });
+  await page.goto(base + "/rfq?dosage_form=bogus_value&project_stage=nonsense&markets=mars&other_markets=Mars", { waitUntil: "load" });
   await page.waitForTimeout(600);
   const kept = await state(page);
   const keptMarkets = await page.locator('#rfq-form input[name="markets"]:checked').evaluateAll((list) => list.map((input) => input.value).join());
-  check("A link with unknown values leaves the saved answers as they were", kept.dosage === "capsules" && kept.stage === "analytical" && keptMarkets === "uae,saudi_arabia", { ...kept, keptMarkets });
+  check("A link with unknown values leaves the saved answers as they were", kept.dosage === "capsules" && kept.stage === "analytical" && keptMarkets === "uae,saudi_arabia" && (await others()) === "European Union, Kenya", { ...kept, keptMarkets, others: await others() });
   await page.evaluate(() => localStorage.clear());
   check("The form opens on step 1 and hides steps 2 and 3", s.visible.join() === "true,false,false" && s.current.includes("Product"), s);
   await close();
@@ -182,6 +197,11 @@ const move = (page, label) => page.locator(`#rfq-form .d-quote-step:not([data-of
   s = await state(page);
   check("The phone country code follows the country", s.phoneCountry === "AE", s.phoneCountry);
   check("The country and code lists start with India, Brazil, Mexico, Malaysia, Vietnam, Iran, Iraq, the Philippines and Chile", (await page.locator("#rfq-country-select option").evaluateAll((o) => o.slice(0, 9).map((x) => x.value).join())) === "IN,BR,MX,MY,VN,IR,IQ,PH,CL" && (await page.locator("#rfq-phone_country-select option").evaluateAll((o) => o.slice(0, 3).map((x) => x.textContent).join(" | "))) === "+91 India | +55 Brazil | +52 Mexico");
+  // The list is part of the page: closing it must not move the button away in the middle of a click.
+  await page.locator("#rfq-country").click();
+  await page.locator('#rfq-form button[type="submit"]').click({ delay: 120 });
+  await page.waitForTimeout(300);
+  check("A button below an open country list works with one click", (await state(page)).problems.join() === "#rfq-email", (await state(page)).problems);
   await page.locator("#rfq-phone_country").click();
   await page.locator("#rfq-phone_country").fill("+63");
   const found = await page.locator("#rfq-phone_country ~ [role=listbox] [role=option]").allTextContents();
@@ -230,7 +250,7 @@ const move = (page, label) => page.locator(`#rfq-form .d-quote-step:not([data-of
   await page.locator("#rfq-requirements").fill("Automated check of the layout. Not a real request.");
   await move(page, "Continue");
   if ((await state(page)).sideways) wide.push(3);
-  const small = await page.locator("#rfq-form .d-quote-step:not([data-off]) :is(input:not(.d-trap), select:not([data-picker-native]), button)").evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().height < 44).map((el) => el.id || el.textContent));
+  const small = await page.locator("#rfq-form .d-quote-step:not([data-off]) :is(input:not(.d-trap, [data-picker-native]), select:not([data-picker-native]), button)").evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().height < 44).map((el) => el.id || el.textContent));
   check("360 px: no sideways scroll on any step", wide.length === 0, wide);
   check("360 px: fields and buttons on step 3 are at least 44 px high", small.length === 0, small);
   await page.locator(".d-quote-clear").click();
@@ -321,7 +341,7 @@ if (mail) {
     const { page, close } = await open("/rfq?dosage_form=dry_powders", { ip: client(5) });
     await choose(page, "project_stage", "tech_transfer");
     await choose(page, "markets", "india");
-    await page.locator("#rfq-other_markets").fill("Oman");
+    await pickCountry(page, "rfq-other_markets", "oman");
     await move(page, "Continue");
     await choose(page, "services", "stability");
     await choose(page, "services", "dossier");

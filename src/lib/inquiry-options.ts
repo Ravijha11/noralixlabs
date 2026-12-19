@@ -28,12 +28,21 @@ export const RFQ_DOSAGE_FORMS = ["tablets", "capsules", "injectables", "semi_sol
 
 export const RFQ_PROJECT_STAGES = ["concept", "development", "analytical", "stability", "tech_transfer", "regulatory"] as const;
 
-/** Quote form, step 1: the markets the product will be filed in. Any other market is typed in the "Other markets" field. */
+/** Quote form, step 1: the markets the product will be filed in. Any other country goes in "Other countries" (MarketPicker.tsx). `code` is the country's ISO code. */
 export const RFQ_MARKETS = [
-  { value: "india", label: "India" },
-  { value: "uae", label: "United Arab Emirates" },
-  { value: "saudi_arabia", label: "Saudi Arabia" },
+  { value: "india", label: "India", code: "IN" },
+  { value: "uae", label: "United Arab Emirates", code: "AE" },
+  { value: "saudi_arabia", label: "Saudi Arabia", code: "SA" },
+  { value: "brazil", label: "Brazil", code: "BR" },
+  { value: "russia", label: "Russia", code: "RU" },
+  { value: "mexico", label: "Mexico", code: "MX" },
+  { value: "malaysia", label: "Malaysia", code: "MY" },
+  { value: "vietnam", label: "Vietnam", code: "VN" },
+  { value: "chile", label: "Chile", code: "CL" },
 ] as const;
+
+/** Characters in "other_markets": room for about thirty country names. */
+export const OTHER_MARKETS_MAXIMUM = 400;
 
 /** Quote form, step 2: the five services, and one answer for people who do not know yet. `slug` is the service page. */
 export const RFQ_SERVICES = [

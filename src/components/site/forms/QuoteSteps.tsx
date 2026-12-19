@@ -4,8 +4,10 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/site/buttons";
-import { CountryPicker, PICKER_SYNC } from "@/components/site/CountryPicker";
+import { PICKER_SYNC } from "@/components/site/country-combo";
+import { CountryPicker } from "@/components/site/CountryPicker";
 import { ChoiceGroup, FormNote, TextareaField, TextField } from "@/components/site/fields";
+import { knownMarkets, MarketPicker } from "@/components/site/MarketPicker";
 import { dosageFormOptions, stageOptions } from "@/content/stages";
 import { track } from "@/lib/analytics";
 import { EMAIL_PATTERN, MESSAGE_MINIMUM, NAME_PATTERN, RFQ_DOSAGE_FORMS, RFQ_MARKETS, RFQ_PROJECT_STAGES, RFQ_SERVICES } from "@/lib/inquiry-options";
@@ -20,7 +22,7 @@ import { EMAIL_PATTERN, MESSAGE_MINIMUM, NAME_PATTERN, RFQ_DOSAGE_FORMS, RFQ_MAR
  * - Each step is checked before the next one opens. Problems are listed at the top and shown beside the field.
  *   The server checks everything again (src/lib/inquiries.ts).
  * - Answers are saved in the browser (localStorage) while the visitor types, and deleted when the request is sent.
- * - A link can carry answers already given on the site: ?dosage_form=, ?project_stage= and ?service=.
+ * - A link can carry answers already given on the site: ?dosage_form=, ?project_stage=, ?markets=, ?other_markets= and ?service=.
  * - Without JavaScript the three steps show as one long form that posts to /api/rfq, which answers with a page.
  */
 
@@ -123,10 +125,10 @@ function fill(form: HTMLFormElement, fields: Record<string, string | string[]>) 
         element.checked = wanted.includes(element.value);
       } else if (element instanceof HTMLSelectElement) {
         if (Array.from(element.options).some((option) => option.value === wanted[0])) element.value = wanted[0];
-        element.dispatchEvent(new Event(PICKER_SYNC)); // A country picker shows the restored value.
       } else {
         element.value = wanted[0] ?? "";
       }
+      element.dispatchEvent(new Event(PICKER_SYNC)); // A country picker shows the restored value.
     }
   }
 }
@@ -193,6 +195,11 @@ export function QuoteSteps() {
       const saved = draft?.fields.markets;
       const already = Array.isArray(saved) ? saved : saved ? [saved] : [];
       linked.markets = [...new Set([...already, ...markets])];
+    }
+    const otherMarkets = knownMarkets(query.get("other_markets") ?? "");
+    if (otherMarkets.length > 0) {
+      const saved = String(draft?.fields.other_markets ?? "").split(",").map((name) => name.trim()).filter(Boolean);
+      linked.other_markets = [...new Set([...saved, ...otherMarkets])].join(", ");
     }
     const service = RFQ_SERVICES.find((option) => option.slug && option.slug === query.get("service"));
     if (service) {
@@ -420,15 +427,7 @@ export function QuoteSteps() {
           options={RFQ_MARKETS.map((market) => ({ value: market.value, label: market.label }))}
           error={errors.markets}
         />
-        <TextField
-          id="rfq-other_markets"
-          label="Other markets"
-          name="other_markets"
-          optional
-          maxLength={120}
-          hint="Any market that is not in the list above. For example Oman, Kenya or the EU."
-          error={errors.other_markets}
-        />
+        <MarketPicker id="rfq-other_markets" error={errors.other_markets} />
         <div className="d-actions">
           <Button className="d-quote-move" onClick={next} arrow>
             Continue to your need

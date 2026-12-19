@@ -11,6 +11,7 @@ import {
 } from "@/components/medicine/MedicineStage";
 import { ButtonLink, TextLink } from "@/components/site/buttons";
 import { ChoiceGroup, FormNote, SelectField } from "@/components/site/fields";
+import { MarketPicker } from "@/components/site/MarketPicker";
 import { Photo } from "@/components/site/Photo";
 import { StageChooser } from "@/components/site/StageChooser";
 import { WhatYouReceive } from "@/components/site/WhatYouReceive";
@@ -263,6 +264,7 @@ export function HomePage({ showMissing = false }: { showMissing?: boolean }) {
             <ChoiceGroup legend="Dosage form" name="dosage_form" type="radio" options={dosageFormOptions} />
             <SelectField label="Development stage" name="project_stage" options={stageOptions} />
             <ChoiceGroup legend="Target markets" name="markets" type="checkbox" options={RFQ_MARKETS.map((market) => ({ value: market.value, label: market.label }))} />
+            <MarketPicker id="start-other_markets" />
             <FormNote>Please do not include confidential formulation details.</FormNote>
             <div className="d-actions">
               <button type="submit" className="d-btn d-btn-navy">

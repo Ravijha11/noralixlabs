@@ -1543,9 +1543,9 @@ html:has(.d-menu[open]) {
   background-position: right 16px center;
   background-size: 16px;
 }
-/* Country picker (CountryPicker.tsx): a text box that searches, with the list under it in the page flow,
-   so no panel can clip it. The real select only shows when JavaScript is off. */
-.redesign .d-field select[data-picker-native] {
+/* Country pickers (CountryPicker.tsx, MarketPicker.tsx): a text box that searches, with the list under it in the page flow,
+   so no panel can clip it. The real field only shows when JavaScript is off. */
+.redesign .d-field [data-picker-native] {
   display: none;
 }
 .redesign .d-picker input[role="combobox"] {
@@ -1591,6 +1591,35 @@ html:has(.d-menu[open]) {
 .redesign .d-picker-list li[data-break="true"] {
   margin-top: 7px;
   box-shadow: 0 -4px 0 -3px var(--foil);
+}
+.redesign .d-picker-chosen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.redesign .d-picker-chosen button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--navy);
+  border-radius: 22px;
+  background: var(--navy);
+  color: var(--white);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+.redesign .d-picker-chosen button span {
+  font-size: 1.25rem;
+  line-height: 1;
 }
 .redesign .d-picker-dial {
   min-width: 3.25em;

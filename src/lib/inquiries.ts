@@ -5,6 +5,7 @@ import {
   EMAIL_PATTERN,
   MESSAGE_MINIMUM,
   NAME_PATTERN,
+  OTHER_MARKETS_MAXIMUM,
   RFQ_DOSAGE_FORMS,
   RFQ_MARKETS,
   RFQ_PROJECT_STAGES,
@@ -202,7 +203,7 @@ export function validateRfqSubmission(input: Input): ValidationResult<RfqSubmiss
   const errors: ValidationErrors = {};
 
   const markets = allowedList(input, "markets", RFQ_MARKETS.map((market) => market.value), "target market", errors, false);
-  const otherMarkets = validOptionalText(input, "other_markets", 120, errors);
+  const otherMarkets = validOptionalText(input, "other_markets", OTHER_MARKETS_MAXIMUM, errors);
   if (!errors.markets && markets.length === 0 && !otherMarkets) errors.markets = "Choose at least one target market.";
 
   const country = value(input, "country");
