@@ -4,8 +4,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { Button } from "@/components/site/buttons";
-import { ChoiceGroup, FormNote, SelectField, TextareaField, TextField } from "@/components/site/fields";
-import { countries } from "@/content/countries";
+import { CountryPicker, PICKER_SYNC } from "@/components/site/CountryPicker";
+import { ChoiceGroup, FormNote, TextareaField, TextField } from "@/components/site/fields";
 import { dosageFormOptions, stageOptions } from "@/content/stages";
 import { track } from "@/lib/analytics";
 import { EMAIL_PATTERN, MESSAGE_MINIMUM, NAME_PATTERN, RFQ_DOSAGE_FORMS, RFQ_MARKETS, RFQ_PROJECT_STAGES, RFQ_SERVICES } from "@/lib/inquiry-options";
@@ -40,9 +40,6 @@ const STEPS = [
 ] as const;
 
 const stepOf = (field: string) => Math.max(0, STEPS.findIndex((step) => (step.fields as readonly string[]).includes(field)));
-
-const countryOptions = countries.map((country) => ({ value: country.code, label: country.name }));
-const dialOptions = countries.map((country) => ({ value: country.code, label: `+${country.dial} ${country.name}` }));
 
 /** The same rules as the server, so most problems are caught before anything is sent. */
 function check(form: HTMLFormElement, step: number): Errors {
@@ -126,6 +123,7 @@ function fill(form: HTMLFormElement, fields: Record<string, string | string[]>) 
         element.checked = wanted.includes(element.value);
       } else if (element instanceof HTMLSelectElement) {
         if (Array.from(element.options).some((option) => option.value === wanted[0])) element.value = wanted[0];
+        element.dispatchEvent(new Event(PICKER_SYNC)); // A country picker shows the restored value.
       } else {
         element.value = wanted[0] ?? "";
       }
@@ -179,7 +177,8 @@ export function QuoteSteps() {
     const draft = readDraft();
     if (draft) {
       fill(element, draft.fields);
-      codeChosen.current = Boolean(draft.fields.phone_country);
+      // Both fields start on India, so a code counts as chosen only when it differs from the country.
+      codeChosen.current = Boolean(draft.fields.phone_country) && draft.fields.phone_country !== draft.fields.country;
     }
 
     const query = new URLSearchParams(window.location.search);
@@ -265,7 +264,10 @@ export function QuoteSteps() {
     if (target.name === "phone_country") codeChosen.current = true;
     if (target.name === "country" && !codeChosen.current) {
       const code = element.elements.namedItem("phone_country");
-      if (code instanceof HTMLSelectElement) code.value = target.value;
+      if (code instanceof HTMLSelectElement) {
+        code.value = target.value;
+        code.dispatchEvent(new Event(PICKER_SYNC));
+      }
     }
     // A field that is being corrected stops showing its old message.
     const related = target.name === "other_markets" ? "markets" : target.name === "phone_country" ? "phone" : target.name;
@@ -493,10 +495,10 @@ export function QuoteSteps() {
         </div>
         <div className="d-form-pair">
           <TextField id="rfq-company" label="Company" name="company" autoComplete="organization" maxLength={120} error={errors.company} />
-          <SelectField id="rfq-country" label="Country" name="country" autoComplete="country" options={countryOptions} placeholder="Choose a country" error={errors.country} />
+          <CountryPicker id="rfq-country" label="Country" name="country" show="country" error={errors.country} />
         </div>
         <div className="d-form-pair d-quote-phone">
-          <SelectField id="rfq-phone_country" label="Country code" name="phone_country" optional options={dialOptions} placeholder="Choose a code" />
+          <CountryPicker id="rfq-phone_country" label="Country code" name="phone_country" show="dial" optional />
           <TextField
             id="rfq-phone"
             label="Phone number"

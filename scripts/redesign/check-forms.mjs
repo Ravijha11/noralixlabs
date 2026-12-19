@@ -76,6 +76,12 @@ const state = (page) =>
 const events = (page) => page.evaluate(() => (window.dataLayer ?? []).map((entry) => Array.from(entry)).filter((entry) => entry[0] === "event").map((entry) => ({ name: entry[1], ...entry[2] })));
 const PERSONAL = ["Automated", "example.com", "Example Pharma", "Oman", "966", "0512", "Second line"];
 const choose = (page, name, value) => page.locator(`#rfq-form input[name="${name}"][value="${value}"]`).check({ force: true });
+/** The country pickers search as you type: open, type part of the name, Enter. */
+async function pickCountry(page, id, text) {
+  await page.locator(`#${id}`).click();
+  await page.locator(`#${id}`).fill(text);
+  await page.keyboard.press("Enter");
+}
 const step = (n) => `[aria-labelledby="rfq-step-${n}"]`;
 const move = (page, label) => page.locator(`#rfq-form .d-quote-step:not([data-off]) button:has-text("${label}")`).click();
 
@@ -167,15 +173,20 @@ const move = (page, label) => page.locator(`#rfq-form .d-quote-step:not([data-of
   await page.locator('#rfq-form button[type="submit"]').click();
   await page.waitForTimeout(300);
   s = await state(page);
-  check("Step 3 empty: name, work email, company and country are asked for; phone is not", s.problems.join() === "#rfq-name,#rfq-email,#rfq-company,#rfq-country" && !posts.includes("/api/rfq"), s.problems);
+  check("Step 3 empty: name, work email and company are asked for; country starts on India; phone is not", s.problems.join() === "#rfq-name,#rfq-email,#rfq-company" && s.phoneCountry === "IN" && !posts.includes("/api/rfq"), s.problems);
 
   await page.locator("#rfq-name").fill("Automated Check");
   await page.locator("#rfq-email").fill("not-an-email");
   await page.locator("#rfq-company").fill("Example Pharma");
-  await page.locator("#rfq-country").selectOption("AE");
+  await pickCountry(page, "rfq-country", "emirates");
   s = await state(page);
   check("The phone country code follows the country", s.phoneCountry === "AE", s.phoneCountry);
-  check("The country and code lists start with India, the UAE and Saudi Arabia", (await page.locator("#rfq-country option").evaluateAll((o) => o.slice(1, 4).map((x) => x.textContent).join())) === "India,United Arab Emirates,Saudi Arabia" && (await page.locator("#rfq-phone_country option").evaluateAll((o) => o.slice(1, 4).map((x) => x.textContent).join(" | "))) === "+91 India | +971 United Arab Emirates | +966 Saudi Arabia");
+  check("The country and code lists start with India, Brazil, Mexico, Malaysia, Vietnam, Iran, Iraq, the Philippines and Chile", (await page.locator("#rfq-country-select option").evaluateAll((o) => o.slice(0, 9).map((x) => x.value).join())) === "IN,BR,MX,MY,VN,IR,IQ,PH,CL" && (await page.locator("#rfq-phone_country-select option").evaluateAll((o) => o.slice(0, 3).map((x) => x.textContent).join(" | "))) === "+91 India | +55 Brazil | +52 Mexico");
+  await page.locator("#rfq-phone_country").click();
+  await page.locator("#rfq-phone_country").fill("+63");
+  const found = await page.locator("#rfq-phone_country ~ [role=listbox] [role=option]").allTextContents();
+  await page.keyboard.press("Escape");
+  check("The code list can be searched by dialling code, and Escape keeps the chosen code", found.join() === "+63Philippines" && (await page.locator("#rfq-phone_country").inputValue()) === "+971 United Arab Emirates", found);
   await page.locator('#rfq-form button[type="submit"]').click();
   await page.waitForTimeout(300);
   s = await state(page);
@@ -219,7 +230,7 @@ const move = (page, label) => page.locator(`#rfq-form .d-quote-step:not([data-of
   await page.locator("#rfq-requirements").fill("Automated check of the layout. Not a real request.");
   await move(page, "Continue");
   if ((await state(page)).sideways) wide.push(3);
-  const small = await page.locator("#rfq-form .d-quote-step:not([data-off]) :is(input:not(.d-trap), select, button)").evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().height < 44).map((el) => el.id || el.textContent));
+  const small = await page.locator("#rfq-form .d-quote-step:not([data-off]) :is(input:not(.d-trap), select:not([data-picker-native]), button)").evaluateAll((els) => els.filter((el) => el.getBoundingClientRect().height < 44).map((el) => el.id || el.textContent));
   check("360 px: no sideways scroll on any step", wide.length === 0, wide);
   check("360 px: fields and buttons on step 3 are at least 44 px high", small.length === 0, small);
   await page.locator(".d-quote-clear").click();
@@ -319,7 +330,7 @@ if (mail) {
     await page.locator("#rfq-name").fill("Automated Check");
     await page.locator("#rfq-email").fill("Check@Example.com");
     await page.locator("#rfq-company").fill("Example Pharma");
-    await page.locator("#rfq-country").selectOption("SA");
+    await pickCountry(page, "rfq-country", "saudi");
     await page.locator("#rfq-phone").fill("051 234 5678");
     await Promise.all([page.waitForURL(/\/rfq\/sent$/, { timeout: 20000 }).catch(() => {}), page.locator('#rfq-form button[type="submit"]').click()]);
     await page.waitForTimeout(500);
@@ -353,7 +364,7 @@ if (mail) {
     const confirmation = confirmations.at(-1) ?? {};
     const said = `${confirmation.text}\n${confirmation.html}`;
     check("The visitor receives one confirmation, at the address they gave, with the same reference", confirmations.length === 1 && [].concat(confirmation.to).join() === "check@example.com" && confirmation.subject === `We have received your quote request [${reference}]`, { count: confirmations.length, to: confirmation.to, subject: confirmation.subject });
-    check("A reply to the confirmation goes to the address shown on the site, not to the visitor", [].concat(confirmation.reply_to ?? confirmation.replyTo).join() === "ojha.pharma@yahoo.com" && confirmation.headers?.["Auto-Submitted"] === "auto-generated", { reply: confirmation.reply_to ?? confirmation.replyTo, headers: confirmation.headers });
+    check("A reply to the confirmation goes to the address shown on the site, not to the visitor", [].concat(confirmation.reply_to ?? confirmation.replyTo).join() === "noralixl@zohomail.in" && confirmation.headers?.["Auto-Submitted"] === "auto-generated", { reply: confirmation.reply_to ?? confirmation.replyTo, headers: confirmation.headers });
     check("The confirmation repeats the fixed choices and says what happens next", ["Thank you, Automated Check.", "Dry powders or sachets", "Technology transfer", "Stability studies, CTD dossier", "We reply by email"].every((part) => said.includes(part)));
     check("The confirmation repeats nothing the visitor typed freely, and promises no response time", !["Automated check of a complete request", "Example Pharma", "Oman", "+966512345678"].some((part) => said.includes(part)) && !/within \d+|\d+ (hours|business days|working days)|shortly|same day|24\/7/i.test(String(confirmation.text)));
     check("The email has a reply button and clickable email and phone", String(message.html).includes("Reply to Automated Check</a>") && String(message.html).includes('href="mailto:check@example.com?') && String(message.html).includes('href="tel:+966512345678"'));

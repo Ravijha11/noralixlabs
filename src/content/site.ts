@@ -29,9 +29,10 @@ export const site: SiteFacts = {
   shortName: "Noralix Labs",
   cin: null,
   address: null,
-  phone: "+91 96306 93905",
+  // No phone number on the site: the owner asked for enquiries by email and the quote form only (19 Dec 2026).
+  phone: null,
   whatsapp: null,
-  email: "ojha.pharma@yahoo.com",
+  email: "noralixl@zohomail.in",
 };
 
 export type ContactAction = { kind: "phone" | "whatsapp" | "email"; label: string; href: string; text: string };

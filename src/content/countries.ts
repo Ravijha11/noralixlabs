@@ -1,6 +1,6 @@
 /*
  * Countries for the quote form: ISO 3166-1 code, English name, international dialling code.
- * India, the United Arab Emirates and Saudi Arabia come first; the rest are in alphabetical order.
+ * All countries in alphabetical order. FEATURED lists the countries the form shows first; India is the default.
  *
  * Generated on 17 December 2026 from libphonenumber-js 1.13.18 (MIT licence; dialling codes)
  * and the Unicode CLDR English region names that ship with Node.js (Unicode licence).
@@ -10,9 +10,6 @@
 export type Country = { code: string; name: string; dial: string };
 
 const ROWS: [string, string, string][] = [
-  ["IN", "India", "91"],
-  ["AE", "United Arab Emirates", "971"],
-  ["SA", "Saudi Arabia", "966"],
   ["AF", "Afghanistan", "93"],
   ["AX", "Åland Islands", "358"],
   ["AL", "Albania", "355"],
@@ -113,6 +110,7 @@ const ROWS: [string, string, string][] = [
   ["HK", "Hong Kong SAR China", "852"],
   ["HU", "Hungary", "36"],
   ["IS", "Iceland", "354"],
+  ["IN", "India", "91"],
   ["ID", "Indonesia", "62"],
   ["IR", "Iran", "98"],
   ["IQ", "Iraq", "964"],
@@ -196,6 +194,7 @@ const ROWS: [string, string, string][] = [
   ["WS", "Samoa", "685"],
   ["SM", "San Marino", "378"],
   ["ST", "São Tomé & Príncipe", "239"],
+  ["SA", "Saudi Arabia", "966"],
   ["SN", "Senegal", "221"],
   ["RS", "Serbia", "381"],
   ["SC", "Seychelles", "248"],
@@ -242,6 +241,7 @@ const ROWS: [string, string, string][] = [
   ["VI", "U.S. Virgin Islands", "1"],
   ["UG", "Uganda", "256"],
   ["UA", "Ukraine", "380"],
+  ["AE", "United Arab Emirates", "971"],
   ["GB", "United Kingdom", "44"],
   ["US", "United States", "1"],
   ["UY", "Uruguay", "598"],
@@ -256,6 +256,10 @@ const ROWS: [string, string, string][] = [
   ["ZM", "Zambia", "260"],
   ["ZW", "Zimbabwe", "263"],
 ];
+
+/** Shown at the top of the country pickers, in this order. India is chosen when the form opens. */
+export const FEATURED = ["IN", "BR", "MX", "MY", "VN", "IR", "IQ", "PH", "CL"] as const;
+export const DEFAULT_COUNTRY = "IN";
 
 export const countries: Country[] = ROWS.map(([code, name, dial]) => ({ code, name, dial }));
 
